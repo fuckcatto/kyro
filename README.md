@@ -1,18 +1,19 @@
-<img src="docs/readme/cover.svg" width="100%" alt="kyro — illustrated project cover">
+<img src="docs/readme/cover.svg" width="100%" alt="catto. — project illustration">
 
-<p align="center"><a href="https://zyron.my"><b>Visit portfolio ↗</b></a> · <a href="index.html">Site source</a> · <a href="https://github.com/fuckcatto">GitHub profile</a></p>
+<img src="docs/readme/access.svg" width="100%" alt="PUBLIC PORTFOLIO — Public viewing · no source reuse license granted here">
 
-A compact personal portfolio with selected software projects, contact links and a lightweight static layout. The site is branded **catto**, even though this repository is currently named `kyro`.
+<p><a href="https://zyron.my"><img src="docs/readme/action-0.svg" width="180" alt="Visit portfolio"></a> <a href="https://github.com/fuckcatto"><img src="docs/readme/action-1.svg" width="180" alt="GitHub profile"></a> <a href="#project-rules"><img src="docs/readme/action-2.svg" width="180" alt="Project rules"></a></p>
 
-## Projects and embedded pages
+## Overview
 
-- [Frame Studio](frame/) — bundled image and video to ASCII editor; [main project repository](https://github.com/fuckcatto/Frame-ascii).
-- [Vert](vert/) — video-format tool files.
-- [Formline](https://github.com/fuckcatto/formline) and [Softreset](https://github.com/fuckcatto/softreset) — separate projects linked from the portfolio.
+A compact personal portfolio for selected projects. The site uses the catto. identity rather than the old Kyro name.
 
-<details><summary>Hosting &amp; local preview</summary>
+## About the repository
 
-The site has a `CNAME` for `zyron.my` and a `.nojekyll` file. The root page is `index.html`. To preview locally, run `python -m http.server 8000` from the repository root and open `http://localhost:8000`. Keep the custom-domain and hosting settings intact if renaming this repository. Live DNS and deployment are not verified here.
+A lightweight static site with selected project links. The repository is still named `kyro`; `portfolio` is the recommended new name. Preserve the custom domain and hosting configuration when renaming.
 
-</details>
+## Project rules
 
+- The portfolio is intended for public viewing.
+- No license to copy or redistribute its original design or source is granted by this README.
+- Individual linked projects have their own usage rules.
