@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "itch-io",
+    "name": "itch.io",
+    "url": "https://itch.io/",
+    "category": "gaming"
+  },
+  {
+    "slug": "libreoffice",
+    "name": "LibreOffice",
+    "url": "https://www.libreoffice.org/",
+    "category": "software"
+  },
+  {
+    "slug": "project-gutenberg",
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/",
+    "category": "discovery"
+  },
+  {
+    "slug": "eff",
+    "name": "Electronic Frontier Foundation",
+    "url": "https://www.eff.org/",
+    "category": "privacy"
+  },
+  {
+    "slug": "pbs",
+    "name": "PBS",
+    "url": "https://www.pbs.org/",
+    "category": "entertainment"
+  }
+]
