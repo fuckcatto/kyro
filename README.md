@@ -4,7 +4,7 @@ Curated resource directory for kyro.rip. Static GitHub Pages site. Resource page
 
 ## Maintaining the collection
 
-Use Python 3.10 or later from the repository root. Edit `catalog.json` with a unique permanent slug, name, HTTPS destination and category. Add an optional short `description` and a `tags` array of searchable keywords. The collection displays descriptions and matches names, categories, slugs, descriptions and tags. Favorites stay in the visitor's browser; search and category selections are retained in the collection URL.
+Use Python 3.10 or later from the repository root. Edit `catalog.json` with a unique permanent slug, name, HTTPS destination and category. Add an optional short `description` and a `tags` array of searchable keywords. Set `kind` to `app` for a separate app shortcut; omit it or use `tool` for the searchable collection. The collection displays descriptions and matches names, categories, slugs, descriptions and tags. Favorites stay in the visitor's browser; search and category selections are retained in the collection URL.
 
 ```sh
 python scripts/catalog.py generate
