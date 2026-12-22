@@ -1,9 +1,20 @@
 # Kyro Discord bot
 
-Minimal replacement for the retired Pip/Formline bot, using the **same Discord application** once its owner configures the existing token securely in Daki. No message-content intent, admin commands, guild modifications, or Formline functionality.
+Discord-first, manually curated discovery. Same existing Discord application, no Formline functionality. No message-content intent, channel creation, moderation, automated publishing, or administrator permission needed.
 
-Commands: /kyro, /collection, /community.
+## Commands
+- /kyro, /collection, /community — quick links
+- /search query — match a resource name or category
+- /random [category] — browse a random curated resource
+- /categories — category counts
+- /help — command list
+- /ping — gateway health
 
-Run tests: `node --test index.test.mjs` (no Discord token or network required). The host requires Node.js 22+ and discord.js v14. Configure `DISCORD_TOKEN` through the hosting panel, not source code. Run `node index.mjs`.
+Replies are private, and resource results link to Kyro pages instead of posting external destinations. The runtime refreshes the manually maintained public catalog from the main branch at most once per five minutes, retaining the last valid snapshot if unavailable. The initial snapshot is from the catalog at build time.
 
-On startup the bot replaces its application's global slash commands. Before the live cutover, retire the old entrypoint/automated redeployments, verify the application interaction routing in the official Discord developer portal, and remove any stale guild-scoped commands through normal app administration. Preserve the existing application and installation; do not delete the hosting account. Confirm the original application ID before activating this code.
+## Run
+Requires Node 22+ and discord.js v14. Configure the existing Discord token privately using DISCORD_TOKEN. Never publish or copy the actual token. For the existing Daki setup use `node --env-file-if-exists=.env kyro.mjs` with the contents of index.mjs saved as kyro.mjs and the existing dependencies.
+
+`node --test index.test.mjs` runs the local tests without Discord credentials or network access.
+
+On startup the bot replaces global slash commands. Verify the application ID, interaction endpoint and any obsolete guild-scoped commands separately using normal Discord application administration. Do not delete the Discord application or unrelated infrastructure.
