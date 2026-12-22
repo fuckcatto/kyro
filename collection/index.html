@@ -1,2 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collection | kyro.</title><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="./style.css"></head><body><svg class="bg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#6325a3"/><stop offset=".48" stop-color="#2c104b"/><stop offset="1" stop-color="#030204" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="24"/></filter></defs><rect width="600" height="360" fill="#030204"/><g class="wave" filter="url(#soft)"><ellipse cx="340" cy="285" rx="350" ry="105" fill="url(#glow)" transform="rotate(-15 340 285)"/><path d="M-60 310 Q130 100 320 230 T680 120" stroke="#411675" stroke-width="38" fill="none" opacity=".65"/></g></svg><a class="brand" href="../">kyro.</a><main><header class="collection-header"><h1>Collection</h1><a class="jump-link" href="#all-tools">Browse all <span aria-hidden="true">↓</span></a></header><section class="overview-section" id="tools-section" aria-labelledby="tools-title" hidden><h2 id="tools-title">Tools</h2><div class="category-chips" id="tool-categories"></div></section><section class="overview-section" id="apps-section" aria-labelledby="apps-title" hidden><h2 id="apps-title">Apps</h2><div class="app-grid" id="apps-list"></div></section><section id="all-tools" class="full-section" aria-labelledby="all-tools-title"><h2 id="all-tools-title" tabindex="-1">All tools</h2><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" aria-label="Search collection" placeholder="Find a website…" autocomplete="off" maxlength="100"><button id="clear-search" class="clear-search" aria-label="Clear search" hidden>×</button></div><div class="tools"><button id="all" aria-pressed="true">All</button><button id="saved" aria-pressed="false">Favorites</button><select id="category" aria-label="Category"><option value="">All categories</option></select><span class="count" id="count" role="status"></span></div><div id="results" aria-busy="true"></div><noscript><p>Enable JavaScript for search and favorites.</p><p>Apps: <a href="../steam/">Steam</a> · <a href="../discord/">Discord</a></p><a href="../itch-io/">itch.io</a> · <a href="../libreoffice/">LibreOffice</a> · <a href="../project-gutenberg/">Project Gutenberg</a> · <a href="../eff/">Electronic Frontier Foundation</a> · <a href="../pbs/">PBS</a></noscript></section></main><script src="../background.js"></script><script src="./model.js"></script><script src="./app.js"></script></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collection | kyro.</title><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="./style.css"></head>
+<body data-page="collection">
+<svg class="bg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#6325a3"/><stop offset=".48" stop-color="#2c104b"/><stop offset="1" stop-color="#030204" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="24"/></filter></defs><rect width="600" height="360" fill="#030204"/><g class="wave" filter="url(#soft)"><ellipse cx="340" cy="285" rx="350" ry="105" fill="url(#glow)" transform="rotate(-15 340 285)"/><path d="M-60 310 Q130 100 320 230 T680 120" stroke="#411675" stroke-width="38" fill="none" opacity=".65"/></g></svg>
+<a class="brand" href="../">kyro.</a>
+<main>
+  <div id="hub">
+    <header class="collection-header"><h1>Collection</h1></header>
+    <form class="search hub-search" action="./" method="get" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="hidden" name="browse" value="1">
+      <input id="hub-search" type="search" name="q" aria-label="Search all tools" placeholder="Find a tool…" autocomplete="off" maxlength="100">
+      <button class="search-submit" type="submit" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </form>
+    <nav class="quick-links" aria-label="Collection navigation">
+      <a href="?browse=1" class="quick-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="?browse=1&amp;view=favorites" class="quick-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Favorites</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </nav>
+    <section id="apps-section" class="overview-section" aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps</h2>
+      <div id="apps-list" class="app-grid"></div>
+      <noscript><a href="../steam/">Steam</a> · <a href="../discord/">Discord</a></noscript>
+    </section>
+    <section id="tools-section" class="overview-section" aria-labelledby="tools-title" hidden>
+      <h2 id="tools-title">Tools</h2>
+      <div id="tool-categories" class="category-list"></div>
+    </section>
+    <div id="hub-status" role="status" aria-live="polite"></div>
+    <noscript><p>Enable JavaScript to search and browse all tools.</p></noscript>
+  </div>
+  <div id="browser" hidden>
+    <a class="back-link" href="./">← Collection</a>
+    <header class="collection-header"><h1 id="browse-title">All tools</h1></header>
+    <section id="all-tools" aria-labelledby="browse-title">
+      <div id="browse-controls" hidden>
+  <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" aria-label="Search all tools" placeholder="Find a tool…" autocomplete="off" maxlength="100"><button id="clear-search" class="clear-search" aria-label="Clear search" hidden>×</button></div>
+  <div class="tools"><div class="view-switch" aria-label="Tool view"><button id="all" aria-pressed="true">All</button><button id="saved" aria-pressed="false">Favorites</button></div><select id="category" aria-label="Category"><option value="">All categories</option></select></div>
+</div>
+<div class="count" id="count" role="status" aria-live="polite"></div>
+<div id="results" aria-busy="true"></div>
+    </section>
+    <noscript><p>Enable JavaScript to search and browse all tools.</p></noscript>
+  </div>
+</main>
+<script src="../background.js"></script><script src="./model.js"></script><script src="./app.js"></script>
+</body>
+</html>

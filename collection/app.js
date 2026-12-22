@@ -1,11 +1,19 @@
 /* Collection browser. Catalog mutations remain manual in catalog.json. */
 (() => {
   'use strict';
-  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools } = KyroCollection;
+  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = KyroCollection;
   const platform = document.body.dataset.platform || '';
   const platformName = document.body.dataset.platformName || '';
   const $ = id => document.getElementById(id);
   const favoriteKey = 'kyro:favorites';
+  const isCollection = document.body.dataset.page === 'collection';
+  let onHub = isCollection && !browseMode(location.search, location.hash);
+  function showView() {
+    if (!isCollection) return;
+    $('hub').hidden = !onHub;
+    $('browser').hidden = onHub;
+  }
+  showView();
   let items = [], apps = [], status = 'loading', state = readState(location.search), loading = false;
   let favorites = new Set();
   function readFavorites() {
@@ -15,7 +23,11 @@
   const star = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
   const plural = (count, word) => count + ' ' + word + (count === 1 ? '' : 's');
   function syncControls() {
+    if (onHub) return;
     $('search').value = state.query;
+    if (isCollection) {
+      $('browse-title').textContent = state.favoritesOnly ? 'Favorites' : 'All tools';
+    }
     $('clear-search').hidden = !state.query;
     $('category').value = state.category;
     $('all').setAttribute('aria-pressed', String(!state.favoritesOnly));
@@ -26,7 +38,9 @@
   function setState(patch, updateUrl = true) {
     state = { ...state, ...patch };
     if (updateUrl) {
-      const search = writeState(location.search, state);
+      const params = new URLSearchParams(writeState(location.search, state));
+      if (isCollection && !onHub) params.set('browse', '1');
+      const search = params.toString();
       const next = location.pathname + (search ? '?' + search : '') + location.hash;
       if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
     }
@@ -49,6 +63,20 @@
     $('results').append(wrapper);
   }
   function render() {
+    if (onHub) {
+      const message = $('hub-status');
+      message.replaceChildren();
+      if (status === 'loading') message.textContent = 'Loading collections…';
+      if (status === 'error') {
+        const retry = document.createElement('button');
+        retry.className = 'quiet-action';
+        retry.textContent = 'Could not load collections. Try again';
+        retry.addEventListener('click', load);
+        message.append(retry);
+      }
+      return;
+    }
+    $('browse-controls').hidden = status !== 'ready' || !items.length;
     $('results').replaceChildren();
     if (status === 'loading') {
       $('count').textContent = 'Loading…';
@@ -64,6 +92,7 @@
     const savedCount = items.filter(entry => favorites.has(entry.slug)).length;
     const visible = filterCatalog(items, state, favorites);
     const baseCount = state.favoritesOnly ? savedCount : items.length;
+    $('count').hidden = items.length === 0;
     $('count').textContent = visible.length === baseCount ? plural(visible.length, 'tool') : visible.length + ' of ' + plural(baseCount, 'tool');
     if (!visible.length) {
       if (!items.length) empty(platform ? 'No ' + platformName + ' tools yet.' : 'The collection is empty.');
@@ -129,18 +158,18 @@
       toolsSection.hidden = categories.length === 0;
       quick.replaceChildren();
       for (const category of categories) {
-        const button = document.createElement('button');
-        button.className = 'category-chip';
-        button.type = 'button';
-        button.textContent = titleCase(category.name);
-        button.setAttribute('aria-label', 'Browse ' + category.name + ' tools (' + category.count + ')');
-        button.addEventListener('click', () => {
-          setState({ query: '', category: category.name, favoritesOnly: false });
-          const heading = $('all-tools-title');
-          heading?.focus({ preventScroll: true });
-          $('all-tools')?.scrollIntoView({ block: 'start' });
-        });
-        quick.append(button);
+        const link = document.createElement('a');
+        link.className = 'category-link';
+        link.href = '?browse=1&category=' + encodeURIComponent(category.name);
+        link.setAttribute('aria-label', 'Browse ' + category.name + ' tools');
+        const title = document.createElement('span');
+        title.textContent = titleCase(category.name);
+        const arrow = document.createElement('span');
+        arrow.className = 'entry-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '›';
+        link.append(title, arrow);
+        quick.append(link);
       }
     }
     if (appList && appsSection) {
@@ -156,8 +185,8 @@
           icon.className = 'app-icon';
           icon.src = icons[item.slug];
           icon.alt = '';
-          icon.width = 28;
-          icon.height = 28;
+          icon.width = 32;
+          icon.height = 32;
           link.append(icon);
         }
         const name = document.createElement('span');
@@ -178,6 +207,7 @@
     const categories = [...new Set(items.map(entry => entry.category))].sort();
     for (const category of categories) select.append(new Option(category.charAt(0).toUpperCase() + category.slice(1), category));
     if (!categories.includes(state.category)) state.category = '';
+    select.hidden = categories.length <= 1;
   }
   async function load() {
     if (loading) return;
@@ -195,7 +225,7 @@
       status = 'ready';
       renderOverview();
       updateCategories();
-      setState({});
+      setState({}, !onHub);
     } catch {
       status = 'error';
       render();
@@ -209,12 +239,18 @@
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.matches?.('input,textarea,select,[contenteditable]')) {
       event.preventDefault();
-      $('search').focus();
+      (onHub ? $('hub-search') : $('search'))?.focus();
     } else if (event.key === 'Escape' && document.activeElement === $('search') && state.query) {
       setState({ query: '' });
     }
   });
-  addEventListener('popstate', () => { state = readState(location.search); syncControls(); render(); });
+  addEventListener('popstate', () => {
+    onHub = isCollection && !browseMode(location.search, location.hash);
+    showView();
+    state = readState(location.search);
+    syncControls();
+    render();
+  });
   addEventListener('storage', event => { if (event.key === favoriteKey || event.key === null) { readFavorites(); syncControls(); render(); } });
   addEventListener('pageshow', event => { if (event.persisted) { readFavorites(); syncControls(); render(); } });
   syncControls();

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import model from '../collection/model.js';
-const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools } = model;
+const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = model;
 const entries=validateCatalog([
   {slug:'alpha',name:'Alpha',category:'software',description:'Desktop editor',tags:['free','creative']},
   {slug:'alpha-studio',name:'Alpha Studio',category:'software',description:'Design tools'},
@@ -58,10 +58,17 @@ test('apps are separate from the searchable tool catalog',()=>{
   assert.deepEqual(toolCategories(sample),[{name:'software',count:2}]);
   assert.deepEqual(filterCatalog(split.tools,{query:'B',category:'',favoritesOnly:false}),[]);
 });
-test('collection shows Tools, Apps, then all tools search',()=>{
+test('collection starts with an uncluttered hub and separate browse view',()=>{
   const html=fs.readFileSync(new URL('../collection/index.html',import.meta.url),'utf8');
-  const tools=html.indexOf('id="tools-section"'),apps=html.indexOf('id="apps-section"'),full=html.indexOf('id="all-tools"'),search=html.indexOf('id="search"');
-  assert.ok(tools>=0&&tools<apps&&apps<full&&full<search);
+  assert.match(html,/id="hub"/);
+  assert.match(html,/id="browser" hidden/);
+  assert.match(html,/href="\?browse=1"/);
+  assert.match(html,/href="\?browse=1&amp;view=favorites"/);
+  assert.match(html,/name="browse" value="1"/);
+  assert.ok(html.indexOf('id="apps-section"')<html.indexOf('id="tools-section"'));
+  assert.equal(browseMode(''),false);
+  for(const query of ['?browse=1','?q=alpha','?category=software','?view=favorites']) assert.equal(browseMode(query),true);
+  assert.equal(browseMode('','#all-tools'),true);
   const actual=splitCatalog(validateCatalog(JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'))));
   assert.ok(actual.apps.some(x=>x.slug==='steam'));
   assert.ok(actual.apps.some(x=>x.slug==='discord'));

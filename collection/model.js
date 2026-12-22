@@ -31,6 +31,10 @@
       return new Set(Array.isArray(parsed) ? parsed.filter(validSlug) : []);
     } catch { return new Set(); }
   }
+  function browseMode(search, hash = '') {
+    const params = new URLSearchParams(search);
+    return params.has('browse') || params.has('q') || params.has('category') || params.get('view') === 'favorites' || hash === '#all-tools';
+  }
   function readState(search) {
     const params = new URLSearchParams(search);
     return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().slice(0, 80), favoritesOnly: params.get('view') === 'favorites' };
@@ -75,7 +79,7 @@
     }
     return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
   }
-  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools };
+  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.KyroCollection = api;
 })(globalThis);
