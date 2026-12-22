@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import model from '../collection/model.js';
+const { validateCatalog, parseFavorites, readState, writeState, filterCatalog } = model;
+const entries=validateCatalog([
+  {slug:'alpha',name:'Alpha',category:'software',description:'Desktop editor',tags:['free','creative']},
+  {slug:'alpha-studio',name:'Alpha Studio',category:'software',description:'Design tools'},
+  {slug:'cafe',name:'Café',category:'discovery',description:'Digital library',tags:['books']},
+  {slug:'zebra',name:'Zebra',category:'gaming',description:'Indie games'}
+]);
+const state={query:'',category:'',favoritesOnly:false};
+test('validates catalog and ignores duplicate/unsafe or malformed entries',()=>{
+  assert.deepEqual(validateCatalog([...entries,{slug:'../escape',name:'Bad',category:'gaming'},entries[0],{slug:'missing',name:'',category:'x'}]).map(x=>x.slug),entries.map(x=>x.slug));
+  assert.throws(()=>validateCatalog(null));assert.throws(()=>validateCatalog([{slug:'collection',name:'Invalid',category:'x'}]));
+  assert.deepEqual(validateCatalog([]),[]);
+});
+test('searches across words, tags, description, category and accents',()=>{
+  assert.deepEqual(filterCatalog(entries,{...state,query:'alpha editor'}).map(x=>x.slug),['alpha']);
+  assert.deepEqual(filterCatalog(entries,{...state,query:'books cafe'}).map(x=>x.slug),['cafe']);
+  assert.deepEqual(filterCatalog(entries,{...state,query:'creative free'}).map(x=>x.slug),['alpha']);
+  assert.equal(filterCatalog(entries,{...state,query:'alpha'})[0].slug,'alpha');
+});
+test('combines favorites and category filters and preserves original data',()=>{
+  const saved=parseFavorites('["alpha","zebra","../bad","alpha"]');
+  assert.deepEqual([...saved],['alpha','zebra']);
+  assert.deepEqual(filterCatalog(entries,{...state,category:'software',favoritesOnly:true},saved).map(x=>x.slug),['alpha']);
+  assert.deepEqual(filterCatalog(entries,{...state,query:'missing'}),[]);
+  assert.deepEqual(entries.map(x=>x.slug),['alpha','alpha-studio','cafe','zebra']);
+});
+test('restores filters from URL and retains unrelated URL parameters',()=>{
+  const initial='?view=favorites&q=alpha+studio&category=Software&ref=discord';
+  const restored=readState(initial);
+  assert.deepEqual(restored,{query:'alpha studio',category:'software',favoritesOnly:true});
+  const updated=writeState(initial,{query:'',category:'',favoritesOnly:false});
+  assert.equal(updated,'ref=discord');
+  assert.equal(readState('?q='+'a'.repeat(500)).query.length,100);
+  assert.equal(parseFavorites('{broken').size,0);
+});
+test('page uses separate scripts and has accessible search, filters, results and clear button',()=>{
+  const html=fs.readFileSync(new URL('../collection/index.html',import.meta.url),'utf8');
+  for(const id of ['search','clear-search','all','saved','category','count','results'])assert.match(html,new RegExp('id="'+id+'"'));
+  assert.match(html,/aria-label="Clear search"/);
+  assert.match(html,/role="status"/);
+  assert.ok(html.indexOf('src="./model.js"')<html.indexOf('src="./app.js"'));
+  assert.match(html,/src="\.\.\/background\.js"/);
+});
+test('current catalog loads without dropping its manually selected resources',()=>{
+  const actual=JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'));
+  assert.equal(validateCatalog(actual).length,actual.length);
+});
