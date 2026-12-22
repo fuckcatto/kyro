@@ -1,0 +1,58 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError, URLError
+
+spec = importlib.util.spec_from_file_location("kyro_catalog", Path(__file__).with_name("catalog.py"))
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.p = patch.object(mod, "ROOT", self.root)
+        self.p.start()
+        self.addCleanup(self.p.stop)
+        self.item = dict(slug="example", name="A & B", url="https://example.com/?a=1&b=2", category="software")
+
+    def write(self, data):
+        (self.root / "catalog.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def test_generation(self):
+        self.write([self.item])
+        items = mod.catalog()
+        self.assertEqual(mod.generate(items, True), 1)
+        self.assertEqual(mod.generate(items), 0)
+        page = self.root / "example/index.html"
+        self.assertIn("A &amp; B", page.read_text(encoding="utf-8"))
+        self.assertIn("a=1&amp;b=2", page.read_text(encoding="utf-8"))
+        self.assertEqual(mod.generate(items, True), 0)
+        page.write_text("stale", encoding="utf-8")
+        self.assertEqual(mod.generate(items, True), 1)
+        self.assertEqual(page.read_text(encoding="utf-8"), "stale")
+
+    def test_invalid_entries(self):
+        for data in ([self.item, self.item], [dict(self.item, slug="../bad")], [dict(self.item, slug="collection")], [dict(self.item, url="javascript:alert(1)")]):
+            with self.subTest(data=data):
+                self.write(data)
+                with self.assertRaises(ValueError):
+                    mod.catalog()
+
+    def test_link_results(self):
+        response = MagicMock()
+        response.__enter__.return_value.status = 200
+        with patch.object(mod, "urlopen", return_value=response):
+            self.assertEqual(mod.links([self.item]), 0)
+        for code, expected in [(404, 1), (410, 1), (403, 0), (429, 0), (503, 0)]:
+            with self.subTest(code=code), patch.object(mod, "urlopen", side_effect=HTTPError(self.item["url"], code, "", {}, None)):
+                self.assertEqual(mod.links([self.item]), expected)
+        with patch.object(mod, "urlopen", side_effect=URLError("timeout")):
+            self.assertEqual(mod.links([self.item]), 0)
+
+if __name__ == "__main__":
+    unittest.main()
