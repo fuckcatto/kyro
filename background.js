@@ -1,6 +1,86 @@
-(()=>{const bg=document.querySelector('.bg');if(!bg)return;let state;try{const n=performance.getEntriesByType('navigation')[0];const internal=document.referrer&&new URL(document.referrer).origin===location.origin;state=(internal||n?.type==='reload'||n?.type==='back_forward')?JSON.parse(sessionStorage.getItem('kyro.fluid')||'null'):null}catch{}if(!state||!Number.isFinite(state.seed)||!Number.isFinite(state.epoch))state={seed:Math.random()*1000,epoch:Date.now()};try{sessionStorage.setItem('kyro.fluid',JSON.stringify(state))}catch{}const c=document.createElement('canvas');c.className='bg';c.setAttribute('aria-hidden','true');const gl=c.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false});if(!gl)return;const vert='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';const frag=`precision mediump float;
-uniform vec2 res;uniform float t,seed;
-float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7))+seed)*4375.5453);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=mat2(.8,.6,-.6,.8)*p*2.03;a*=.5;}return v;}
-void main(){vec2 uv=gl_FragCoord.xy/res;vec2 p=(uv-.5)*vec2(res.x/res.y,1.);float time=t*.075;vec2 q=vec2(fbm(p*2.+vec2(time,-time*.4)),fbm(p*2.+vec2(4.1,-time*.7)));vec2 w=p+1.05*(q-.5);float n=fbm(w*3.+vec2(time*.4,0.));float ridge=exp(-pow((w.y+.17+.22*sin(w.x*2.5+time)+.15*(n-.5))*4.5,2.));float glow=ridge*(.25+.75*n);vec3 col=vec3(.012,.008,.016)+vec3(.27,.075,.46)*glow;col+=vec3(.13,.025,.23)*pow(glow,3.);gl_FragColor=vec4(col,1.);}`;function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let program;try{program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vert));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;gl.useProgram(program)}catch{return}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);const res=gl.getUniformLocation(program,'res'),time=gl.getUniformLocation(program,'t');gl.uniform1f(gl.getUniformLocation(program,'seed'),state.seed);const reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0;function draw(){const scale=Math.min(.8,1000/Math.max(innerWidth,innerHeight));const w=Math.max(1,Math.round(innerWidth*scale)),h=Math.max(1,Math.round(innerHeight*scale));if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(res,w,h);gl.uniform1f(time,reduced.matches?0:(Date.now()-state.epoch)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!reduced.matches&&!document.hidden)frame=requestAnimationFrame(draw)}function start(){cancelAnimationFrame(frame);draw()}bg.after(c);bg.style.visibility='hidden';c.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);c.remove();bg.style.visibility='visible'});reduced.addEventListener('change',start);addEventListener('resize',start);addEventListener('pageshow',start);addEventListener('pagehide',()=>cancelAnimationFrame(frame));document.addEventListener('visibilitychange',start);start()})();
+/* Kyro's original soft violet SVG glow, with a continuous seeded motion timeline. */
+(() => {
+  const background = document.querySelector('.bg');
+  const wave = background?.querySelector('.wave');
+  if (!wave) return;
+
+  const path = wave.querySelector('path');
+  const ellipse = wave.querySelector('ellipse');
+  const originalPath = path?.getAttribute('d');
+  const originalEllipse = ['cx', 'cy', 'ry'].map(name => ellipse?.getAttribute(name));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'kyro.motion.v2';
+  let state;
+
+  try {
+    const nav = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (internal || nav?.type === 'reload' || nav?.type === 'back_forward') {
+      state = JSON.parse(sessionStorage.getItem(key) || 'null');
+    }
+  } catch {}
+  if (!state || !Number.isFinite(state.epoch) || !Number.isFinite(state.phase) || !Number.isFinite(state.phase2)) {
+    state = { epoch: Date.now(), phase: Math.random() * Math.PI * 2, phase2: Math.random() * Math.PI * 2 };
+  }
+  try { sessionStorage.setItem(key, JSON.stringify(state)); } catch {}
+
+  // Keep the original SVG, colors, blur and layout. Only the geometry moves.
+  wave.style.animation = 'none';
+  let frame = 0;
+  let lastPaint = -Infinity;
+  const fixed = value => value.toFixed(2);
+
+  function render() {
+    const t = Math.max(0, (Date.now() - state.epoch) / 1000);
+    const p = state.phase, q = state.phase2;
+    const x = 47 * Math.sin(t * .23 + p) + 13 * Math.sin(t * .12 + q);
+    const y = 29 * Math.cos(t * .19 + q);
+    const angle = 7 * Math.sin(t * .16 + p);
+    wave.setAttribute('transform', 'translate(' + fixed(x) + ' ' + fixed(y) + ') rotate(' + fixed(angle) + ' 300 180)');
+    if (path && originalPath) {
+      const a = 100 + 35 * Math.sin(t * .29 + q);
+      const b = 230 + 23 * Math.sin(t * .21 + p + 1.2);
+      const c = 120 + 28 * Math.cos(t * .24 + q + .8);
+      path.setAttribute('d', 'M-60 310 Q130 ' + fixed(a) + ' 320 ' + fixed(b) + ' T680 ' + fixed(c));
+    }
+    if (ellipse) {
+      ellipse.setAttribute('cx', fixed(340 + 20 * Math.sin(t * .2 + q)));
+      ellipse.setAttribute('cy', fixed(285 + 14 * Math.cos(t * .17 + p)));
+      ellipse.setAttribute('ry', fixed(105 + 12 * Math.sin(t * .26 + p + q)));
+    }
+  }
+
+  function reset() {
+    wave.removeAttribute('transform');
+    if (path && originalPath) path.setAttribute('d', originalPath);
+    ['cx', 'cy', 'ry'].forEach((name, index) => {
+      if (ellipse && originalEllipse[index] !== null) ellipse.setAttribute(name, originalEllipse[index]);
+    });
+  }
+
+  function tick(now) {
+    if (reduced.matches || document.hidden) return;
+    // The heavy SVG blur is smooth at 30fps and does not need 120-Hz repaints.
+    if (now - lastPaint >= 1000 / 30) {
+      render();
+      lastPaint = now;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function stop() { cancelAnimationFrame(frame); }
+  function start() {
+    stop();
+    if (reduced.matches) { reset(); return; }
+    if (document.hidden) return;
+    lastPaint = -Infinity;
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+
+  reduced.addEventListener('change', start);
+  addEventListener('pageshow', start);
+  addEventListener('pagehide', stop);
+  document.addEventListener('visibilitychange', start);
+  start();
+})();
