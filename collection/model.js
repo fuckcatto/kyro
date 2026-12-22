@@ -16,6 +16,7 @@
       seen.add(item.slug);
       entries.push({
         slug: item.slug, name, category,
+        kind: item.kind === 'app' ? 'app' : 'tool',
         description: clean(item.description, 220),
         tags: Array.isArray(item.tags) ? item.tags.filter(tag => typeof tag === 'string').map(tag => clean(tag, 50)).filter(Boolean).slice(0, 12) : [],
       });
@@ -59,7 +60,18 @@
       return tokens.every(token => haystack.includes(token));
     }).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
   }
-  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog };
+  function splitCatalog(entries) {
+    return { tools: entries.filter(entry => entry.kind !== 'app'), apps: entries.filter(entry => entry.kind === 'app') };
+  }
+  function toolCategories(entries) {
+    const counts = new Map();
+    for (const entry of entries) {
+      if (entry.kind === 'app') continue;
+      counts.set(entry.category, (counts.get(entry.category) || 0) + 1);
+    }
+    return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
+  }
+  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.KyroCollection = api;
 })(globalThis);
