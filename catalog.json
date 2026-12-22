@@ -3,30 +3,35 @@
     "slug": "itch-io",
     "name": "itch.io",
     "url": "https://itch.io/",
-    "category": "gaming"
+    "category": "gaming",
+    "description": "Discover indie games and creative projects."
   },
   {
     "slug": "libreoffice",
     "name": "LibreOffice",
     "url": "https://www.libreoffice.org/",
-    "category": "software"
+    "category": "software",
+    "description": "Free, open-source office software."
   },
   {
     "slug": "project-gutenberg",
     "name": "Project Gutenberg",
     "url": "https://www.gutenberg.org/",
-    "category": "discovery"
+    "category": "discovery",
+    "description": "Explore free public-domain ebooks."
   },
   {
     "slug": "eff",
     "name": "Electronic Frontier Foundation",
     "url": "https://www.eff.org/",
-    "category": "privacy"
+    "category": "privacy",
+    "description": "Learn about digital rights and online privacy."
   },
   {
     "slug": "pbs",
     "name": "PBS",
     "url": "https://www.pbs.org/",
-    "category": "entertainment"
+    "category": "entertainment",
+    "description": "Public media, documentaries, and educational programs."
   }
 ]
