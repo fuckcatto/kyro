@@ -1,0 +1,164 @@
+/* Collection browser. Catalog mutations remain manual in catalog.json. */
+(() => {
+  'use strict';
+  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog } = KyroCollection;
+  const $ = id => document.getElementById(id);
+  const favoriteKey = 'kyro:favorites';
+  let items = [], status = 'loading', state = readState(location.search), loading = false;
+  let favorites = new Set();
+  function readFavorites() {
+    try { favorites = parseFavorites(localStorage.getItem(favoriteKey)); } catch {}
+  }
+  readFavorites();
+  const star = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+  const plural = (count, word) => count + ' ' + word + (count === 1 ? '' : 's');
+  function syncControls() {
+    $('search').value = state.query;
+    $('clear-search').hidden = !state.query;
+    $('category').value = state.category;
+    $('all').setAttribute('aria-pressed', String(!state.favoritesOnly));
+    $('saved').setAttribute('aria-pressed', String(state.favoritesOnly));
+    const savedCount = items.filter(item => favorites.has(item.slug)).length;
+    $('saved').textContent = savedCount ? 'Favorites (' + savedCount + ')' : 'Favorites';
+  }
+  function setState(patch, updateUrl = true) {
+    state = { ...state, ...patch };
+    if (updateUrl) {
+      const search = writeState(location.search, state);
+      const next = location.pathname + (search ? '?' + search : '') + location.hash;
+      if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
+    }
+    syncControls();
+    render();
+  }
+  function empty(message, actionLabel, action) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'empty';
+    const p = document.createElement('p');
+    p.textContent = message;
+    wrapper.append(p);
+    if (actionLabel) {
+      const button = document.createElement('button');
+      button.className = 'quiet-action';
+      button.textContent = actionLabel;
+      button.addEventListener('click', action);
+      wrapper.append(button);
+    }
+    $('results').append(wrapper);
+  }
+  function render() {
+    $('results').replaceChildren();
+    if (status === 'loading') {
+      $('count').textContent = 'Loading…';
+      $('results').setAttribute('aria-busy', 'true');
+      return;
+    }
+    $('results').setAttribute('aria-busy', 'false');
+    if (status === 'error') {
+      $('count').textContent = 'Unavailable';
+      empty('Could not load the collection.', 'Try again', load);
+      return;
+    }
+    const savedCount = items.filter(entry => favorites.has(entry.slug)).length;
+    const visible = filterCatalog(items, state, favorites);
+    const baseCount = state.favoritesOnly ? savedCount : items.length;
+    $('count').textContent = visible.length === baseCount ? plural(visible.length, 'website') : visible.length + ' of ' + plural(baseCount, 'website');
+    if (!visible.length) {
+      if (!items.length) empty('The collection is empty.');
+      else if (state.favoritesOnly && !savedCount) empty('Your favorites will appear here.', 'Browse collection', () => setState({ favoritesOnly: false, query: '', category: '' }));
+      else empty('No matching websites.', 'Clear filters', () => setState({ query: '', category: '' }));
+      return;
+    }
+    for (const item of visible) {
+      const row = document.createElement('div');
+      row.className = 'entry';
+      const a = document.createElement('a');
+      a.href = '../' + item.slug + '/';
+      const label = document.createElement('span');
+      label.className = 'entry-label';
+      const name = document.createElement('span');
+      name.className = 'entry-name';
+      name.textContent = item.name;
+      const category = document.createElement('small');
+      category.textContent = item.category;
+      label.append(name, category);
+      if (item.description) {
+        const description = document.createElement('span');
+        description.className = 'entry-description';
+        description.textContent = item.description;
+        label.append(description);
+      }
+      const arrow = document.createElement('span');
+      arrow.className = 'entry-arrow';
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden', 'true');
+      a.append(label, arrow);
+      const button = document.createElement('button');
+      button.className = 'star';
+      button.innerHTML = star;
+      function updateFavorite() {
+        const saved = favorites.has(item.slug);
+        button.setAttribute('aria-pressed', String(saved));
+        button.setAttribute('aria-label', (saved ? 'Remove favorite: ' : 'Add favorite: ') + item.name);
+        button.title = saved ? 'Remove favorite' : 'Add favorite';
+      }
+      updateFavorite();
+      button.addEventListener('click', () => {
+        if (favorites.has(item.slug)) favorites.delete(item.slug); else favorites.add(item.slug);
+        try { localStorage.setItem(favoriteKey, JSON.stringify([...favorites])); } catch {}
+        syncControls();
+        if (state.favoritesOnly) {
+          const index = visible.indexOf(item);
+          render();
+          const buttons = $('results').querySelectorAll('.star');
+          (buttons[Math.min(index, buttons.length - 1)] || $('saved')).focus();
+        } else updateFavorite();
+      });
+      row.append(a, button);
+      $('results').append(row);
+    }
+  }
+  function updateCategories() {
+    const select = $('category');
+    select.replaceChildren(new Option('All categories', ''));
+    const categories = [...new Set(items.map(entry => entry.category))].sort();
+    for (const category of categories) select.append(new Option(category.charAt(0).toUpperCase() + category.slice(1), category));
+    if (!categories.includes(state.category)) state.category = '';
+  }
+  async function load() {
+    if (loading) return;
+    loading = true;
+    status = 'loading';
+    render();
+    try {
+      const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(10000) : undefined;
+      const response = await fetch('../catalog.json', { signal, cache: 'no-cache' });
+      if (!response.ok) throw new Error('Catalog unavailable');
+      items = validateCatalog(await response.json());
+      status = 'ready';
+      updateCategories();
+      setState({});
+    } catch {
+      status = 'error';
+      render();
+    } finally { loading = false; }
+  }
+  $('all').addEventListener('click', () => setState({ favoritesOnly: false }));
+  $('saved').addEventListener('click', () => setState({ favoritesOnly: true }));
+  $('category').addEventListener('change', event => setState({ category: event.target.value }));
+  $('search').addEventListener('input', event => setState({ query: event.target.value.slice(0, 100) }));
+  $('clear-search').addEventListener('click', () => { setState({ query: '' }); $('search').focus(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.matches?.('input,textarea,select,[contenteditable]')) {
+      event.preventDefault();
+      $('search').focus();
+    } else if (event.key === 'Escape' && document.activeElement === $('search') && state.query) {
+      setState({ query: '' });
+    }
+  });
+  addEventListener('popstate', () => { state = readState(location.search); syncControls(); render(); });
+  addEventListener('storage', event => { if (event.key === favoriteKey || event.key === null) { readFavorites(); syncControls(); render(); } });
+  addEventListener('pageshow', event => { if (event.persisted) { readFavorites(); syncControls(); render(); } });
+  syncControls();
+  load();
+})();
