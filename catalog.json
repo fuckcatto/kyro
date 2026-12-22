@@ -33,5 +33,21 @@
     "url": "https://www.pbs.org/",
     "category": "entertainment",
     "description": "Public media, documentaries, and educational programs."
+  },
+  {
+    "slug": "steam",
+    "name": "Steam",
+    "url": "https://store.steampowered.com/",
+    "category": "gaming",
+    "kind": "app",
+    "description": "Official Steam platform."
+  },
+  {
+    "slug": "discord",
+    "name": "Discord",
+    "url": "https://discord.com/",
+    "category": "communication",
+    "kind": "app",
+    "description": "Official Discord platform."
   }
 ]
