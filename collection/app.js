@@ -1,7 +1,9 @@
 /* Collection browser. Catalog mutations remain manual in catalog.json. */
 (() => {
   'use strict';
-  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories } = KyroCollection;
+  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools } = KyroCollection;
+  const platform = document.body.dataset.platform || '';
+  const platformName = document.body.dataset.platformName || '';
   const $ = id => document.getElementById(id);
   const favoriteKey = 'kyro:favorites';
   let items = [], apps = [], status = 'loading', state = readState(location.search), loading = false;
@@ -62,11 +64,11 @@
     const savedCount = items.filter(entry => favorites.has(entry.slug)).length;
     const visible = filterCatalog(items, state, favorites);
     const baseCount = state.favoritesOnly ? savedCount : items.length;
-    $('count').textContent = visible.length === baseCount ? plural(visible.length, 'website') : visible.length + ' of ' + plural(baseCount, 'website');
+    $('count').textContent = visible.length === baseCount ? plural(visible.length, 'tool') : visible.length + ' of ' + plural(baseCount, 'tool');
     if (!visible.length) {
-      if (!items.length) empty('The collection is empty.');
+      if (!items.length) empty(platform ? 'No ' + platformName + ' tools yet.' : 'The collection is empty.');
       else if (state.favoritesOnly && !savedCount) empty('Your favorites will appear here.', 'Browse collection', () => setState({ favoritesOnly: false, query: '', category: '' }));
-      else empty('No matching websites.', 'Clear filters', () => setState({ query: '', category: '' }));
+      else empty('No matching tools.', 'Clear filters', () => setState({ query: '', category: '' }));
       return;
     }
     for (const item of visible) {
@@ -187,7 +189,8 @@
       const response = await fetch('../catalog.json', { signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('Catalog unavailable');
       const parsed = splitCatalog(validateCatalog(await response.json()));
-      items = parsed.tools;
+      if (platform && !parsed.apps.some(app => app.slug === platform)) throw new Error('Unknown app collection');
+      items = platform ? platformTools(parsed.tools, platform) : parsed.tools;
       apps = parsed.apps;
       status = 'ready';
       renderOverview();

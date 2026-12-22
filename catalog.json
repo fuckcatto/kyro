@@ -37,17 +37,15 @@
   {
     "slug": "steam",
     "name": "Steam",
-    "url": "https://store.steampowered.com/",
     "category": "gaming",
     "kind": "app",
-    "description": "Official Steam platform."
+    "description": "Tools for Steam."
   },
   {
     "slug": "discord",
     "name": "Discord",
-    "url": "https://discord.com/",
     "category": "communication",
     "kind": "app",
-    "description": "Official Discord platform."
+    "description": "Tools for Discord."
   }
 ]

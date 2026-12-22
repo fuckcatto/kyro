@@ -43,6 +43,25 @@ class CatalogTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     mod.catalog()
 
+    def test_platform_collections(self):
+        app = dict(slug="steam", name="Steam", category="gaming", kind="app")
+        tool = dict(self.item, platforms=["steam"])
+        self.write([tool, app])
+        self.assertEqual(mod.generate(mod.catalog()), 0)
+        page = (self.root / "steam/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-platform="steam"', page)
+        self.assertIn("Steam tools", page)
+        self.assertIn('src="../collection/app.js"', page)
+        self.assertNotIn('class="open"', page)
+        self.assertEqual(mod.generate(mod.catalog(), True), 0)
+        for bad in ("steam", ["example"], ["steam", "steam"], [1]):
+            self.write([dict(tool, platforms=bad), app])
+            with self.assertRaises(ValueError):
+                mod.catalog()
+        with patch.object(mod, "urlopen") as opener:
+            self.assertEqual(mod.links([app]), 0)
+            opener.assert_not_called()
+
     def test_link_results(self):
         response = MagicMock()
         response.__enter__.return_value.status = 200

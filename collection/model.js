@@ -17,6 +17,7 @@
       entries.push({
         slug: item.slug, name, category,
         kind: item.kind === 'app' ? 'app' : 'tool',
+        platforms: Array.isArray(item.platforms) ? [...new Set(item.platforms.filter(validSlug))] : [],
         description: clean(item.description, 220),
         tags: Array.isArray(item.tags) ? item.tags.filter(tag => typeof tag === 'string').map(tag => clean(tag, 50)).filter(Boolean).slice(0, 12) : [],
       });
@@ -63,6 +64,9 @@
   function splitCatalog(entries) {
     return { tools: entries.filter(entry => entry.kind !== 'app'), apps: entries.filter(entry => entry.kind === 'app') };
   }
+  function platformTools(entries, platform) {
+    return entries.filter(entry => entry.kind !== 'app' && (entry.platforms || []).includes(platform));
+  }
   function toolCategories(entries) {
     const counts = new Map();
     for (const entry of entries) {
@@ -71,7 +75,7 @@
     }
     return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
   }
-  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories };
+  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.KyroCollection = api;
 })(globalThis);

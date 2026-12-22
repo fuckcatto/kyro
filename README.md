@@ -4,7 +4,7 @@ Curated resource directory for kyro.rip. Static GitHub Pages site. Resource page
 
 ## Maintaining the collection
 
-Use Python 3.10 or later from the repository root. Edit `catalog.json` with a unique permanent slug, name, HTTPS destination and category. Add an optional short `description` and a `tags` array of searchable keywords. Set `kind` to `app` for a separate app shortcut; omit it or use `tool` for the searchable collection. The collection displays descriptions and matches names, categories, slugs, descriptions and tags. Favorites stay in the visitor's browser; search and category selections are retained in the collection URL.
+Use Python 3.10 or later from the repository root. Edit `catalog.json` with a unique permanent slug, name, HTTPS destination and category. Add an optional short `description` and a `tags` array of searchable keywords. Set `kind` to `app` for an app-specific tool collection (no destination URL needed). For a tool, omit `kind` or use `tool`, and optionally set `platforms` to a list of app slugs, e.g. `["steam"]` or `["steam", "discord"]`. The tool appears in both its assigned app collections and All tools. Each app opens its own filtered directory. The collection displays descriptions and matches names, categories, slugs, descriptions and tags. Favorites stay in the visitor's browser; search and category selections are retained in the collection URL.
 
 ```sh
 python scripts/catalog.py generate
@@ -12,7 +12,7 @@ python scripts/catalog.py check
 python scripts/catalog.py links
 ```
 
-Commit the catalog and generated pages together. The generator preserves the existing resource design and never deletes old pages. The check command exits nonzero for stale pages. Link checks make one request per catalog entry; 404/410 are flagged as broken, other failures require manual review. No automatic removals or publishing.
+Commit the catalog and generated pages together. The generator preserves the existing resource design and never deletes old pages. The check command exits nonzero for stale pages. Link checks make one request per external tool; 404/410 are flagged as broken, other failures require manual review. No automatic removals or publishing.
 
 ## Frontend checks
 

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import model from '../collection/model.js';
-const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories } = model;
+const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools } = model;
 const entries=validateCatalog([
   {slug:'alpha',name:'Alpha',category:'software',description:'Desktop editor',tags:['free','creative']},
   {slug:'alpha-studio',name:'Alpha Studio',category:'software',description:'Design tools'},
@@ -66,4 +66,28 @@ test('collection shows Tools, Apps, then all tools search',()=>{
   assert.ok(actual.apps.some(x=>x.slug==='steam'));
   assert.ok(actual.apps.some(x=>x.slug==='discord'));
   assert.ok(!actual.tools.some(x=>x.slug==='steam'||x.slug==='discord'));
+});
+
+test('platform collection includes only tools assigned to that app',()=>{
+  const sample=validateCatalog([
+    {slug:'steam',name:'Steam',category:'gaming',kind:'app'},
+    {slug:'discord',name:'Discord',category:'communication',kind:'app'},
+    {slug:'one',name:'One',category:'software',platforms:['steam']},
+    {slug:'two',name:'Two',category:'software',platforms:['discord']},
+    {slug:'both',name:'Both',category:'software',platforms:['steam','discord']},
+    {slug:'neither',name:'Neither',category:'software'}
+  ]);
+  assert.deepEqual(platformTools(sample,'steam').map(x=>x.slug),['one','both']);
+  assert.deepEqual(platformTools(sample,'discord').map(x=>x.slug),['two','both']);
+  assert.equal(splitCatalog(sample).tools.length,4);
+});
+test('app routes use the collection UI instead of an outbound link',()=>{
+  for(const slug of ['steam','discord']){
+    const html=fs.readFileSync(new URL('../'+slug+'/index.html',import.meta.url),'utf8');
+    assert.ok(html.includes('data-platform="'+slug+'"'));
+    assert.match(html,/href="\.\.\/collection\/"/);
+    assert.match(html,/src="\.\.\/collection\/app\.js"/);
+    for(const id of ['search','clear-search','all','saved','category','count','results']) assert.ok(html.includes('id="'+id+'"'));
+    assert.doesNotMatch(html,/class="open"/);
+  }
 });
