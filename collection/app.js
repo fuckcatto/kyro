@@ -1,10 +1,10 @@
 /* Collection browser. Catalog mutations remain manual in catalog.json. */
 (() => {
   'use strict';
-  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog } = KyroCollection;
+  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories } = KyroCollection;
   const $ = id => document.getElementById(id);
   const favoriteKey = 'kyro:favorites';
-  let items = [], status = 'loading', state = readState(location.search), loading = false;
+  let items = [], apps = [], status = 'loading', state = readState(location.search), loading = false;
   let favorites = new Set();
   function readFavorites() {
     try { favorites = parseFavorites(localStorage.getItem(favoriteKey)); } catch {}
@@ -118,6 +118,58 @@
       $('results').append(row);
     }
   }
+  function renderOverview() {
+    const quick = $('tool-categories'), toolsSection = $('tools-section');
+    const appList = $('apps-list'), appsSection = $('apps-section');
+    const titleCase = name => name.charAt(0).toUpperCase() + name.slice(1);
+    if (quick && toolsSection) {
+      const categories = toolCategories(items);
+      toolsSection.hidden = categories.length === 0;
+      quick.replaceChildren();
+      for (const category of categories) {
+        const button = document.createElement('button');
+        button.className = 'category-chip';
+        button.type = 'button';
+        button.textContent = titleCase(category.name);
+        button.setAttribute('aria-label', 'Browse ' + category.name + ' tools (' + category.count + ')');
+        button.addEventListener('click', () => {
+          setState({ query: '', category: category.name, favoritesOnly: false });
+          const heading = $('all-tools-title');
+          heading?.focus({ preventScroll: true });
+          $('all-tools')?.scrollIntoView({ block: 'start' });
+        });
+        quick.append(button);
+      }
+    }
+    if (appList && appsSection) {
+      appsSection.hidden = apps.length === 0;
+      appList.replaceChildren();
+      const icons = { steam: '../assets/steam.svg', discord: '../assets/discord.svg' };
+      for (const item of apps) {
+        const link = document.createElement('a');
+        link.className = 'app-card';
+        link.href = '../' + item.slug + '/';
+        if (Object.hasOwn(icons, item.slug)) {
+          const icon = document.createElement('img');
+          icon.className = 'app-icon';
+          icon.src = icons[item.slug];
+          icon.alt = '';
+          icon.width = 28;
+          icon.height = 28;
+          link.append(icon);
+        }
+        const name = document.createElement('span');
+        name.className = 'app-name';
+        name.textContent = item.name;
+        const arrow = document.createElement('span');
+        arrow.className = 'entry-arrow';
+        arrow.textContent = '→';
+        arrow.setAttribute('aria-hidden', 'true');
+        link.append(name, arrow);
+        appList.append(link);
+      }
+    }
+  }
   function updateCategories() {
     const select = $('category');
     select.replaceChildren(new Option('All categories', ''));
@@ -134,8 +186,11 @@
       const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(10000) : undefined;
       const response = await fetch('../catalog.json', { signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('Catalog unavailable');
-      items = validateCatalog(await response.json());
+      const parsed = splitCatalog(validateCatalog(await response.json()));
+      items = parsed.tools;
+      apps = parsed.apps;
       status = 'ready';
+      renderOverview();
       updateCategories();
       setState({});
     } catch {
