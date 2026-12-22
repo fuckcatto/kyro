@@ -1,0 +1,65 @@
+/* Pure collection model; shared by the page and offline regression tests. */
+(function (root) {
+  'use strict';
+  const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const reserved = new Set(['collection', 'scripts', 'assets', 'support', '404', 'tests']);
+  const validSlug = value => typeof value === 'string' && value.length <= 100 && slugPattern.test(value) && !reserved.has(value);
+  const normalize = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').trim().toLowerCase();
+  const clean = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
+  function validateCatalog(data) {
+    if (!Array.isArray(data)) throw new TypeError('Invalid catalog');
+    const seen = new Set(), entries = [];
+    for (const item of data) {
+      if (!item || !validSlug(item.slug) || seen.has(item.slug)) continue;
+      const name = clean(item.name, 160), category = clean(item.category, 80).toLowerCase();
+      if (!name || !category) continue;
+      seen.add(item.slug);
+      entries.push({
+        slug: item.slug, name, category,
+        description: clean(item.description, 220),
+        tags: Array.isArray(item.tags) ? item.tags.filter(tag => typeof tag === 'string').map(tag => clean(tag, 50)).filter(Boolean).slice(0, 12) : [],
+      });
+    }
+    if (data.length && !entries.length) throw new TypeError('No valid catalog entries');
+    return entries;
+  }
+  function parseFavorites(value) {
+    try {
+      const parsed = JSON.parse(value || '[]');
+      return new Set(Array.isArray(parsed) ? parsed.filter(validSlug) : []);
+    } catch { return new Set(); }
+  }
+  function readState(search) {
+    const params = new URLSearchParams(search);
+    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().slice(0, 80), favoritesOnly: params.get('view') === 'favorites' };
+  }
+  function writeState(search, state) {
+    const params = new URLSearchParams(search);
+    for (const [key, value] of [['q', state.query], ['category', state.category], ['view', state.favoritesOnly ? 'favorites' : '']]) {
+      if (value) params.set(key, String(value)); else params.delete(key);
+    }
+    return params.toString();
+  }
+  function filterCatalog(entries, state, favorites = new Set()) {
+    const q = normalize(state.query);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const category = normalize(state.category);
+    function rank(entry) {
+      const name = normalize(entry.name), slug = normalize(entry.slug);
+      if (!q) return 0;
+      if (name === q || slug === q) return 0;
+      if (name.startsWith(q)) return 1;
+      if (tokens.every(token => name.includes(token))) return 2;
+      return 3;
+    }
+    return entries.filter(entry => {
+      if (state.favoritesOnly && !favorites.has(entry.slug)) return false;
+      if (category && normalize(entry.category) !== category) return false;
+      const haystack = normalize([entry.name, entry.slug, entry.category, entry.description, ...(entry.tags || [])].join(' '));
+      return tokens.every(token => haystack.includes(token));
+    }).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  }
+  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.KyroCollection = api;
+})(globalThis);
