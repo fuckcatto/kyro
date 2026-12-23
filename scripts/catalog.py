@@ -19,7 +19,7 @@ def read_json(path):
     except (ValueError, OSError) as exc:
         raise ValueError(f"{path.relative_to(ROOT)}: {exc}") from exc
 
-def tool_files(folder, default_category="software", platform=None):
+def tool_files(folder, default_category="general", platform=None):
     items = []
     legacy = folder / "tools.json"
     if legacy.exists():
@@ -38,6 +38,12 @@ def tool_files(folder, default_category="software", platform=None):
             raise ValueError("Each tool must be an object")
         item = dict(raw)
         item.setdefault("category", default_category)
+        if isinstance(item["category"], str):
+            item["category"] = item["category"].strip().lower()
+            if item["category"] == "discovery":
+                item["category"] = "general"
+        item["starred"] = item.get("starred") in (True, "true")
+        item["kind"] = "tool"
         if platform:
             item["platforms"] = [platform]
         result.append(item)

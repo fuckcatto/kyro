@@ -143,3 +143,5 @@ test('Kyro Picks accept string and boolean flags and filter exclusively by curat
  assert.deepEqual(filterCatalog(sample,state).map(x=>x.slug),['b','c','a']);
  assert.deepEqual(filterCatalog(sample,{...state,favoritesOnly:true},new Set(['a'])).map(x=>x.slug),['b','c']);
 });
+
+test('Starred deep links and legacy Discovery normalization',()=>{assert.equal(readState('?view=starred').favoritesOnly,true);assert.equal(readState('?category=discovery').category,'general');assert.equal(toolCategories(validateCatalog([{slug:'x',name:'X',category:'discovery'}])).length,0);});

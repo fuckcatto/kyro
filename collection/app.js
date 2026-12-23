@@ -1,7 +1,7 @@
 /* Collection browser. Catalog mutations remain manual in catalog.json. */
 (() => {
   'use strict';
-  const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = KyroCollection;
+  const { validateCatalog, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = KyroCollection;
   const platform = document.body.dataset.platform || '';
   const platformName = document.body.dataset.platformName || '';
   const $ = id => document.getElementById(id);
@@ -138,7 +138,7 @@
         pick.setAttribute('aria-label', 'Kyro Pick');
         name.append(pick);
       }
-      if (item.description || (!state.category && !platform)) {
+      if (item.description) {
         const description = document.createElement('span');
         description.className = 'entry-description';
         description.textContent = item.description || titleCase(item.category);
@@ -176,7 +176,7 @@
       if (all) { $('hub').querySelector('h1').textContent = 'All apps'; $('tools-section').hidden = true; $('hub').querySelector('.hub-search').hidden = true; $('hub').querySelector('.quick-links').hidden = true; }
       const featured = apps.filter(item => item.featured).slice(0,4);
       const more = $('view-all-apps');
-      if (more) { more.hidden = apps.length <= featured.length; more.textContent = all ? 'Back to collection' : 'View all apps'; more.href = all ? './' : '?apps=all'; }
+      if (more) { more.hidden = !all && apps.length <= featured.length; more.textContent = all ? 'Back to collection' : 'View all apps'; more.href = all ? './' : '?apps=all'; }
       const icons = Object.fromEntries(apps.filter(item => item.icon).map(item => [item.slug, '../configs/apps/' + item.slug + '/icon.svg']));
       for (const item of (all ? apps : featured)) {
         const link = document.createElement('a');
@@ -251,7 +251,7 @@
     onHub = isCollection && !browseMode(location.search, location.hash);
     showView();
     state = readState(location.search);
-    if (status === 'ready') updateCategories();
+    if (status === 'ready') { renderOverview(); updateCategories(); }
     syncControls();
     render();
   });

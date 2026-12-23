@@ -11,7 +11,7 @@
     const seen = new Set(), entries = [];
     for (const item of data) {
       if (!item || !validSlug(item.slug) || seen.has(item.slug)) continue;
-      const name = clean(item.name, 160), category = clean(item.category, 80).toLowerCase();
+      const name = clean(item.name, 160), category = clean(item.category, 80).toLowerCase().replace(/^discovery$/, 'general');
       if (!name || !category) continue;
       seen.add(item.slug);
       entries.push({
@@ -37,7 +37,7 @@
   }
   function readState(search) {
     const params = new URLSearchParams(search);
-    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().slice(0, 80), favoritesOnly: params.get('view') === 'favorites' };
+    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().replace(/^discovery$/, 'general').slice(0, 80), favoritesOnly: ['starred','favorites'].includes(params.get('view')) };
   }
   function writeState(search, state) {
     const params = new URLSearchParams(search);
@@ -74,7 +74,7 @@
   function toolCategories(entries) {
     const counts = new Map();
     for (const entry of entries) {
-      if (entry.kind === 'app') continue;
+      if (entry.kind === 'app' || entry.category === 'general') continue;
       counts.set(entry.category, (counts.get(entry.category) || 0) + 1);
     }
     return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
