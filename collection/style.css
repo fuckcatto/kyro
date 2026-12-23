@@ -45,7 +45,6 @@
 .count{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
 .load-status{color:var(--muted);font-size:14px}
 .load-status:empty{display:none}
-#results:not(:empty){background:#100c17c9;border:1px solid var(--line);border-radius:17px;padding:0 15px}
 #results:has(.empty){background:none;border:0;padding:0}
 .entry{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line)}
 .entry:last-child{border:0}
@@ -86,7 +85,6 @@
 .platform-logo{width:42px;height:42px}
 .list-toolbar{gap:7px}
 .count{margin-left:auto}
-#results:not(:empty){padding:0 11px}
 .entry a{gap:10px}
 }
 @media(max-width:365px){.app-grid{grid-template-columns:1fr}.category-list{padding:4px 8px}.count{white-space:normal}}
@@ -135,4 +133,4 @@
 @media(prefers-reduced-transparency:reduce){.app-card,.category-link,.entry,.quiet-action,.search input:not([type=hidden]){background:#17121f;backdrop-filter:none;box-shadow:none}}
 
 /* Results are standalone glass cards, not a panel inside a panel. */
-#results{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+#results,#results:not(:empty){background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
