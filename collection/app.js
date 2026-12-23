@@ -5,7 +5,6 @@
   const platform = document.body.dataset.platform || '';
   const platformName = document.body.dataset.platformName || '';
   const $ = id => document.getElementById(id);
-  const favoriteKey = 'kyro:favorites';
   const isCollection = document.body.dataset.page === 'collection';
   let onHub = isCollection && !browseMode(location.search, location.hash);
   function showView() {
@@ -16,11 +15,6 @@
   }
   showView();
   let items = [], apps = [], status = 'loading', state = readState(location.search), loading = false;
-  let favorites = new Set();
-  function readFavorites() {
-    try { favorites = parseFavorites(localStorage.getItem(favoriteKey)); } catch {}
-  }
-  readFavorites();
   const star = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
   // Static outline icons sourced from 21st.dev; never interpolate catalog text into SVG.
   const glyphs = Object.freeze({
@@ -53,13 +47,13 @@
     if (onHub) return;
     $('search').value = state.query;
     if (isCollection) {
-      $('browse-title').textContent = state.favoritesOnly ? 'Favorites' : state.category ? titleCase(state.category) : 'All tools';
+      $('browse-title').textContent = state.favoritesOnly ? 'Starred' : state.category ? titleCase(state.category) : 'All tools';
     }
     $('clear-search').hidden = !state.query;
     $('category').value = state.category;
     const toggle = $('saved');
     const label = document.createElement('span');
-    label.textContent = state.favoritesOnly ? 'All tools' : 'Favorites';
+    label.textContent = state.favoritesOnly ? 'All tools' : 'Starred';
     toggle.innerHTML = state.favoritesOnly ? allIcon : star;
     toggle.append(label);
   }
@@ -114,14 +108,14 @@
       empty('Could not load the collection.', 'Try again', load);
       return;
     }
-    const savedCount = items.filter(entry => favorites.has(entry.slug)).length;
-    const visible = filterCatalog(items, state, favorites);
+    const savedCount = items.filter(entry => entry.starred).length;
+    const visible = filterCatalog(items, state);
     const baseCount = state.favoritesOnly ? savedCount : items.length;
     $('count').hidden = items.length === 0;
     $('count').textContent = visible.length === baseCount ? plural(visible.length, 'tool') : visible.length + ' of ' + plural(baseCount, 'tool');
     if (!visible.length) {
       if (!items.length) empty(platform ? 'No ' + platformName + ' tools yet.' : 'No tools have been added yet.', platform ? 'Browse all tools' : null, '../collection/?browse=1');
-      else if (state.favoritesOnly && !savedCount) empty('No favorites yet.', 'Browse all tools', () => setState({ favoritesOnly: false, query: '', category: '' }));
+      else if (state.favoritesOnly && !savedCount) empty('No Kyro Picks yet.', 'Browse all tools', () => setState({ favoritesOnly: false, query: '', category: '' }));
       else empty('No matching tools.', 'Clear filters', () => setState({ query: '', category: '' }));
       return;
     }
@@ -151,28 +145,7 @@
         label.append(description);
       }
       a.append(categoryIcon(item.category), label);
-      const button = document.createElement('button');
-      button.className = 'star';
-      button.innerHTML = star;
-      function updateFavorite() {
-        const saved = favorites.has(item.slug);
-        button.setAttribute('aria-pressed', String(saved));
-        button.setAttribute('aria-label', (saved ? 'Remove favorite: ' : 'Add favorite: ') + item.name);
-        button.title = saved ? 'Remove favorite' : 'Add favorite';
-      }
-      updateFavorite();
-      button.addEventListener('click', () => {
-        if (favorites.has(item.slug)) favorites.delete(item.slug); else favorites.add(item.slug);
-        try { localStorage.setItem(favoriteKey, JSON.stringify([...favorites])); } catch {}
-        syncControls();
-        if (state.favoritesOnly) {
-          const index = visible.indexOf(item);
-          render();
-          const buttons = $('results').querySelectorAll('.star');
-          (buttons[Math.min(index, buttons.length - 1)] || $('saved')).focus();
-        } else updateFavorite();
-      });
-      row.append(a, button);
+      row.append(a);
       $('results').append(row);
     }
   }
@@ -282,8 +255,6 @@
     syncControls();
     render();
   });
-  addEventListener('storage', event => { if (event.key === favoriteKey || event.key === null) { readFavorites(); syncControls(); render(); } });
-  addEventListener('pageshow', event => { if (event.persisted) { readFavorites(); syncControls(); render(); } });
   syncControls();
   load();
 })();

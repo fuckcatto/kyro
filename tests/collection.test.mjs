@@ -21,10 +21,10 @@ test('searches across words, tags, description, category and accents',()=>{
   assert.deepEqual(filterCatalog(entries,{...state,query:'creative free'}).map(x=>x.slug),['alpha']);
   assert.equal(filterCatalog(entries,{...state,query:'alpha'})[0].slug,'alpha');
 });
-test('combines favorites and category filters and preserves original data',()=>{
+test('combines starred and category filters and preserves original data',()=>{
   const saved=parseFavorites('["alpha","zebra","../bad","alpha"]');
   assert.deepEqual([...saved],['alpha','zebra']);
-  assert.deepEqual(filterCatalog(entries,{...state,category:'software',favoritesOnly:true},saved).map(x=>x.slug),['alpha']);
+  assert.deepEqual(filterCatalog(entries,{...state,category:'software',favoritesOnly:true},saved).map(x=>x.slug),[]);
   assert.deepEqual(filterCatalog(entries,{...state,query:'missing'}),[]);
   assert.deepEqual(entries.map(x=>x.slug),['alpha','alpha-studio','cafe','zebra']);
 });
@@ -63,7 +63,7 @@ test('collection starts with an uncluttered hub and separate browse view',()=>{
   assert.match(html,/id="hub"/);
   assert.match(html,/id="browser" hidden/);
   assert.match(html,/href="\?browse=1"/);
-  assert.match(html,/href="\?browse=1&amp;view=favorites"/);
+  assert.match(html,/href="\?browse=1&amp;view=starred"/);
   assert.match(html,/name="browse" value="1"/);
   assert.ok(html.indexOf('id="apps-section"')<html.indexOf('id="tools-section"'));
   assert.equal(browseMode(''),false);
@@ -137,9 +137,9 @@ test('browse controls have one favorites action, not duplicate mode buttons',()=
   }
 });
 
-test('Kyro Picks accept string and boolean flags and remain independent of favorites',()=>{
+test('Kyro Picks accept string and boolean flags and filter exclusively by curated stars',()=>{
  const sample=validateCatalog([{slug:'a',name:'A',category:'software',starred:'false'},{slug:'b',name:'B',category:'software',starred:'true'},{slug:'c',name:'C',category:'software',starred:true}]);
  assert.deepEqual(sample.map(x=>x.starred),[false,true,true]);
  assert.deepEqual(filterCatalog(sample,state).map(x=>x.slug),['b','c','a']);
- assert.deepEqual(filterCatalog(sample,{...state,favoritesOnly:true},new Set(['a'])).map(x=>x.slug),['a']);
+ assert.deepEqual(filterCatalog(sample,{...state,favoritesOnly:true},new Set(['a'])).map(x=>x.slug),['b','c']);
 });

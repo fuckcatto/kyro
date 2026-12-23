@@ -30,4 +30,4 @@ GitHub Actions builds and validates the site automatically on main. Check the Ac
 All configs are public. Never put passwords, keys or private information here.
 
 ## Kyro Picks
-Add `"starred": "true"` to a tool to show a filled Kyro Pick star and prioritize it within matching search ranks. `"false"` or omission leaves it normal. JSON booleans also work. Personal Favorites are independent.
+Add `"starred": "true"` to a tool to show a filled Kyro Pick star and prioritize it within matching search ranks. `"false"` or omission leaves it normal. JSON booleans also work. Starred shows only official Kyro Picks. Visitors cannot change these selections.

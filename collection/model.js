@@ -33,7 +33,7 @@
   }
   function browseMode(search, hash = '') {
     const params = new URLSearchParams(search);
-    return params.has('browse') || params.has('q') || params.has('category') || params.get('view') === 'favorites' || hash === '#all-tools';
+    return params.has('browse') || params.has('q') || params.has('category') || ['starred','favorites'].includes(params.get('view')) || hash === '#all-tools';
   }
   function readState(search) {
     const params = new URLSearchParams(search);
@@ -41,7 +41,7 @@
   }
   function writeState(search, state) {
     const params = new URLSearchParams(search);
-    for (const [key, value] of [['q', state.query], ['category', state.category], ['view', state.favoritesOnly ? 'favorites' : '']]) {
+    for (const [key, value] of [['q', state.query], ['category', state.category], ['view', state.favoritesOnly ? 'starred' : '']]) {
       if (value) params.set(key, String(value)); else params.delete(key);
     }
     return params.toString();
@@ -59,7 +59,7 @@
       return 3;
     }
     return entries.filter(entry => {
-      if (state.favoritesOnly && !favorites.has(entry.slug)) return false;
+      if (state.favoritesOnly && !entry.starred) return false;
       if (category && normalize(entry.category) !== category) return false;
       const haystack = normalize([entry.name, entry.slug, entry.category, entry.description, ...(entry.tags || [])].join(' '));
       return tokens.every(token => haystack.includes(token));
