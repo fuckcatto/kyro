@@ -184,7 +184,7 @@
         const title = document.createElement('span');
         title.className = 'category-name';
         title.textContent = titleCase(category.name);
-        link.append(categoryIcon(category.name), title, chevron());
+        link.append(categoryIcon(category.name), title);
         quick.append(link);
       }
     }
@@ -192,9 +192,10 @@
       appsSection.hidden = apps.length === 0;
       appList.replaceChildren();
       const all = new URLSearchParams(location.search).get('apps') === 'all';
+      if (all) { $('hub').querySelector('h1').textContent = 'All apps'; $('tools-section').hidden = true; $('hub').querySelector('.hub-search').hidden = true; $('hub').querySelector('.quick-links').hidden = true; }
       const featured = apps.filter(item => item.featured).slice(0,4);
       const more = $('view-all-apps');
-      if (more) { more.hidden = apps.length <= featured.length; more.textContent = all ? 'Featured apps' : 'View all apps'; more.href = all ? './' : '?apps=all'; }
+      if (more) { more.hidden = apps.length <= featured.length; more.textContent = all ? 'Back to collection' : 'View all apps'; more.href = all ? './' : '?apps=all'; }
       const icons = Object.fromEntries(apps.filter(item => item.icon).map(item => [item.slug, '../configs/apps/' + item.slug + '/icon.svg']));
       for (const item of (all ? apps : featured)) {
         const link = document.createElement('a');
