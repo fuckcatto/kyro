@@ -37,7 +37,7 @@
   }
   function readState(search) {
     const params = new URLSearchParams(search);
-    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().replace(/^discovery$/, 'general').replace(/^software$/, 'tools').slice(0, 80), favoritesOnly: ['starred','favorites'].includes(params.get('view')) };
+    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().replace(/^software$/, 'tools').slice(0, 80), favoritesOnly: ['starred','favorites'].includes(params.get('view')) };
   }
   function writeState(search, state) {
     const params = new URLSearchParams(search);
@@ -60,7 +60,7 @@
     }
     return entries.filter(entry => {
       if (state.favoritesOnly && !entry.starred) return false;
-      if (category && normalize(entry.category) !== category) return false;
+      if (category && category !== 'discovery' && normalize(entry.category) !== category) return false;
       const haystack = normalize([entry.name, entry.slug, entry.category, entry.description, ...(entry.tags || [])].join(' '));
       return tokens.every(token => haystack.includes(token));
     }).sort((a, b) => rank(a) - rank(b) || Number(Boolean(b.starred)) - Number(Boolean(a.starred)) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));

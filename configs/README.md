@@ -32,6 +32,6 @@ All configs are public. Never put passwords, keys or private information here.
 ## Kyro Picks
 Add `"starred": "true"` to a tool to show a filled Kyro Pick star and prioritize it within matching search ranks. `"false"` or omission leaves it normal. JSON booleans also work. Starred shows only official Kyro Picks. Visitors cannot change these selections.
 
-Uncategorized general tools appear in All tools, not a redundant Discovery tile. Legacy discovery categories are treated as general. Explicit categories generate their own tiles automatically.
+Discovery automatically includes every tool across all apps and categories. No duplicate config files are needed. Explicit categories generate their own filtered tiles.
 
 The former software category is displayed as Tools. Existing `software` values remain supported; use `tools` for new entries.

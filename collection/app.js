@@ -50,7 +50,7 @@
       $('browse-title').textContent = state.favoritesOnly ? 'Starred' : state.category ? titleCase(state.category) : 'All tools';
     }
     $('clear-search').hidden = !state.query;
-    $('category').value = state.category;
+    $('category').value = state.category === 'discovery' ? '' : state.category;
     const toggle = $('saved');
     const label = document.createElement('span');
     label.textContent = state.favoritesOnly ? 'All tools' : 'Starred';
@@ -154,13 +154,13 @@
     const appList = $('apps-list'), appsSection = $('apps-section');
     const titleCase = name => name.charAt(0).toUpperCase() + name.slice(1);
     if (quick && toolsSection) {
-      const categories = toolCategories(items);
+      const categories = [{name: 'discovery', count: items.length}, ...toolCategories(items)];
       toolsSection.hidden = categories.length === 0;
       quick.replaceChildren();
       for (const category of categories) {
         const link = document.createElement('a');
         link.className = 'category-link';
-        link.href = '?browse=1&category=' + encodeURIComponent(category.name);
+        link.href = category.name === 'discovery' ? '?browse=1&category=discovery' : '?browse=1&category=' + encodeURIComponent(category.name);
         link.setAttribute('aria-label', 'Browse ' + category.name + ' tools');
         const title = document.createElement('span');
         title.className = 'category-name';
@@ -210,7 +210,7 @@
     select.replaceChildren(new Option('All categories', ''));
     const categories = [...new Set(items.map(entry => entry.category))].sort();
     for (const category of categories) select.append(new Option(category.charAt(0).toUpperCase() + category.slice(1), category));
-    if (!categories.includes(state.category)) state.category = '';
+    if (!categories.includes(state.category) && state.category !== 'discovery') state.category = '';
     select.hidden = categories.length <= 1;
   }
   async function load() {

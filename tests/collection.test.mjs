@@ -144,6 +144,8 @@ test('Kyro Picks accept string and boolean flags and filter exclusively by curat
  assert.deepEqual(filterCatalog(sample,{...state,favoritesOnly:true},new Set(['a'])).map(x=>x.slug),['b','c']);
 });
 
-test('Starred deep links and legacy Discovery normalization',()=>{assert.equal(readState('?view=starred').favoritesOnly,true);assert.equal(readState('?category=discovery').category,'general');assert.equal(toolCategories(validateCatalog([{slug:'x',name:'X',category:'discovery'}])).length,0);});
+test('Starred deep links and legacy Discovery normalization',()=>{assert.equal(readState('?view=starred').favoritesOnly,true);assert.equal(readState('?category=discovery').category,'discovery');assert.equal(toolCategories(validateCatalog([{slug:'x',name:'X',category:'discovery'}])).length,0);});
 
 test('legacy software category maps to Tools',()=>{assert.equal(readState('?category=software').category,'tools');assert.equal(validateCatalog([{slug:'x',name:'X',category:'software'}])[0].category,'tools');});
+
+test('Discovery includes every tool regardless of category',()=>{assert.equal(filterCatalog(entries,{...state,category:'discovery'}).length,entries.length);});
