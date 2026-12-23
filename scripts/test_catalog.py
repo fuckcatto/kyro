@@ -62,6 +62,18 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(mod.links([app]), 0)
             opener.assert_not_called()
 
+    def test_individual_config_files(self):
+        folder = self.root / "configs/apps/demo"
+        (folder / "tools").mkdir(parents=True)
+        (folder / "app.json").write_text('{"name":"Demo"}')
+        (folder / "tools/sample.json").write_text('{"name":"Sample","url":"https://example.com/"}')
+        items = mod.catalog()
+        self.assertEqual(items[1]["slug"], "sample")
+        self.assertEqual(items[1]["platforms"], ["demo"])
+        self.assertEqual(items[1]["category"], "software")
+        self.assertEqual(mod.generate(items), 0)
+        self.assertEqual(mod.generate(items, True), 0)
+
     def test_link_results(self):
         response = MagicMock()
         response.__enter__.return_value.status = 200

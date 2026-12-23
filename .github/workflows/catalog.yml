@@ -1,4 +1,4 @@
-name: Catalog validation
+name: Build and validate Kyro
 on:
   push:
     branches: [main]
@@ -6,8 +6,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: kyro-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  validate:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +18,32 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p 'test_*.py'
+      - run: python scripts/catalog.py generate
       - run: python scripts/catalog.py check
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test tests/*.test.mjs
+      - name: Prepare public site
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/kyro-site
+          python scripts/stage_site.py /tmp/kyro-site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: /tmp/kyro-site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

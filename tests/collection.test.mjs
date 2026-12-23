@@ -42,7 +42,7 @@ test('page uses separate scripts and has accessible search, filters, results and
   for(const id of ['search','clear-search','saved','category','count','results'])assert.match(html,new RegExp('id="'+id+'"'));
   assert.match(html,/aria-label="Clear search"/);
   assert.match(html,/role="status"/);
-  assert.ok(html.indexOf('src="./model.js"')<html.indexOf('src="./app.js?v='));
+  assert.ok(html.indexOf('src="./model.js?v=')<html.indexOf('src="./app.js?v='));
   assert.match(html,/src="\.\.\/background\.js"/);
 });
 test('current catalog loads without dropping its manually selected resources',()=>{

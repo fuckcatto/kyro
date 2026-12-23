@@ -13,19 +13,55 @@ from urllib.error import HTTPError, URLError
 ROOT = Path(__file__).resolve().parent.parent
 RESERVED = {"collection", "scripts", "assets", "support", "404", "tests", "configs"}
 
+def read_json(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"{path.relative_to(ROOT)}: {exc}") from exc
+
+def tool_files(folder, default_category="software", platform=None):
+    items = []
+    legacy = folder / "tools.json"
+    if legacy.exists():
+        raw = read_json(legacy)
+        if not isinstance(raw, list):
+            raise ValueError(f"{legacy.relative_to(ROOT)} must contain a JSON array")
+        items.extend(raw)
+    for path in sorted((folder / "tools").glob("*.json")):
+        raw = read_json(path)
+        if not isinstance(raw, dict):
+            raise ValueError(f"{path.relative_to(ROOT)} must contain a JSON object")
+        items.append(dict(raw, slug=path.stem))
+    result = []
+    for raw in items:
+        if not isinstance(raw, dict):
+            raise ValueError("Each tool must be an object")
+        item = dict(raw)
+        item.setdefault("category", default_category)
+        if platform:
+            item["platforms"] = [platform]
+        result.append(item)
+    return result
+
 def catalog():
     config = ROOT / "configs"
     if config.is_dir():
-        data = json.loads((config / "tools.json").read_text(encoding="utf-8"))
-        for folder in sorted((config / "apps").iterdir(), key=lambda p: (["steam", "discord", "spotify", "roblox", "youtube"].index(p.name) if p.name in ["steam", "discord", "spotify", "roblox", "youtube"] else 99, p.name)):
-            if not folder.is_dir() or not (folder / "app.json").is_file():
+        data = tool_files(config)
+        order = ["steam", "discord", "spotify", "roblox", "youtube"]
+        for folder in sorted((config / "apps").iterdir(), key=lambda p: (order.index(p.name) if p.name in order else 99, p.name)):
+            if not folder.is_dir() or folder.name.startswith("."):
                 continue
-            app = json.loads((folder / "app.json").read_text(encoding="utf-8"))
+            app = read_json(folder / "app.json")
+            if not isinstance(app, dict):
+                raise ValueError(f"{folder.name}/app.json must contain an object")
+            app.setdefault("category", "software")
+            app.setdefault("featured", False)
+            if not isinstance(app["featured"], bool):
+                raise ValueError(f"{folder.name}: featured must be true or false")
             data.append(dict(app, slug=folder.name, kind="app", icon=(folder / "icon.svg").is_file()))
-            for tool in json.loads((folder / "tools.json").read_text(encoding="utf-8")):
-                data.append(dict(tool, platforms=[folder.name]))
+            data.extend(tool_files(folder, app["category"], folder.name))
     else:
-        data = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        data = read_json(ROOT / "catalog.json")
     if not isinstance(data, list):
         raise ValueError("Catalog must be a list")
     seen = set()
