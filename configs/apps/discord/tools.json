@@ -1,1 +1,7 @@
-[]
+{
+  "name": "Requestrr",
+  "url": "https://github.com/thomst08/requestrr",
+  "description": "Discord bot for *arr media requests.",
+  "category": "tools",
+  "tags": ["discord", "arr", "requests"]
+}
