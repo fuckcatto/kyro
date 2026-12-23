@@ -28,3 +28,6 @@ Edit or delete the individual JSON file. Keep filenames unchanged to preserve li
 GitHub Actions builds and validates the site automatically on main. Check the Actions tab for results. GitHub Pages must use GitHub Actions as its source (Settings → Pages). Generated pages are published as an artifact, not committed back to main. Never edit generated catalog.json or route HTML. If validation fails, the last successful Actions deployment stays live.
 
 All configs are public. Never put passwords, keys or private information here.
+
+## Kyro Picks
+Add `"starred": "true"` to a tool to show a filled Kyro Pick star and prioritize it within matching search ranks. `"false"` or omission leaves it normal. JSON booleans also work. Personal Favorites are independent.

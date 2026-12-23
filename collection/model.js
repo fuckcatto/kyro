@@ -15,7 +15,7 @@
       if (!name || !category) continue;
       seen.add(item.slug);
       entries.push({
-        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true,
+        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true, starred: item.starred === true || item.starred === 'true',
         kind: item.kind === 'app' ? 'app' : 'tool',
         platforms: Array.isArray(item.platforms) ? [...new Set(item.platforms.filter(validSlug))] : [],
         description: clean(item.description, 220),
@@ -63,7 +63,7 @@
       if (category && normalize(entry.category) !== category) return false;
       const haystack = normalize([entry.name, entry.slug, entry.category, entry.description, ...(entry.tags || [])].join(' '));
       return tokens.every(token => haystack.includes(token));
-    }).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    }).sort((a, b) => rank(a) - rank(b) || Number(Boolean(b.starred)) - Number(Boolean(a.starred)) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
   }
   function splitCatalog(entries) {
     return { tools: entries.filter(entry => entry.kind !== 'app'), apps: entries.filter(entry => entry.kind === 'app') };

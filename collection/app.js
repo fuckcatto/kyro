@@ -136,6 +136,14 @@
       name.className = 'entry-name';
       name.textContent = item.name;
       label.append(name);
+      if (item.starred) {
+        const pick = document.createElement('span');
+        pick.className = 'kyro-pick';
+        pick.title = 'Kyro Pick';
+        pick.innerHTML = star;
+        pick.setAttribute('aria-label', 'Kyro Pick');
+        name.append(pick);
+      }
       if (item.description || (!state.category && !platform)) {
         const description = document.createElement('span');
         description.className = 'entry-description';

@@ -136,3 +136,10 @@ test('browse controls have one favorites action, not duplicate mode buttons',()=
     assert.match(html,/aria-label="Category"/);
   }
 });
+
+test('Kyro Picks accept string and boolean flags and remain independent of favorites',()=>{
+ const sample=validateCatalog([{slug:'a',name:'A',category:'software',starred:'false'},{slug:'b',name:'B',category:'software',starred:'true'},{slug:'c',name:'C',category:'software',starred:true}]);
+ assert.deepEqual(sample.map(x=>x.starred),[false,true,true]);
+ assert.deepEqual(filterCatalog(sample,state).map(x=>x.slug),['b','c','a']);
+ assert.deepEqual(filterCatalog(sample,{...state,favoritesOnly:true},new Set(['a'])).map(x=>x.slug),['a']);
+});
