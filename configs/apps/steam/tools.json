@@ -1,1 +1,14 @@
-[]
+{
+  "name": "lua.tools",
+  "url": "https://lua.tools/",
+  "description": "Steam manifest downloads and depot tools.",
+  "category": "gaming",
+  "tags": ["steam", "manifest", "depot"]
+}
+{
+  "name": "CreamInstaller",
+  "url": "https://github.com/FroggMaster/CreamInstaller",
+  "description": "DLC unlocker installer for Steam, Epic and Ubisoft games.",
+  "category": "gaming",
+  "tags": ["steam", "epic", "ubisoft", "dlc", "unlocker"]
+}
