@@ -17,7 +17,7 @@ def catalog():
     config = ROOT / "configs"
     if config.is_dir():
         data = json.loads((config / "tools.json").read_text(encoding="utf-8"))
-        for folder in sorted((config / "apps").iterdir()):
+        for folder in sorted((config / "apps").iterdir(), key=lambda p: (["steam", "discord", "spotify", "roblox", "youtube"].index(p.name) if p.name in ["steam", "discord", "spotify", "roblox", "youtube"] else 99, p.name)):
             if not folder.is_dir() or not (folder / "app.json").is_file():
                 continue
             app = json.loads((folder / "app.json").read_text(encoding="utf-8"))
@@ -78,7 +78,8 @@ def generate(items, check=False):
         if item.get("kind") == "app":
             template = Path(__file__).with_name("platform-template.html").read_text(encoding="utf-8")
             icon = f\'../configs/apps/{item["slug"]}/icon.svg\' if item.get("icon") else {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
-            values["MARK"] = f'<img class="platform-logo" src="{icon if icon.startswith(\'../\') else \'../assets/\' + icon}" width="48" height="48" alt="">' if icon else ""
+            src = icon if icon and icon.startswith("../") else "../assets/" + icon if icon else ""
+            values["MARK"] = f'<img class="platform-logo" src="{src}" width="48" height="48" alt="">' if src else ""
         else:
             template = Path(__file__).with_name("resource-template.html").read_text(encoding="utf-8")
             values["URL"] = html.escape(item["url"], quote=True)

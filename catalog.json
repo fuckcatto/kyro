@@ -35,45 +35,43 @@
     "description": "Public media, documentaries, and educational programs."
   },
   {
-    "slug": "steam",
     "name": "Steam",
     "category": "gaming",
-    "kind": "app",
-    "description": "Tools for Steam.",
     "featured": true,
+    "slug": "steam",
+    "kind": "app",
     "icon": true
   },
   {
-    "slug": "discord",
     "name": "Discord",
     "category": "communication",
-    "kind": "app",
-    "description": "Tools for Discord.",
     "featured": true,
+    "slug": "discord",
+    "kind": "app",
     "icon": true
   },
   {
-    "slug": "spotify",
     "name": "Spotify",
     "category": "entertainment",
-    "kind": "app",
     "featured": true,
+    "slug": "spotify",
+    "kind": "app",
     "icon": true
   },
   {
-    "slug": "roblox",
     "name": "Roblox",
     "category": "entertainment",
-    "kind": "app",
     "featured": true,
+    "slug": "roblox",
+    "kind": "app",
     "icon": true
   },
   {
-    "slug": "youtube",
     "name": "YouTube",
     "category": "entertainment",
-    "kind": "app",
     "featured": false,
+    "slug": "youtube",
+    "kind": "app",
     "icon": true
   }
 ]
