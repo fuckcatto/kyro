@@ -11,7 +11,7 @@
     const seen = new Set(), entries = [];
     for (const item of data) {
       if (!item || !validSlug(item.slug) || seen.has(item.slug)) continue;
-      const name = clean(item.name, 160), category = clean(item.category, 80).toLowerCase().replace(/^discovery$/, 'general');
+      const name = clean(item.name, 160), category = clean(item.category, 80).toLowerCase().replace(/^discovery$/, 'general').replace(/^software$/, 'tools');
       if (!name || !category) continue;
       seen.add(item.slug);
       entries.push({
@@ -37,7 +37,7 @@
   }
   function readState(search) {
     const params = new URLSearchParams(search);
-    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().replace(/^discovery$/, 'general').slice(0, 80), favoritesOnly: ['starred','favorites'].includes(params.get('view')) };
+    return { query: (params.get('q') || '').slice(0, 100), category: (params.get('category') || '').trim().toLowerCase().replace(/^discovery$/, 'general').replace(/^software$/, 'tools').slice(0, 80), favoritesOnly: ['starred','favorites'].includes(params.get('view')) };
   }
   function writeState(search, state) {
     const params = new URLSearchParams(search);

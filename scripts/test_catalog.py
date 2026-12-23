@@ -70,7 +70,7 @@ class CatalogTests(unittest.TestCase):
         items = mod.catalog()
         self.assertEqual(items[1]["slug"], "sample")
         self.assertEqual(items[1]["platforms"], ["demo"])
-        self.assertEqual(items[1]["category"], "software")
+        self.assertEqual(items[1]["category"], "tools")
         self.assertEqual(mod.generate(items), 0)
         self.assertEqual(mod.generate(items, True), 0)
 

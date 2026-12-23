@@ -40,6 +40,8 @@ def tool_files(folder, default_category="general", platform=None):
         item.setdefault("category", default_category)
         if isinstance(item["category"], str):
             item["category"] = item["category"].strip().lower()
+            if item["category"] == "software":
+                item["category"] = "tools"
             if item["category"] == "discovery":
                 item["category"] = "general"
         item["starred"] = item.get("starred") in (True, "true")

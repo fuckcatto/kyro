@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import model from '../collection/model.js';
 const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = model;
 const entries=validateCatalog([
-  {slug:'alpha',name:'Alpha',category:'software',description:'Desktop editor',tags:['free','creative']},
-  {slug:'alpha-studio',name:'Alpha Studio',category:'software',description:'Design tools'},
+  {slug:'alpha',name:'Alpha',category:'tools',description:'Desktop editor',tags:['free','creative']},
+  {slug:'alpha-studio',name:'Alpha Studio',category:'tools',description:'Design tools'},
   {slug:'cafe',name:'Café',category:'discovery',description:'Digital library',tags:['books']},
   {slug:'zebra',name:'Zebra',category:'gaming',description:'Indie games'}
 ]);
@@ -24,14 +24,14 @@ test('searches across words, tags, description, category and accents',()=>{
 test('combines starred and category filters and preserves original data',()=>{
   const saved=parseFavorites('["alpha","zebra","../bad","alpha"]');
   assert.deepEqual([...saved],['alpha','zebra']);
-  assert.deepEqual(filterCatalog(entries,{...state,category:'software',favoritesOnly:true},saved).map(x=>x.slug),[]);
+  assert.deepEqual(filterCatalog(entries,{...state,category:'tools',favoritesOnly:true},saved).map(x=>x.slug),[]);
   assert.deepEqual(filterCatalog(entries,{...state,query:'missing'}),[]);
   assert.deepEqual(entries.map(x=>x.slug),['alpha','alpha-studio','cafe','zebra']);
 });
 test('restores filters from URL and retains unrelated URL parameters',()=>{
-  const initial='?view=favorites&q=alpha+studio&category=Software&ref=discord';
+  const initial='?view=favorites&q=alpha+studio&category=Tools&ref=discord';
   const restored=readState(initial);
-  assert.deepEqual(restored,{query:'alpha studio',category:'software',favoritesOnly:true});
+  assert.deepEqual(restored,{query:'alpha studio',category:'tools',favoritesOnly:true});
   const updated=writeState(initial,{query:'',category:'',favoritesOnly:false});
   assert.equal(updated,'ref=discord');
   assert.equal(readState('?q='+'a'.repeat(500)).query.length,100);
@@ -51,11 +51,11 @@ test('current catalog loads without dropping its manually selected resources',()
 });
 
 test('apps are separate from the searchable tool catalog',()=>{
-  const sample=validateCatalog([{slug:'a',name:'A',category:'software'},{slug:'b',name:'B',category:'gaming',kind:'app'},{slug:'c',name:'C',category:'software',kind:'tool'}]);
+  const sample=validateCatalog([{slug:'a',name:'A',category:'tools'},{slug:'b',name:'B',category:'gaming',kind:'app'},{slug:'c',name:'C',category:'tools',kind:'tool'}]);
   const split=splitCatalog(sample);
   assert.deepEqual(split.tools.map(x=>x.slug),['a','c']);
   assert.deepEqual(split.apps.map(x=>x.slug),['b']);
-  assert.deepEqual(toolCategories(sample),[{name:'software',count:2}]);
+  assert.deepEqual(toolCategories(sample),[{name:'tools',count:2}]);
   assert.deepEqual(filterCatalog(split.tools,{query:'B',category:'',favoritesOnly:false}),[]);
 });
 test('collection starts with an uncluttered hub and separate browse view',()=>{
@@ -67,7 +67,7 @@ test('collection starts with an uncluttered hub and separate browse view',()=>{
   assert.match(html,/name="browse" value="1"/);
   assert.ok(html.indexOf('id="apps-section"')<html.indexOf('id="tools-section"'));
   assert.equal(browseMode(''),false);
-  for(const query of ['?browse=1','?q=alpha','?category=software','?view=favorites']) assert.equal(browseMode(query),true);
+  for(const query of ['?browse=1','?q=alpha','?category=tools','?view=favorites']) assert.equal(browseMode(query),true);
   assert.equal(browseMode('','#all-tools'),true);
   const actual=splitCatalog(validateCatalog(JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'))));
   assert.ok(actual.apps.some(x=>x.slug==='steam'));
@@ -79,10 +79,10 @@ test('platform collection includes only tools assigned to that app',()=>{
   const sample=validateCatalog([
     {slug:'steam',name:'Steam',category:'gaming',kind:'app'},
     {slug:'discord',name:'Discord',category:'communication',kind:'app'},
-    {slug:'one',name:'One',category:'software',platforms:['steam']},
-    {slug:'two',name:'Two',category:'software',platforms:['discord']},
-    {slug:'both',name:'Both',category:'software',platforms:['steam','discord']},
-    {slug:'neither',name:'Neither',category:'software'}
+    {slug:'one',name:'One',category:'tools',platforms:['steam']},
+    {slug:'two',name:'Two',category:'tools',platforms:['discord']},
+    {slug:'both',name:'Both',category:'tools',platforms:['steam','discord']},
+    {slug:'neither',name:'Neither',category:'tools'}
   ]);
   assert.deepEqual(platformTools(sample,'steam').map(x=>x.slug),['one','both']);
   assert.deepEqual(platformTools(sample,'discord').map(x=>x.slug),['two','both']);
@@ -138,10 +138,12 @@ test('browse controls have one favorites action, not duplicate mode buttons',()=
 });
 
 test('Kyro Picks accept string and boolean flags and filter exclusively by curated stars',()=>{
- const sample=validateCatalog([{slug:'a',name:'A',category:'software',starred:'false'},{slug:'b',name:'B',category:'software',starred:'true'},{slug:'c',name:'C',category:'software',starred:true}]);
+ const sample=validateCatalog([{slug:'a',name:'A',category:'tools',starred:'false'},{slug:'b',name:'B',category:'tools',starred:'true'},{slug:'c',name:'C',category:'tools',starred:true}]);
  assert.deepEqual(sample.map(x=>x.starred),[false,true,true]);
  assert.deepEqual(filterCatalog(sample,state).map(x=>x.slug),['b','c','a']);
  assert.deepEqual(filterCatalog(sample,{...state,favoritesOnly:true},new Set(['a'])).map(x=>x.slug),['b','c']);
 });
 
 test('Starred deep links and legacy Discovery normalization',()=>{assert.equal(readState('?view=starred').favoritesOnly,true);assert.equal(readState('?category=discovery').category,'general');assert.equal(toolCategories(validateCatalog([{slug:'x',name:'X',category:'discovery'}])).length,0);});
+
+test('legacy software category maps to Tools',()=>{assert.equal(readState('?category=software').category,'tools');assert.equal(validateCatalog([{slug:'x',name:'X',category:'software'}])[0].category,'tools');});
