@@ -11,10 +11,21 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parent.parent
-RESERVED = {"collection", "scripts", "assets", "support", "404", "tests"}
+RESERVED = {"collection", "scripts", "assets", "support", "404", "tests", "configs"}
 
 def catalog():
-    data = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    config = ROOT / "configs"
+    if config.is_dir():
+        data = json.loads((config / "tools.json").read_text(encoding="utf-8"))
+        for folder in sorted((config / "apps").iterdir()):
+            if not folder.is_dir() or not (folder / "app.json").is_file():
+                continue
+            app = json.loads((folder / "app.json").read_text(encoding="utf-8"))
+            data.append(dict(app, slug=folder.name, kind="app", icon=(folder / "icon.svg").is_file()))
+            for tool in json.loads((folder / "tools.json").read_text(encoding="utf-8")):
+                data.append(dict(tool, platforms=[folder.name]))
+    else:
+        data = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     if not isinstance(data, list):
         raise ValueError("Catalog must be a list")
     seen = set()
@@ -52,6 +63,13 @@ def catalog():
 
 def generate(items, check=False):
     changed = 0
+    if (ROOT / "configs").is_dir():
+        target = ROOT / "catalog.json"
+        content = json.dumps(items, indent=2, ensure_ascii=False) + "\n"
+        if not target.exists() or target.read_text(encoding="utf-8") != content:
+            changed += 1
+            if not check:
+                target.write_text(content, encoding="utf-8")
     for item in items:
         path = ROOT / item["slug"] / "index.html"
         if path.is_symlink() or path.parent.is_symlink():
@@ -59,8 +77,8 @@ def generate(items, check=False):
         values = {"NAME": html.escape(item["name"]), "SLUG": item["slug"]}
         if item.get("kind") == "app":
             template = Path(__file__).with_name("platform-template.html").read_text(encoding="utf-8")
-            icon = {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
-            values["MARK"] = f'<img class="platform-logo" src="../assets/{icon}" width="48" height="48" alt="">' if icon else ""
+            icon = f\'../configs/apps/{item["slug"]}/icon.svg\' if item.get("icon") else {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
+            values["MARK"] = f'<img class="platform-logo" src="{icon if icon.startswith(\'../\') else \'../assets/\' + icon}" width="48" height="48" alt="">' if icon else ""
         else:
             template = Path(__file__).with_name("resource-template.html").read_text(encoding="utf-8")
             values["URL"] = html.escape(item["url"], quote=True)

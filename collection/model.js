@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  const reserved = new Set(['collection', 'scripts', 'assets', 'support', '404', 'tests']);
+  const reserved = new Set(['collection', 'scripts', 'assets', 'support', '404', 'tests', 'configs']);
   const validSlug = value => typeof value === 'string' && value.length <= 100 && slugPattern.test(value) && !reserved.has(value);
   const normalize = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').trim().toLowerCase();
   const clean = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
@@ -15,7 +15,7 @@
       if (!name || !category) continue;
       seen.add(item.slug);
       entries.push({
-        slug: item.slug, name, category,
+        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true,
         kind: item.kind === 'app' ? 'app' : 'tool',
         platforms: Array.isArray(item.platforms) ? [...new Set(item.platforms.filter(validSlug))] : [],
         description: clean(item.description, 220),

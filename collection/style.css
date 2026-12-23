@@ -90,3 +90,5 @@
 .entry a{gap:10px}
 }
 @media(max-width:365px){.app-grid{grid-template-columns:1fr}.category-list{padding:4px 8px}.count{white-space:normal}}
+
+.app-card{min-height:94px;gap:16px;background:linear-gradient(145deg,#ffffff17,#ffffff06 70%),#120d1b55;border-color:#ffffff28;backdrop-filter:blur(10px)}.app-mark{width:42px;height:42px;background:none;border:0}.app-icon{width:36px;height:36px}.app-name{font-size:20px}.category-icon svg{width:29px;height:29px}.category-name{font-size:16px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-heading h2{margin:0}.view-all{font-size:14px;padding:10px 14px;border:1px solid #ffffff28;border-radius:999px}.view-all:hover{background:#ffffff14}@media(max-width:560px){.app-card{gap:10px;padding:14px}.app-mark{width:32px;height:32px}.app-icon{width:30px;height:30px}.app-name{font-size:17px}}

@@ -39,13 +39,41 @@
     "name": "Steam",
     "category": "gaming",
     "kind": "app",
-    "description": "Tools for Steam."
+    "description": "Tools for Steam.",
+    "featured": true,
+    "icon": true
   },
   {
     "slug": "discord",
     "name": "Discord",
     "category": "communication",
     "kind": "app",
-    "description": "Tools for Discord."
+    "description": "Tools for Discord.",
+    "featured": true,
+    "icon": true
+  },
+  {
+    "slug": "spotify",
+    "name": "Spotify",
+    "category": "entertainment",
+    "kind": "app",
+    "featured": true,
+    "icon": true
+  },
+  {
+    "slug": "roblox",
+    "name": "Roblox",
+    "category": "entertainment",
+    "kind": "app",
+    "featured": true,
+    "icon": true
+  },
+  {
+    "slug": "youtube",
+    "name": "YouTube",
+    "category": "entertainment",
+    "kind": "app",
+    "featured": false,
+    "icon": true
   }
 ]

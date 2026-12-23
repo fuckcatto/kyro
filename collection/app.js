@@ -191,8 +191,12 @@
     if (appList && appsSection) {
       appsSection.hidden = apps.length === 0;
       appList.replaceChildren();
-      const icons = { steam: '../assets/steam.svg', discord: '../assets/discord.svg' };
-      for (const item of apps) {
+      const all = new URLSearchParams(location.search).get('apps') === 'all';
+      const featured = apps.filter(item => item.featured).slice(0,4);
+      const more = $('view-all-apps');
+      if (more) { more.hidden = apps.length <= featured.length; more.textContent = all ? 'Featured apps' : 'View all apps'; more.href = all ? './' : '?apps=all'; }
+      const icons = Object.fromEntries(apps.filter(item => item.icon).map(item => [item.slug, '../configs/apps/' + item.slug + '/icon.svg']));
+      for (const item of (all ? apps : featured)) {
         const link = document.createElement('a');
         link.className = 'app-card';
         link.dataset.app = item.slug;
@@ -214,7 +218,7 @@
         const name = document.createElement('span');
         name.className = 'app-name';
         name.textContent = item.name;
-        link.append(name, chevron());
+        link.append(name);
         appList.append(link);
       }
     }
