@@ -21,6 +21,30 @@
   }
   readFavorites();
   const star = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+  // Static outline icons sourced from 21st.dev; never interpolate catalog text into SVG.
+  const glyphs = Object.freeze({
+    "discovery": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polygon points=\"16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76\"></polygon></g></svg>",
+    "gaming": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M6 11h4M8 9v4m7-1h.01M18 10h.01m-.69-5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/></svg>",
+    "entertainment": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18m0-13.5h4m-4 9h4\"/></g></svg>",
+    "privacy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\" d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/></svg>",
+    "software": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.75\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18M9 21V9\"/></g></svg>",
+    "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z\"></path></g></svg>",
+    "chevron": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\" stroke=\"currentColor\"></path><path d=\"m9 18 6-6-6-6\" opacity=\"1\"></path></g></svg>"
+  });
+  function categoryIcon(category) {
+    const icon = document.createElement('span');
+    icon.className = 'category-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = Object.hasOwn(glyphs, category) && category !== 'chevron' ? glyphs[category] : glyphs.default;
+    return icon;
+  }
+  function chevron() {
+    const arrow = document.createElement('span');
+    arrow.className = 'entry-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML = glyphs.chevron;
+    return arrow;
+  }
   const plural = (count, word) => count + ' ' + word + (count === 1 ? '' : 's');
   function syncControls() {
     if (onHub) return;
@@ -119,11 +143,7 @@
         description.textContent = item.description;
         label.append(description);
       }
-      const arrow = document.createElement('span');
-      arrow.className = 'entry-arrow';
-      arrow.textContent = '→';
-      arrow.setAttribute('aria-hidden', 'true');
-      a.append(label, arrow);
+      a.append(categoryIcon(item.category), label, chevron());
       const button = document.createElement('button');
       button.className = 'star';
       button.innerHTML = star;
@@ -163,12 +183,9 @@
         link.href = '?browse=1&category=' + encodeURIComponent(category.name);
         link.setAttribute('aria-label', 'Browse ' + category.name + ' tools');
         const title = document.createElement('span');
+        title.className = 'category-name';
         title.textContent = titleCase(category.name);
-        const arrow = document.createElement('span');
-        arrow.className = 'entry-arrow';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '›';
-        link.append(title, arrow);
+        link.append(categoryIcon(category.name), title, chevron());
         quick.append(link);
       }
     }
@@ -185,18 +202,19 @@
           icon.className = 'app-icon';
           icon.src = icons[item.slug];
           icon.alt = '';
-          icon.width = 32;
-          icon.height = 32;
-          link.append(icon);
+          icon.width = 36;
+          icon.height = 36;
+          const mark = document.createElement('span');
+          mark.className = 'app-mark';
+          mark.append(icon);
+          link.append(mark);
+        } else {
+          link.append(categoryIcon(item.category));
         }
         const name = document.createElement('span');
         name.className = 'app-name';
         name.textContent = item.name;
-        const arrow = document.createElement('span');
-        arrow.className = 'entry-arrow';
-        arrow.textContent = '→';
-        arrow.setAttribute('aria-hidden', 'true');
-        link.append(name, arrow);
+        link.append(name, chevron());
         appList.append(link);
       }
     }
