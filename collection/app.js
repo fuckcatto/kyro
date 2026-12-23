@@ -196,14 +196,15 @@
       for (const item of apps) {
         const link = document.createElement('a');
         link.className = 'app-card';
+        link.dataset.app = item.slug;
         link.href = '../' + item.slug + '/';
         if (Object.hasOwn(icons, item.slug)) {
           const icon = document.createElement('img');
           icon.className = 'app-icon';
           icon.src = icons[item.slug];
           icon.alt = '';
-          icon.width = 36;
-          icon.height = 36;
+          icon.width = 44;
+          icon.height = 44;
           const mark = document.createElement('span');
           mark.className = 'app-mark';
           mark.append(icon);

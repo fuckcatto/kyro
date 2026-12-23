@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collection | kyro.</title><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="./style.css?v=20261222-2"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collection | kyro.</title><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="./style.css?v=20261222-3"></head>
 <body data-page="collection">
 <svg class="bg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#6325a3"/><stop offset=".48" stop-color="#2c104b"/><stop offset="1" stop-color="#030204" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="24"/></filter></defs><rect width="600" height="360" fill="#030204"/><g class="wave" filter="url(#soft)"><ellipse cx="340" cy="285" rx="350" ry="105" fill="url(#glow)" transform="rotate(-15 340 285)"/><path d="M-60 310 Q130 100 320 230 T680 120" stroke="#411675" stroke-width="38" fill="none" opacity=".65"/></g></svg>
 <a class="brand" href="../">kyro.</a>
 <main>
   <div id="hub">
-    <header class="collection-header"><h1>Collection</h1></header>
+    <header class="collection-header hub-header">
+      <h1>Collection</h1>
+    <nav class="quick-links" aria-label="Collection navigation">
+      <a href="?browse=1" class="quick-link primary-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
+      <a href="?browse=1&amp;view=favorites" class="quick-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Favorites</span></a>
+    </nav>
+    </header>
     <form class="search hub-search" action="./" method="get" role="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       <input type="hidden" name="browse" value="1">
       <input id="hub-search" type="search" name="q" aria-label="Search all tools" placeholder="Find a tool…" autocomplete="off" maxlength="100">
       <button class="search-submit" type="submit" aria-label="Search">Search</button>
     </form>
-    <nav class="quick-links" aria-label="Collection navigation">
-      <a href="?browse=1" class="quick-link primary-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
-      <a href="?browse=1&amp;view=favorites" class="quick-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><span>Favorites</span></a>
-    </nav>
     <section id="apps-section" class="overview-section" aria-labelledby="apps-title">
       <h2 id="apps-title">Apps</h2>
       <div id="apps-list" class="app-grid"></div>
@@ -43,6 +45,6 @@
     <noscript><p>Enable JavaScript to search and browse all tools.</p></noscript>
   </div>
 </main>
-<script src="../background.js"></script><script src="./model.js"></script><script src="./app.js?v=20261222-2"></script>
+<script src="../background.js"></script><script src="./model.js"></script><script src="./app.js?v=20261222-3"></script>
 </body>
 </html>
