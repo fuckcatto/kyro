@@ -51,7 +51,7 @@ class CatalogTests(unittest.TestCase):
         page = (self.root / "steam/index.html").read_text(encoding="utf-8")
         self.assertIn('data-platform="steam"', page)
         self.assertIn("Steam tools", page)
-        self.assertIn('src="../collection/app.js"', page)
+        self.assertIn('src="../collection/app.js?v=', page)
         self.assertNotIn('class="open"', page)
         self.assertEqual(mod.generate(mod.catalog(), True), 0)
         for bad in ("steam", ["example"], ["steam", "steam"], [1]):

@@ -42,7 +42,7 @@ test('page uses separate scripts and has accessible search, filters, results and
   for(const id of ['search','clear-search','all','saved','category','count','results'])assert.match(html,new RegExp('id="'+id+'"'));
   assert.match(html,/aria-label="Clear search"/);
   assert.match(html,/role="status"/);
-  assert.ok(html.indexOf('src="./model.js"')<html.indexOf('src="./app.js"'));
+  assert.ok(html.indexOf('src="./model.js"')<html.indexOf('src="./app.js?v='));
   assert.match(html,/src="\.\.\/background\.js"/);
 });
 test('current catalog loads without dropping its manually selected resources',()=>{
@@ -93,7 +93,7 @@ test('app routes use the collection UI instead of an outbound link',()=>{
     const html=fs.readFileSync(new URL('../'+slug+'/index.html',import.meta.url),'utf8');
     assert.ok(html.includes('data-platform="'+slug+'"'));
     assert.match(html,/href="\.\.\/collection\/"/);
-    assert.match(html,/src="\.\.\/collection\/app\.js"/);
+    assert.match(html,/src="\.\.\/collection\/app\.js\?v=[^"]+"/);
     for(const id of ['search','clear-search','all','saved','category','count','results']) assert.ok(html.includes('id="'+id+'"'));
     assert.doesNotMatch(html,/class="open"/);
   }
