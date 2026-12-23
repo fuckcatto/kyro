@@ -17,3 +17,7 @@ Commit the catalog and generated pages together. The generator preserves the exi
 ## Frontend checks
 
 With Node.js 22 or later, run `node --test tests/*.test.mjs` to test collection behavior and background motion. Both run in GitHub Actions alongside the catalog generator checks.
+
+## Page design
+
+All public pages share `assets/site.css` and the same animated background. Resource pages and app collections are generated from `scripts/resource-template.html` and `scripts/platform-template.html`. Update the template rather than individual generated pages; regenerate and run the check whenever the catalog or templates change. Version the stylesheet/script URLs when their UI changes so cached assets stay synchronized.

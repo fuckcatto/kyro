@@ -39,7 +39,7 @@ test('restores filters from URL and retains unrelated URL parameters',()=>{
 });
 test('page uses separate scripts and has accessible search, filters, results and clear button',()=>{
   const html=fs.readFileSync(new URL('../collection/index.html',import.meta.url),'utf8');
-  for(const id of ['search','clear-search','all','saved','category','count','results'])assert.match(html,new RegExp('id="'+id+'"'));
+  for(const id of ['search','clear-search','saved','category','count','results'])assert.match(html,new RegExp('id="'+id+'"'));
   assert.match(html,/aria-label="Clear search"/);
   assert.match(html,/role="status"/);
   assert.ok(html.indexOf('src="./model.js"')<html.indexOf('src="./app.js?v='));
@@ -94,7 +94,45 @@ test('app routes use the collection UI instead of an outbound link',()=>{
     assert.ok(html.includes('data-platform="'+slug+'"'));
     assert.match(html,/href="\.\.\/collection\/"/);
     assert.match(html,/src="\.\.\/collection\/app\.js\?v=[^"]+"/);
-    for(const id of ['search','clear-search','all','saved','category','count','results']) assert.ok(html.includes('id="'+id+'"'));
+    for(const id of ['search','clear-search','saved','category','count','results']) assert.ok(html.includes('id="'+id+'"'));
     assert.doesNotMatch(html,/class="open"/);
+  }
+});
+
+test('all public pages share the design tokens, theme, and local favicon',()=>{
+  const catalog=JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'));
+  const paths=['index.html','404.html','collection/index.html',...catalog.map(item=>item.slug+'/index.html')];
+  for(const path of paths){
+    const html=fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+    assert.match(html,/assets\/site\.css\?v=[^"]+"/,path);
+    assert.match(html,/assets\/favicon\.svg/,path);
+    assert.match(html,/name="theme-color" content="#030204"/,path);
+    assert.match(html,/class="bg"/,path);
+    assert.match(html,/background\.js/,path);
+  }
+});
+test('resource pages keep one Open button and provide a Collection return link',()=>{
+  const catalog=JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'));
+  for(const item of catalog.filter(item=>item.kind!=='app')){
+    const html=fs.readFileSync(new URL('../'+item.slug+'/index.html',import.meta.url),'utf8');
+    assert.equal((html.match(/class="open"/g)||[]).length,1);
+    assert.match(html,/href="\.\.\/collection\/"/);
+    assert.match(html,/<h1>[^<]+<\/h1>/);
+  }
+});
+test('404 uses the deployment base and one useful recovery route',()=>{
+  const html=fs.readFileSync(new URL('../404.html',import.meta.url),'utf8');
+  assert.match(html,/<base href="\/">/);
+  assert.match(html,/github\.io/);
+  assert.match(html,/href="\.\/collection\/"/);
+  assert.doesNotMatch(html,/href="\/collection\/"/);
+});
+test('browse controls have one favorites action, not duplicate mode buttons',()=>{
+  for(const path of ['collection/index.html','steam/index.html','discord/index.html']){
+    const html=fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+    assert.equal((html.match(/id="saved"/g)||[]).length,1);
+    assert.doesNotMatch(html,/id="all"/);
+    assert.match(html,/id="load-status"/);
+    assert.match(html,/aria-label="Category"/);
   }
 });

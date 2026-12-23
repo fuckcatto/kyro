@@ -12,6 +12,7 @@
     if (!isCollection) return;
     $('hub').hidden = !onHub;
     $('browser').hidden = onHub;
+    $('browser-back').hidden = onHub;
   }
   showView();
   let items = [], apps = [], status = 'loading', state = readState(location.search), loading = false;
@@ -46,18 +47,21 @@
     return arrow;
   }
   const plural = (count, word) => count + ' ' + word + (count === 1 ? '' : 's');
+  const titleCase = name => name.charAt(0).toUpperCase() + name.slice(1);
+  const allIcon = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
   function syncControls() {
     if (onHub) return;
     $('search').value = state.query;
     if (isCollection) {
-      $('browse-title').textContent = state.favoritesOnly ? 'Favorites' : 'All tools';
+      $('browse-title').textContent = state.favoritesOnly ? 'Favorites' : state.category ? titleCase(state.category) : 'All tools';
     }
     $('clear-search').hidden = !state.query;
     $('category').value = state.category;
-    $('all').setAttribute('aria-pressed', String(!state.favoritesOnly));
-    $('saved').setAttribute('aria-pressed', String(state.favoritesOnly));
-    const savedCount = items.filter(item => favorites.has(item.slug)).length;
-    $('saved').textContent = savedCount ? 'Favorites (' + savedCount + ')' : 'Favorites';
+    const toggle = $('saved');
+    const label = document.createElement('span');
+    label.textContent = state.favoritesOnly ? 'All tools' : 'Favorites';
+    toggle.innerHTML = state.favoritesOnly ? allIcon : star;
+    toggle.append(label);
   }
   function setState(patch, updateUrl = true) {
     state = { ...state, ...patch };
@@ -78,10 +82,11 @@
     p.textContent = message;
     wrapper.append(p);
     if (actionLabel) {
-      const button = document.createElement('button');
+      const button = document.createElement(typeof action === 'string' ? 'a' : 'button');
       button.className = 'quiet-action';
       button.textContent = actionLabel;
-      button.addEventListener('click', action);
+      if (typeof action === 'string') button.href = action;
+      else { button.type = 'button'; button.addEventListener('click', action); }
       wrapper.append(button);
     }
     $('results').append(wrapper);
@@ -102,14 +107,10 @@
     }
     $('browse-controls').hidden = status !== 'ready' || !items.length;
     $('results').replaceChildren();
-    if (status === 'loading') {
-      $('count').textContent = 'Loading…';
-      $('results').setAttribute('aria-busy', 'true');
-      return;
-    }
-    $('results').setAttribute('aria-busy', 'false');
+    $('load-status').textContent = status === 'loading' ? 'Loading tools…' : '';
+    $('results').setAttribute('aria-busy', String(status === 'loading'));
+    if (status === 'loading') return;
     if (status === 'error') {
-      $('count').textContent = 'Unavailable';
       empty('Could not load the collection.', 'Try again', load);
       return;
     }
@@ -119,8 +120,8 @@
     $('count').hidden = items.length === 0;
     $('count').textContent = visible.length === baseCount ? plural(visible.length, 'tool') : visible.length + ' of ' + plural(baseCount, 'tool');
     if (!visible.length) {
-      if (!items.length) empty(platform ? 'No ' + platformName + ' tools yet.' : 'The collection is empty.');
-      else if (state.favoritesOnly && !savedCount) empty('Your favorites will appear here.', 'Browse collection', () => setState({ favoritesOnly: false, query: '', category: '' }));
+      if (!items.length) empty(platform ? 'No ' + platformName + ' tools yet.' : 'No tools have been added yet.', platform ? 'Browse all tools' : null, '../collection/?browse=1');
+      else if (state.favoritesOnly && !savedCount) empty('No favorites yet.', 'Browse all tools', () => setState({ favoritesOnly: false, query: '', category: '' }));
       else empty('No matching tools.', 'Clear filters', () => setState({ query: '', category: '' }));
       return;
     }
@@ -134,16 +135,14 @@
       const name = document.createElement('span');
       name.className = 'entry-name';
       name.textContent = item.name;
-      const category = document.createElement('small');
-      category.textContent = item.category;
-      label.append(name, category);
-      if (item.description) {
+      label.append(name);
+      if (item.description || (!state.category && !platform)) {
         const description = document.createElement('span');
         description.className = 'entry-description';
-        description.textContent = item.description;
+        description.textContent = item.description || titleCase(item.category);
         label.append(description);
       }
-      a.append(categoryIcon(item.category), label, chevron());
+      a.append(categoryIcon(item.category), label);
       const button = document.createElement('button');
       button.className = 'star';
       button.innerHTML = star;
@@ -203,8 +202,8 @@
           icon.className = 'app-icon';
           icon.src = icons[item.slug];
           icon.alt = '';
-          icon.width = 44;
-          icon.height = 44;
+          icon.width = 38;
+          icon.height = 38;
           const mark = document.createElement('span');
           mark.className = 'app-mark';
           mark.append(icon);
@@ -250,8 +249,7 @@
       render();
     } finally { loading = false; }
   }
-  $('all').addEventListener('click', () => setState({ favoritesOnly: false }));
-  $('saved').addEventListener('click', () => setState({ favoritesOnly: true }));
+  $('saved').addEventListener('click', () => setState({ favoritesOnly: !state.favoritesOnly }));
   $('category').addEventListener('change', event => setState({ category: event.target.value }));
   $('search').addEventListener('input', event => setState({ query: event.target.value.slice(0, 100) }));
   $('clear-search').addEventListener('click', () => { setState({ query: '' }); $('search').focus(); });
@@ -267,6 +265,7 @@
     onHub = isCollection && !browseMode(location.search, location.hash);
     showView();
     state = readState(location.search);
+    if (status === 'ready') updateCategories();
     syncControls();
     render();
   });
