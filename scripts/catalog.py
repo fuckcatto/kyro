@@ -77,7 +77,7 @@ def generate(items, check=False):
         values = {"NAME": html.escape(item["name"]), "SLUG": item["slug"]}
         if item.get("kind") == "app":
             template = Path(__file__).with_name("platform-template.html").read_text(encoding="utf-8")
-            icon = f\'../configs/apps/{item["slug"]}/icon.svg\' if item.get("icon") else {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
+            icon = "../configs/apps/" + item["slug"] + "/icon.svg" if item.get("icon") else {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
             src = icon if icon and icon.startswith("../") else "../assets/" + icon if icon else ""
             values["MARK"] = f'<img class="platform-logo" src="{src}" width="48" height="48" alt="">' if src else ""
         else:
