@@ -14,12 +14,15 @@ from urllib.error import HTTPError, URLError
 ROOT = Path(__file__).resolve().parent.parent
 RESERVED = {"collection", "scripts", "assets", "support", "404", "tests", "configs"}
 
+class MalformedJSON(ValueError):
+    """A syntactically invalid configuration file."""
+
 def read_json(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         hint = " Use one JSON array of objects, or put each object in its own tools/<slug>.json file." if exc.msg == "Extra data" else ""
-        raise ValueError(f"{path.relative_to(ROOT)}:{exc.lineno}:{exc.colno}: {exc.msg}.{hint}") from exc
+        raise MalformedJSON(f"{path.relative_to(ROOT)}:{exc.lineno}:{exc.colno}: {exc.msg}.{hint}") from exc
     except (ValueError, OSError) as exc:
         raise ValueError(f"{path.relative_to(ROOT)}: {exc}") from exc
 
@@ -95,8 +98,13 @@ def catalog():
             app.setdefault("featured", False)
             if not isinstance(app["featured"], bool):
                 raise ValueError(f"{folder.name}: featured must be true or false")
-            data.append(dict(app, slug=folder.name, kind="app", icon=(folder / "icon.svg").is_file()))
-            data.extend(tool_files(folder, app["category"], folder.name))
+            record = dict(app, slug=folder.name, kind="app", icon=(folder / "icon.svg").is_file())
+            data.append(record)
+            try:
+                data.extend(tool_files(folder, app["category"], folder.name))
+            except MalformedJSON as exc:
+                record["unavailable"] = True
+                print(f"WARNING: {folder.name} tools temporarily unavailable: {exc}", file=sys.stderr)
     else:
         data = read_json(ROOT / "catalog.json")
     if not isinstance(data, list):
