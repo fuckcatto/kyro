@@ -1,4 +1,4 @@
-/* Collection browser. Catalog mutations remain manual in catalog.json. */
+/* Collection browser. The generated catalog is read-only. */
 (() => {
   'use strict';
   const { validateCatalog, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = KyroCollection;
@@ -7,14 +7,23 @@
   const $ = id => document.getElementById(id);
   const isCollection = document.body.dataset.page === 'collection';
   let onHub = isCollection && !browseMode(location.search, location.hash);
+  const showAllApps = () => isCollection && onHub && new URLSearchParams(location.search).get('apps') === 'all';
   function showView() {
     if (!isCollection) return;
+    const all = showAllApps();
     $('hub').hidden = !onHub;
     $('browser').hidden = onHub;
-    $('browser-back').hidden = onHub;
+    $('browser-back').hidden = onHub && !all;
+    $('hub').querySelector('h1').textContent = all ? 'All apps' : 'Collection';
+    $('hub').querySelector('.hub-search').hidden = all;
+    $('hub').querySelector('.quick-links').hidden = all;
+    $('apps-title').hidden = all;
+    $('apps-section').querySelector('.section-heading').hidden = all;
+    $('tools-section').hidden = all || status !== 'ready';
+    if (all) $('view-all-apps').hidden = true;
   }
-  showView();
   let items = [], apps = [], status = 'loading', state = readState(location.search), loading = false;
+  showView();
   const star = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
   // Static outline icons sourced from 21st.dev; never interpolate catalog text into SVG.
   const glyphs = Object.freeze({
@@ -42,7 +51,6 @@
   }
   const plural = (count, word) => count + ' ' + word + (count === 1 ? '' : 's');
   const titleCase = name => name.charAt(0).toUpperCase() + name.slice(1);
-  const allIcon = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
   function syncControls() {
     if (onHub) return;
     $('search').value = state.query;
@@ -50,11 +58,12 @@
       $('browse-title').textContent = state.favoritesOnly ? 'Starred' : state.category ? titleCase(state.category) : 'All tools';
     }
     $('clear-search').hidden = !state.query;
-    $('category').value = state.category === 'discovery' ? '' : state.category;
+    $('category').value = state.category;
     const toggle = $('saved');
     const label = document.createElement('span');
-    label.textContent = state.favoritesOnly ? 'All tools' : 'Starred';
-    toggle.innerHTML = state.favoritesOnly ? allIcon : star;
+    label.textContent = 'Starred';
+    toggle.innerHTML = star;
+    toggle.setAttribute('aria-pressed', String(state.favoritesOnly));
     toggle.append(label);
   }
   function setState(patch, updateUrl = true) {
@@ -90,6 +99,7 @@
       const message = $('hub-status');
       message.replaceChildren();
       if (status === 'loading') message.textContent = 'Loading collections…';
+      if (status === 'ready' && showAllApps() && !apps.length) message.textContent = 'No apps have been added yet.';
       if (status === 'error') {
         const retry = document.createElement('button');
         retry.className = 'quiet-action';
@@ -119,6 +129,7 @@
       else empty('No matching tools.', 'Clear filters', () => setState({ query: '', category: '' }));
       return;
     }
+    const fragment = document.createDocumentFragment();
     for (const item of visible) {
       const row = document.createElement('div');
       row.className = 'entry';
@@ -146,8 +157,9 @@
       }
       a.append(categoryIcon(item.category), label);
       row.append(a);
-      $('results').append(row);
+      fragment.append(row);
     }
+    $('results').append(fragment);
   }
   function renderOverview() {
     const quick = $('tool-categories'), toolsSection = $('tools-section');
@@ -155,7 +167,7 @@
     const titleCase = name => name.charAt(0).toUpperCase() + name.slice(1);
     if (quick && toolsSection) {
       const categories = [{name: 'discovery', count: items.length}, ...toolCategories(items)];
-      toolsSection.hidden = categories.length === 0;
+      toolsSection.hidden = showAllApps();
       quick.replaceChildren();
       for (const category of categories) {
         const link = document.createElement('a');
@@ -170,13 +182,12 @@
       }
     }
     if (appList && appsSection) {
+      const all = showAllApps();
+      const featured = apps.filter(item => item.featured).slice(0,4);
       appsSection.hidden = apps.length === 0;
       appList.replaceChildren();
-      const all = new URLSearchParams(location.search).get('apps') === 'all';
-      if (all) { $('hub').querySelector('h1').textContent = 'All apps'; $('tools-section').hidden = true; $('hub').querySelector('.hub-search').hidden = true; $('hub').querySelector('.quick-links').hidden = true; }
-      const featured = apps.filter(item => item.featured).slice(0,4);
       const more = $('view-all-apps');
-      if (more) { more.hidden = !all && apps.length <= featured.length; more.textContent = all ? 'Back to collection' : 'View all apps'; more.href = all ? './' : '?apps=all'; }
+      if (more) { more.hidden = all || apps.length <= featured.length; more.textContent = 'View all apps'; more.href = '?apps=all'; }
       const icons = Object.fromEntries(apps.filter(item => item.icon).map(item => [item.slug, '../configs/apps/' + item.slug + '/icon.svg']));
       for (const item of (all ? apps : featured)) {
         const link = document.createElement('a');
@@ -192,6 +203,7 @@
           icon.height = 38;
           const mark = document.createElement('span');
           mark.className = 'app-mark';
+          icon.addEventListener('error', () => mark.replaceChildren(categoryIcon(item.category)), {once: true});
           mark.append(icon);
           link.append(mark);
         } else {
@@ -208,10 +220,12 @@
   function updateCategories() {
     const select = $('category');
     select.replaceChildren(new Option('All categories', ''));
+    // Keep the Discovery deep link selected rather than visually pretending it is a different filter.
+    if (isCollection && state.category === 'discovery') select.append(new Option('Discovery', 'discovery'));
     const categories = [...new Set(items.map(entry => entry.category))].sort();
     for (const category of categories) select.append(new Option(category.charAt(0).toUpperCase() + category.slice(1), category));
     if (!categories.includes(state.category) && state.category !== 'discovery') state.category = '';
-    select.hidden = categories.length <= 1;
+    select.hidden = categories.length <= 1 && state.category !== 'discovery';
   }
   async function load() {
     if (loading) return;
