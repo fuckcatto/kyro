@@ -124,6 +124,19 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(entry["url"], page)
             self.assertEqual(mod.generate(mod.catalog(), True), 0)
 
+    def test_invalid_app_does_not_block_other_app(self):
+        for slug in ("demo", "other"):
+            folder = self.root / "configs/apps" / slug
+            folder.mkdir(parents=True)
+            (folder / "app.json").write_text(json.dumps({"name": slug}))
+            (folder / "tools.json").write_text('{"name":"Example","url":"https://example.com/","description":"Test"}' if slug == "demo" else '{}{}')
+        data = mod.catalog()
+        self.assertTrue(next(x for x in data if x["slug"] == "other")["unavailable"])
+        self.assertEqual(next(x for x in data if x["slug"] == "example")["platforms"], ["demo"])
+        self.assertEqual(len(data), 3)
+        self.assertEqual(mod.generate(data), 0)
+        self.assertEqual(mod.generate(mod.catalog(), True), 0)
+
     def test_link_results(self):
         response = MagicMock()
         response.__enter__.return_value.status = 200
