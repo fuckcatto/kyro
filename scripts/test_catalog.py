@@ -74,6 +74,56 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(mod.generate(items), 0)
         self.assertEqual(mod.generate(items, True), 0)
 
+    def test_single_object_config_and_boolean_flags(self):
+        folder = self.root / "configs"
+        folder.mkdir()
+        (folder / "tools.json").write_text(json.dumps({
+            "name": "Sample Tool", "url": "https://example.com/",
+            "category": "Software", "starred": " TRUE ", "description": "A sample"
+        }))
+        item, = mod.catalog()
+        self.assertEqual(item["slug"], "sample-tool")
+        self.assertEqual(item["category"], "tools")
+        self.assertEqual(item["starred"], True)
+
+    def test_invalid_json_error_explains_valid_format(self):
+        folder = self.root / "configs"
+        folder.mkdir()
+        (folder / "tools.json").write_text('{"name":"First"}\n{"name":"Second"}')
+        with self.assertRaisesRegex(ValueError, r"configs/tools.json:2:1: Extra data.*JSON array"):
+            mod.catalog()
+
+    def test_metadata_validation(self):
+        for item in [dict(self.item, description=[]), dict(self.item, tags="bad")]:
+            self.write([item])
+            with self.assertRaises(ValueError):
+                mod.catalog()
+
+    def test_duplicate_slug_rejected(self):
+        folder = self.root / "configs"
+        (folder / "tools").mkdir(parents=True)
+        for name in ["tools.json", "tools/sample.json"]:
+            (folder / name).write_text(json.dumps({"name":"Sample","url":"https://example.com/"}))
+        with self.assertRaisesRegex(ValueError, "duplicate slug: sample"):
+            mod.catalog()
+
+    def test_json_changes_flow_through_catalog_and_resource_page(self):
+        folder = self.root / "configs/tools"
+        folder.mkdir(parents=True)
+        source = folder / "sample.json"
+        initial = {"name": "Example Tool", "url": "https://example.com/one", "description": "Before", "category": "tools", "starred": False}
+        for entry in (initial, dict(initial, name="Updated Tool", url="https://example.com/two", description="After", starred=True)):
+            source.write_text(json.dumps(entry), encoding="utf-8")
+            self.assertEqual(mod.generate(mod.catalog()), 0)
+            generated, = json.loads((self.root / "catalog.json").read_text(encoding="utf-8"))
+            for key, value in entry.items():
+                self.assertEqual(generated[key], value)
+            self.assertEqual(generated["slug"], "sample")
+            page = (self.root / "sample/index.html").read_text(encoding="utf-8")
+            self.assertIn(entry["name"], page)
+            self.assertIn(entry["url"], page)
+            self.assertEqual(mod.generate(mod.catalog(), True), 0)
+
     def test_link_results(self):
         response = MagicMock()
         response.__enter__.return_value.status = 200
