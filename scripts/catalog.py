@@ -5,6 +5,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -16,27 +17,48 @@ RESERVED = {"collection", "scripts", "assets", "support", "404", "tests", "confi
 def read_json(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        hint = " Use one JSON array of objects, or put each object in its own tools/<slug>.json file." if exc.msg == "Extra data" else ""
+        raise ValueError(f"{path.relative_to(ROOT)}:{exc.lineno}:{exc.colno}: {exc.msg}.{hint}") from exc
     except (ValueError, OSError) as exc:
         raise ValueError(f"{path.relative_to(ROOT)}: {exc}") from exc
+
+def slug_from_name(name):
+    if not isinstance(name, str):
+        return ""
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_name).strip("-")
+
+def starred_flag(value, source):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+        return value.strip().lower() == "true"
+    raise ValueError(f"{source}: starred must be true or false")
 
 def tool_files(folder, default_category="general", platform=None):
     items = []
     legacy = folder / "tools.json"
     if legacy.exists():
         raw = read_json(legacy)
+        if isinstance(raw, dict):
+            raw = [raw]
         if not isinstance(raw, list):
-            raise ValueError(f"{legacy.relative_to(ROOT)} must contain a JSON array")
-        items.extend(raw)
+            raise ValueError(f"{legacy.relative_to(ROOT)} must contain a JSON object or array of objects")
+        items.extend((item, legacy) for item in raw)
     for path in sorted((folder / "tools").glob("*.json")):
         raw = read_json(path)
         if not isinstance(raw, dict):
             raise ValueError(f"{path.relative_to(ROOT)} must contain a JSON object")
-        items.append(dict(raw, slug=path.stem))
+        if "slug" in raw and raw["slug"] != path.stem:
+            raise ValueError(f"{path.relative_to(ROOT)}: slug must match the filename")
+        items.append((dict(raw, slug=path.stem), path))
     result = []
-    for raw in items:
+    for raw, source in items:
         if not isinstance(raw, dict):
-            raise ValueError("Each tool must be an object")
+            raise ValueError(f"{source.relative_to(ROOT)}: each tool must be an object")
         item = dict(raw)
+        item.setdefault("slug", slug_from_name(item.get("name")))
         item.setdefault("category", default_category)
         if isinstance(item["category"], str):
             item["category"] = item["category"].strip().lower()
@@ -44,7 +66,7 @@ def tool_files(folder, default_category="general", platform=None):
                 item["category"] = "tools"
             if item["category"] == "discovery":
                 item["category"] = "general"
-        item["starred"] = item.get("starred") in (True, "true")
+        item["starred"] = starred_flag(item.get("starred", False), source.relative_to(ROOT))
         item["kind"] = "tool"
         if platform:
             item["platforms"] = [platform]
@@ -56,13 +78,20 @@ def catalog():
     if config.is_dir():
         data = tool_files(config)
         order = ["steam", "discord", "spotify", "roblox", "youtube"]
-        for folder in sorted((config / "apps").iterdir(), key=lambda p: (order.index(p.name) if p.name in order else 99, p.name)):
+        app_root = config / "apps"
+        for folder in sorted(app_root.iterdir() if app_root.is_dir() else [], key=lambda p: (order.index(p.name) if p.name in order else 99, p.name)):
             if not folder.is_dir() or folder.name.startswith("."):
                 continue
             app = read_json(folder / "app.json")
             if not isinstance(app, dict):
                 raise ValueError(f"{folder.name}/app.json must contain an object")
-            app.setdefault("category", "software")
+            app.setdefault("category", "tools")
+            if isinstance(app["category"], str):
+                app["category"] = app["category"].strip().lower()
+                if app["category"] == "software":
+                    app["category"] = "tools"
+                elif app["category"] == "discovery":
+                    app["category"] = "general"
             app.setdefault("featured", False)
             if not isinstance(app["featured"], bool):
                 raise ValueError(f"{folder.name}: featured must be true or false")
@@ -80,6 +109,10 @@ def catalog():
             if not isinstance(item.get(key), str) or not item[key].strip():
                 raise ValueError(f"Missing or invalid {key}")
         slug = item["slug"]
+        if "description" in item and not isinstance(item["description"], str):
+            raise ValueError(f"{slug}: description must be text")
+        if "tags" in item and (not isinstance(item["tags"], list) or any(not isinstance(tag, str) for tag in item["tags"])):
+            raise ValueError(f"{slug}: tags must be an array of strings")
         if len(slug) > 100 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in RESERVED or slug in seen:
             raise ValueError(f"Invalid, reserved or duplicate slug: {slug}")
         seen.add(slug)
