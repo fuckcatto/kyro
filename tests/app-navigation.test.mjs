@@ -91,3 +91,8 @@ test('broken app symbol falls back to the existing category glyph',async()=>{
   mark.children[0].handlers.error();
   assert.equal(mark.children[0].className,'category-icon');
 });
+test('unavailable app is not shown as empty',async()=>{
+  const data=[...apps.map(a=>a.slug==='steam'?{...a,unavailable:true}:a),...tools.filter(x=>!x.platforms?.includes('steam'))];
+  const {nodes}=await setup('','steam',data);
+  assert.equal(nodes.results.children[0].children[0].textContent,'This collection is temporarily unavailable.');
+});
