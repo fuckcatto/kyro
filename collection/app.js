@@ -118,6 +118,10 @@
       empty('Could not load the collection.', 'Try again', load);
       return;
     }
+    if (platform && apps.some(app => app.slug === platform && app.unavailable)) {
+      empty('This collection is temporarily unavailable.', 'Browse all tools', '../collection/?browse=1');
+      return;
+    }
     const savedCount = items.filter(entry => entry.starred).length;
     const visible = filterCatalog(items, state);
     const baseCount = state.favoritesOnly ? savedCount : items.length;
