@@ -15,7 +15,7 @@
       if (!name || !category) continue;
       seen.add(item.slug);
       entries.push({
-        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true, starred: item.starred === true || item.starred === 'true',
+        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true, starred: item.starred === true || (typeof item.starred === 'string' && item.starred.trim().toLowerCase() === 'true'),
         kind: item.kind === 'app' ? 'app' : 'tool',
         platforms: Array.isArray(item.platforms) ? [...new Set(item.platforms.filter(validSlug))] : [],
         description: clean(item.description, 220),
@@ -24,12 +24,6 @@
     }
     if (data.length && !entries.length) throw new TypeError('No valid catalog entries');
     return entries;
-  }
-  function parseFavorites(value) {
-    try {
-      const parsed = JSON.parse(value || '[]');
-      return new Set(Array.isArray(parsed) ? parsed.filter(validSlug) : []);
-    } catch { return new Set(); }
   }
   function browseMode(search, hash = '') {
     const params = new URLSearchParams(search);
@@ -46,7 +40,7 @@
     }
     return params.toString();
   }
-  function filterCatalog(entries, state, favorites = new Set()) {
+  function filterCatalog(entries, state) {
     const q = normalize(state.query);
     const tokens = q.split(/\s+/).filter(Boolean);
     const category = normalize(state.category);
@@ -79,7 +73,7 @@
     }
     return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
   }
-  const api = { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode };
+  const api = { validateCatalog, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.KyroCollection = api;
 })(globalThis);
