@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import model from '../collection/model.js';
-const { validateCatalog, parseFavorites, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = model;
+const { validateCatalog, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = model;
 const entries=validateCatalog([
   {slug:'alpha',name:'Alpha',category:'tools',description:'Desktop editor',tags:['free','creative']},
   {slug:'alpha-studio',name:'Alpha Studio',category:'tools',description:'Design tools'},
@@ -22,9 +22,7 @@ test('searches across words, tags, description, category and accents',()=>{
   assert.equal(filterCatalog(entries,{...state,query:'alpha'})[0].slug,'alpha');
 });
 test('combines starred and category filters and preserves original data',()=>{
-  const saved=parseFavorites('["alpha","zebra","../bad","alpha"]');
-  assert.deepEqual([...saved],['alpha','zebra']);
-  assert.deepEqual(filterCatalog(entries,{...state,category:'tools',favoritesOnly:true},saved).map(x=>x.slug),[]);
+  assert.deepEqual(filterCatalog(entries,{...state,category:'tools',favoritesOnly:true}).map(x=>x.slug),[]);
   assert.deepEqual(filterCatalog(entries,{...state,query:'missing'}),[]);
   assert.deepEqual(entries.map(x=>x.slug),['alpha','alpha-studio','cafe','zebra']);
 });
@@ -35,7 +33,6 @@ test('restores filters from URL and retains unrelated URL parameters',()=>{
   const updated=writeState(initial,{query:'',category:'',favoritesOnly:false});
   assert.equal(updated,'ref=discord');
   assert.equal(readState('?q='+'a'.repeat(500)).query.length,100);
-  assert.equal(parseFavorites('{broken').size,0);
 });
 test('page uses separate scripts and has accessible search, filters, results and clear button',()=>{
   const html=fs.readFileSync(new URL('../collection/index.html',import.meta.url),'utf8');
@@ -127,7 +124,7 @@ test('404 uses the deployment base and one useful recovery route',()=>{
   assert.match(html,/href="\.\/collection\/"/);
   assert.doesNotMatch(html,/href="\/collection\/"/);
 });
-test('browse controls have one favorites action, not duplicate mode buttons',()=>{
+test('browse controls have one Starred action, not duplicate mode buttons',()=>{
   for(const path of ['collection/index.html','steam/index.html','discord/index.html']){
     const html=fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
     assert.equal((html.match(/id="saved"/g)||[]).length,1);
