@@ -39,23 +39,41 @@ def starred_flag(value, source):
         return value.strip().lower() == "true"
     raise ValueError(f"{source}: starred must be true or false")
 
+def read_tools(path):
+    """Accept a single object, a JSON array, or a stream of complete objects."""
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+        decoder = json.JSONDecoder()
+        records = []
+        pos = 0
+        while True:
+            while pos < len(text) and text[pos].isspace():
+                pos += 1
+            if pos == len(text):
+                return records
+            value, pos = decoder.raw_decode(text, pos)
+            if isinstance(value, list):
+                records.extend(value)
+            elif isinstance(value, dict):
+                records.append(value)
+            else:
+                raise ValueError("Expected a tool object or array")
+    except json.JSONDecodeError as exc:
+        raise MalformedJSON(f"{path.relative_to(ROOT)}:{exc.lineno}:{exc.colno}: {exc.msg}") from exc
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"{path.relative_to(ROOT)}: {exc}") from exc
+
 def tool_files(folder, default_category="general", platform=None):
     items = []
-    legacy = folder / "tools.json"
-    if legacy.exists():
-        raw = read_json(legacy)
-        if isinstance(raw, dict):
-            raw = [raw]
-        if not isinstance(raw, list):
-            raise ValueError(f"{legacy.relative_to(ROOT)} must contain a JSON object or array of objects")
-        items.extend((item, legacy) for item in raw)
-    for path in sorted((folder / "tools").glob("*.json")):
-        raw = read_json(path)
-        if not isinstance(raw, dict):
-            raise ValueError(f"{path.relative_to(ROOT)} must contain a JSON object")
-        if "slug" in raw and raw["slug"] != path.stem:
-            raise ValueError(f"{path.relative_to(ROOT)}: slug must match the filename")
-        items.append((dict(raw, slug=path.stem), path))
+    paths = sorted(p for p in folder.glob("*.json") if p.name != "app.json")
+    paths.extend(sorted((folder / "tools").rglob("*.json")))
+    for path in paths:
+        records = read_tools(path)
+        for item in records:
+            if (len(records) == 1 and path.parent != folder
+                    and isinstance(item, dict) and "slug" not in item):
+                item = dict(item, slug=path.stem)
+            items.append((item, path))
     result = []
     for raw, source in items:
         if not isinstance(raw, dict):
@@ -212,3 +230,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
