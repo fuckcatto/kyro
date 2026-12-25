@@ -1,37 +1,24 @@
-[
-  {
-    "slug": "itch-io",
-    "name": "itch.io",
-    "url": "https://itch.io/",
-    "category": "gaming",
-    "description": "Discover indie games and creative projects."
-  },
-  {
-    "slug": "libreoffice",
-    "name": "LibreOffice",
-    "url": "https://www.libreoffice.org/",
-    "category": "software",
-    "description": "Free, open-source office software."
-  },
-  {
-    "slug": "project-gutenberg",
-    "name": "Project Gutenberg",
-    "url": "https://www.gutenberg.org/",
-    "category": "discovery",
-    "description": "Explore free public-domain ebooks."
-  },
-  {
-    "slug": "eff",
-    "name": "Electronic Frontier Foundation",
-    "url": "https://www.eff.org/",
-    "category": "privacy",
-    "description": "Learn about digital rights and online privacy."
-  },
-  {
-    "slug": "pbs",
-    "name": "PBS",
-    "url": "https://www.pbs.org/",
-    "category": "entertainment",
-    "description": "Public media, documentaries, and educational programs."
-  }
-]
+{
+  "name": "Together AI Chat",
+  "url": "https://chat.together.ai/",
+  "description": "Free multi-model AI chat interface.",
+  "category": "tools",
+  "tags": ["ai", "chat", "tools"],
+  "starred": "true"
+}
+{
+  "name": "Easy-Web-TV-M3u8",
+  "url": "https://zhangboheng.github.io/Easy-Web-TV-M3u8/routes/tv.html",
+  "description": "IPTV M3U8 playlist and web player.",
+  "category": "tools",
+  "tags": ["iptv", "m3u8", "playlist"],
+  "starred": "false"
+}
+{
+  "name": "tbeezy ynotvdoc",
+  "url": "https://tbeezy.github.io/ynotvdoc/",
+  "description": "IPTV documentation and setup guides.",
+  "category": "tools",
+  "tags": ["iptv", "docs", "guides"],
+  "starred": "false"
+}
