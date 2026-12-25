@@ -86,12 +86,24 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(item["category"], "tools")
         self.assertEqual(item["starred"], True)
 
-    def test_invalid_json_error_explains_valid_format(self):
-        folder = self.root / "configs"
-        folder.mkdir()
-        (folder / "tools.json").write_text('{"name":"First"}\n{"name":"Second"}')
-        with self.assertRaisesRegex(ValueError, r"configs/tools.json:2:1: Extra data.*JSON array"):
-            mod.catalog()
+    def test_tool_stream_and_nested_batches(self):
+        folder = self.root / "configs/apps/demo"
+        (folder / "tools/group").mkdir(parents=True)
+        (folder / "app.json").write_text('{"name":"Demo"}')
+        def entry(name):
+            return dict(name=name, url="https://example.com/" + name, description="Text }{ " + name, starred="true")
+        stream = folder / "tools.json"
+        stream.write_text(json.dumps(entry("One")) + "\n" + json.dumps(entry("Two")))
+        (folder / "tools/group/batch.json").write_text(json.dumps([entry("Three"),entry("Four")]))
+        tools = mod.catalog()[1:]
+        self.assertEqual([x["slug"] for x in tools], ["one","two","three","four"])
+        for item in tools:
+            self.assertEqual(item["platforms"], ["demo"])
+            self.assertEqual(item["description"], "Text }{ " + item["name"])
+            self.assertTrue(item["starred"])
+        stream.write_text(json.dumps(entry("One")) + "\n{")
+        with self.assertRaisesRegex(mod.MalformedJSON, "tools.json:2:2"):
+            mod.read_tools(stream)
 
     def test_metadata_validation(self):
         for item in [dict(self.item, description=[]), dict(self.item, tags="bad")]:
@@ -129,7 +141,7 @@ class CatalogTests(unittest.TestCase):
             folder = self.root / "configs/apps" / slug
             folder.mkdir(parents=True)
             (folder / "app.json").write_text(json.dumps({"name": slug}))
-            (folder / "tools.json").write_text('{"name":"Example","url":"https://example.com/","description":"Test"}' if slug == "demo" else '{}{}')
+            (folder / "tools.json").write_text('{"name":"Example","url":"https://example.com/","description":"Test"}' if slug == "demo" else '{}{')
         data = mod.catalog()
         self.assertTrue(next(x for x in data if x["slug"] == "other")["unavailable"])
         self.assertEqual(next(x for x in data if x["slug"] == "example")["platforms"], ["demo"])
@@ -150,3 +162,4 @@ class CatalogTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
