@@ -390,3 +390,131 @@
   "tags": ["youtube", "official", "streaming"],
   "starred": "false"
 }
+{
+  "name": "Brave Search",
+  "url": "https://search.brave.com/",
+  "description": "Independent search index with no user profiling.",
+  "category": "privacy",
+  "tags": ["search", "privacy", "index"],
+  "starred": "true"
+}
+{
+  "name": "DuckDuckGo Start",
+  "url": "https://start.duckduckgo.com/",
+  "description": "Clean privacy-focused search homepage with no tracking.",
+  "category": "privacy",
+  "tags": ["search", "privacy", "startpage"],
+  "starred": "false"
+}
+{
+  "name": "4get.ca",
+  "url": "https://4get.ca/",
+  "description": "Proxy metasearch with rotating proxies and result filters.",
+  "category": "privacy",
+  "tags": ["search", "metasearch", "proxy"],
+  "starred": "true"
+}
+{
+  "name": "uBlock Origin",
+  "url": "https://github.com/gorhill/uBlock",
+  "description": "Best-in-class ad and tracker blocker.",
+  "category": "privacy",
+  "tags": ["blocker", "ads", "trackers"],
+  "starred": "true"
+}
+{
+  "name": "Malwarebytes",
+  "url": "https://www.malwarebytes.com/",
+  "description": "Malware scanner with a free manual tier.",
+  "category": "privacy",
+  "tags": ["antivirus", "scanner", "security"],
+  "starred": "false"
+}
+{
+  "name": "Whonix",
+  "url": "https://www.whonix.org/",
+  "description": "Tor-based OS with strong isolation.",
+  "category": "privacy",
+  "tags": ["tor", "os", "isolation"],
+  "starred": "false"
+}
+{
+  "name": "YourDigitalRights.org",
+  "url": "https://yourdigitalrights.org/",
+  "description": "Generate GDPR and CCPA data deletion requests.",
+  "category": "privacy",
+  "tags": ["gdpr", "ccpa", "deletion"],
+  "starred": "true"
+}
+{
+  "name": "Mullvad Browser",
+  "url": "https://mullvad.net/en/browser",
+  "description": "Anti-fingerprinting browser built with Tor Browser.",
+  "category": "privacy",
+  "tags": ["browser", "fingerprint", "privacy"],
+  "starred": "true"
+}
+{
+  "name": "LibreWolf",
+  "url": "https://librewolf.net/",
+  "description": "Hardened Firefox fork with telemetry removed.",
+  "category": "privacy",
+  "tags": ["browser", "firefox", "hardened"],
+  "starred": "true"
+}
+{
+  "name": "Helium",
+  "url": "https://helium.computer/",
+  "description": "Chromium browser with uBlock Origin built in.",
+  "category": "privacy",
+  "tags": ["browser", "chromium", "ublock"],
+  "starred": "false"
+}
+{
+  "name": "Mullvad VPN",
+  "url": "https://mullvad.net/",
+  "description": "No-logs VPN with flat pricing.",
+  "category": "privacy",
+  "tags": ["vpn", "nologs", "privacy"],
+  "starred": "true"
+}
+{
+  "name": "Proton VPN",
+  "url": "https://protonvpn.com/",
+  "description": "Swiss VPN with a free tier.",
+  "category": "privacy",
+  "tags": ["vpn", "free", "swiss"],
+  "starred": "true"
+}
+{
+  "name": "Windows Telemetry Gist",
+  "url": "https://gist.github.com/ave9858/a2153957afb053f7d0e7ffdd6c3dcb89",
+  "description": "GPO script to disable Windows telemetry.",
+  "category": "privacy",
+  "tags": ["windows", "telemetry", "gpo"],
+  "starred": "false"
+}
+{
+  "name": "1.1.1.1",
+  "url": "https://one.one.one.one/",
+  "description": "Fast DNS with DNS-over-HTTPS.",
+  "category": "privacy",
+  "tags": ["dns", "doh", "cloudflare"],
+  "starred": "true"
+}
+{
+  "name": "WireGuard",
+  "url": "https://www.wireguard.com/",
+  "description": "Modern VPN protocol, DIY setup.",
+  "category": "privacy",
+  "tags": ["vpn", "protocol", "diy"],
+  "starred": "true"
+}
+{
+  "name": "v2rayN",
+  "url": "https://github.com/2dust/v2rayN",
+  "description": "V2Ray and Xray proxy client.",
+  "category": "privacy",
+  "tags": ["proxy", "v2ray", "xray"],
+  "starred": "false"
+}
