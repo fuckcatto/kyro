@@ -1,1 +1,8 @@
-[]
+{
+  "name": "SponsorBlock",
+  "url": "https://sponsor.ajay.app/",
+  "description": "Skips sponsor segments in YouTube videos.",
+  "category": "entertainment",
+  "tags": ["youtube", "sponsors", "skip"],
+  "starred": "true"
+}
