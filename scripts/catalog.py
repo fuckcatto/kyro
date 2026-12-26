@@ -32,6 +32,17 @@ def slug_from_name(name):
     ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", ascii_name).strip("-")
 
+def icon_id(value):
+    """Stable icon IDs; booleans still indicate an app's SVG file."""
+    if type(value) is int:
+        value = str(value)
+    return value if isinstance(value, str) and re.fullmatch(r"(?:[1-9]|[1-9][0-9]|100)", value) else None
+
+def icon_markup(value, class_name):
+    return (f'<svg class="{class_name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<use href="../assets/icons.svg#i{value}"/></svg>') if icon_id(value) else ""
+
 def starred_flag(value, source):
     if isinstance(value, bool):
         return value
@@ -116,7 +127,7 @@ def catalog():
             app.setdefault("featured", False)
             if not isinstance(app["featured"], bool):
                 raise ValueError(f"{folder.name}: featured must be true or false")
-            record = dict(app, slug=folder.name, kind="app", icon=(folder / "icon.svg").is_file())
+            record = dict(app, slug=folder.name, kind="app", icon=icon_id(app.get("icon")) or (folder / "icon.svg").is_file())
             data.append(record)
             try:
                 data.extend(tool_files(folder, app["category"], folder.name))
@@ -135,6 +146,16 @@ def catalog():
             if not isinstance(item.get(key), str) or not item[key].strip():
                 raise ValueError(f"Missing or invalid {key}")
         slug = item["slug"]
+        if "subcategory" in item:
+            if not isinstance(item["subcategory"], str):
+                raise ValueError(f"{slug}: subcategory must be text")
+            item["subcategory"] = item["subcategory"].strip()[:80]
+        if "icon" in item:
+            chosen = icon_id(item["icon"])
+            if chosen:
+                item["icon"] = chosen
+            elif item.get("kind") != "app" or not isinstance(item["icon"], bool):
+                item.pop("icon")
         if "description" in item and not isinstance(item["description"], str):
             raise ValueError(f"{slug}: description must be text")
         if "tags" in item and (not isinstance(item["tags"], list) or any(not isinstance(tag, str) for tag in item["tags"])):
@@ -180,12 +201,13 @@ def generate(items, check=False):
         values = {"NAME": html.escape(item["name"]), "SLUG": item["slug"]}
         if item.get("kind") == "app":
             template = Path(__file__).with_name("platform-template.html").read_text(encoding="utf-8")
-            icon = "../configs/apps/" + item["slug"] + "/icon.svg" if item.get("icon") else {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
+            icon = "../configs/apps/" + item["slug"] + "/icon.svg" if item.get("icon") is True else {"steam": "steam.svg", "discord": "discord.svg"}.get(item["slug"])
             src = icon if icon and icon.startswith("../") else "../assets/" + icon if icon else ""
-            values["MARK"] = f'<img class="platform-logo" src="{src}" width="48" height="48" alt="">' if src else ""
+            values["MARK"] = icon_markup(item.get("icon"), "platform-logo") or (f'<img class="platform-logo" src="{src}" width="48" height="48" alt="">' if src else "")
         else:
             template = Path(__file__).with_name("resource-template.html").read_text(encoding="utf-8")
             values["URL"] = html.escape(item["url"], quote=True)
+            values["MARK"] = icon_markup(item.get("icon"), "resource-icon")
         page = re.sub(r"\{\{(NAME|SLUG|URL|MARK)\}\}", lambda m: values[m[1]], template)
         if path.exists() and path.read_text(encoding="utf-8") == page:
             continue
@@ -230,4 +252,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
