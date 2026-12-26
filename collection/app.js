@@ -1,7 +1,7 @@
 /* Collection browser. The generated catalog is read-only. */
 (() => {
   'use strict';
-  const { validateCatalog, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = KyroCollection;
+  const { validateCatalog, groupTools, iconId, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode } = KyroCollection;
   const platform = document.body.dataset.platform || '';
   const platformName = document.body.dataset.platformName || '';
   const $ = id => document.getElementById(id);
@@ -35,11 +35,12 @@
     "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z\"></path></g></svg>",
     "chevron": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\" stroke=\"currentColor\"></path><path d=\"m9 18 6-6-6-6\" opacity=\"1\"></path></g></svg>"
   });
-  function categoryIcon(category) {
+  function categoryIcon(category, custom) {
     const icon = document.createElement('span');
     icon.className = 'category-icon';
     icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = Object.hasOwn(glyphs, category) && category !== 'chevron' ? glyphs[category] : glyphs.default;
+    const id = iconId(custom);
+    icon.innerHTML = id ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../assets/icons.svg#i' + id + '"/></svg>' : Object.hasOwn(glyphs, category) && category !== 'chevron' ? glyphs[category] : glyphs.default;
     return icon;
   }
   function chevron() {
@@ -134,34 +135,46 @@
       return;
     }
     const fragment = document.createDocumentFragment();
-    for (const item of visible) {
-      const row = document.createElement('div');
-      row.className = 'entry';
-      const a = document.createElement('a');
-      a.href = '../' + item.slug + '/';
-      const label = document.createElement('span');
-      label.className = 'entry-label';
-      const name = document.createElement('span');
-      name.className = 'entry-name';
-      name.textContent = item.name;
-      label.append(name);
-      if (item.starred) {
-        const pick = document.createElement('span');
-        pick.className = 'kyro-pick';
-        pick.title = 'Kyro Pick';
-        pick.innerHTML = star;
-        pick.setAttribute('aria-label', 'Kyro Pick');
-        name.append(pick);
+    // In a scoped collection, only use sections explicitly provided by the catalog.
+    // A search stays flat so ranked matches are not hidden in sections.
+    const scoped = platform || (state.category && state.category !== 'discovery');
+    const groups = scoped && !state.query.trim() ? groupTools(visible) : [{name: '', entries: visible}];
+    for (const group of groups) {
+      if (group.name) {
+        const heading = document.createElement('h2');
+        heading.className = 'tool-group-heading';
+        heading.textContent = group.name;
+        fragment.append(heading);
       }
-      if (item.description) {
-        const description = document.createElement('span');
-        description.className = 'entry-description';
-        description.textContent = item.description || titleCase(item.category);
-        label.append(description);
+      for (const item of group.entries) {
+        const row = document.createElement('div');
+        row.className = 'entry';
+        const a = document.createElement('a');
+        a.href = '../' + item.slug + '/';
+        const label = document.createElement('span');
+        label.className = 'entry-label';
+        const name = document.createElement('span');
+        name.className = 'entry-name';
+        name.textContent = item.name;
+        label.append(name);
+        if (item.starred) {
+          const pick = document.createElement('span');
+          pick.className = 'kyro-pick';
+          pick.title = 'Kyro Pick';
+          pick.innerHTML = star;
+          pick.setAttribute('aria-label', 'Kyro Pick');
+          name.append(pick);
+        }
+        if (item.description) {
+          const description = document.createElement('span');
+          description.className = 'entry-description';
+          description.textContent = item.description || titleCase(item.category);
+          label.append(description);
+        }
+        a.append(categoryIcon(item.category, item.iconId), label);
+        row.append(a);
+        fragment.append(row);
       }
-      a.append(categoryIcon(item.category), label);
-      row.append(a);
-      fragment.append(row);
     }
     $('results').append(fragment);
   }
@@ -211,7 +224,7 @@
           mark.append(icon);
           link.append(mark);
         } else {
-          link.append(categoryIcon(item.category));
+          link.append(categoryIcon(item.category, item.iconId));
         }
         const name = document.createElement('span');
         name.className = 'app-name';
