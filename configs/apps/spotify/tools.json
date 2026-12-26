@@ -2,27 +2,27 @@
   "name": "SpotX",
   "url": "https://github.com/SpotX-Official/SpotX",
   "description": "Ad-Free Spotify Patcher.",
-  "category": "ad blocker",
+  "category": "entertainment",
   "tags": ["spotify", "ads", "music"]
 }
 {
   "name": "Spicetify",
   "url": "https://spicetify.app/",
   "description": "Spotify Themes & Plugins.",
-  "category": "customization",
+  "category": "entertainment",
   "tags": ["spotify", "themes"]
 }
 {
   "name": "Trikatuka",
   "url": "https://trikatuka.aknakn.eu/",
   "description": "Migrate Spotify Data to New Accounts.",
-  "category": "data migration",
+  "category": "entertainment",
   "tags": ["spotify", "accounts", "data"]
 }
 {
   "name": "xmplaylist",
   "url": "https://xmplaylist.com/",
   "description": "Listen to SiriusXM Channels on Spotify.",
-  "category": "music",
+  "category": "entertainment",
   "tags": ["spotify", "radio"]
 }
