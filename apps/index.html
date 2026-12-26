@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="formline-session" content="__SESSION_TOKEN__">
+<title>KyroHub</title><link rel="icon" href="/kyro-logo.webp"><link rel="stylesheet" href="/steam.css">
+<script defer src="/extra.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><img class="brand-mark" src="/kyro-logo.webp" alt=""><span class="wordmark">kyrohub.</span></div>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <div class="account"><div class="steam-status"><span id="steam-dot"></span><span id="steam-status">Checking Steam…</span></div><button id="account" class="profile">Join Discord ↗</button></div>
+  </aside>
+  <main>
+    <header class="top"><div><h1 id="heading">Overview</h1><p id="subtitle"></p></div><button id="sync">Refresh library</button></header>
+    <div id="activity" role="status" hidden><span class="spinner"></span> Working…</div>
+    <div id="notice" role="status" hidden><span id="notice-text"></span><button id="dismiss-notice" aria-label="Dismiss notice">×</button></div>
+    <div id="content" class="stack"><div class="starting" role="status"><span class="spinner"></span> Opening your library…</div></div>
+  </main>
+</div>
+<div id="toast" class="hidden" role="status"></div>
+</body></html>
