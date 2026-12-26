@@ -1,28 +1,42 @@
-{
-  "name": "SpotX",
-  "url": "https://github.com/SpotX-Official/SpotX",
-  "description": "Ad-Free Spotify Patcher.",
-  "category": "entertainment",
-  "tags": ["spotify", "ads", "music"]
-}
-{
-  "name": "Spicetify",
-  "url": "https://spicetify.app/",
-  "description": "Spotify Themes & Plugins.",
-  "category": "entertainment",
-  "tags": ["spotify", "themes"]
-}
-{
-  "name": "Trikatuka",
-  "url": "https://trikatuka.aknakn.eu/",
-  "description": "Migrate Spotify Data to New Accounts.",
-  "category": "entertainment",
-  "tags": ["spotify", "accounts", "data"]
-}
-{
-  "name": "xmplaylist",
-  "url": "https://xmplaylist.com/",
-  "description": "Listen to SiriusXM Channels on Spotify.",
-  "category": "entertainment",
-  "tags": ["spotify", "radio"]
-}
+[
+  {
+    "name": "SpotX",
+    "url": "https://github.com/SpotX-Official/SpotX",
+    "description": "Ad-free Spotify patcher.",
+    "category": "entertainment",
+    "subcategory": "Spotify",
+    "tags": ["spotify", "ads", "music"],
+    "starred": "false",
+    "icon": "17"
+  },
+  {
+    "name": "Spicetify",
+    "url": "https://spicetify.app/",
+    "description": "Spotify theme and plugin customizer.",
+    "category": "entertainment",
+    "subcategory": "Spotify",
+    "tags": ["spotify", "themes"],
+    "starred": "false",
+    "icon": "17"
+  },
+  {
+    "name": "Trikatuka",
+    "url": "https://trikatuka.aknakn.eu/",
+    "description": "Migrate Spotify data to new accounts.",
+    "category": "entertainment",
+    "subcategory": "Spotify",
+    "tags": ["spotify", "accounts", "data"],
+    "starred": "false",
+    "icon": "17"
+  },
+  {
+    "name": "xmplaylist",
+    "url": "https://xmplaylist.com/",
+    "description": "Listen to SiriusXM channels on Spotify.",
+    "category": "entertainment",
+    "subcategory": "Spotify",
+    "tags": ["spotify", "radio"],
+    "starred": "false",
+    "icon": "17"
+  }
+]
