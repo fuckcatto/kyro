@@ -1,40 +1,62 @@
-{
-  "name": "SponsorBlock",
-  "url": "https://sponsor.ajay.app/",
-  "description": "Skips sponsor segments in YouTube videos.",
-  "category": "entertainment",
-  "tags": ["youtube", "sponsors", "skip"],
-  "starred": "true"
-}
-{
-  "name": "ReVanced",
-  "url": "https://revanced.app/",
-  "description": "Patches Android apps like YouTube to remove ads and add features.",
-  "category": "entertainment",
-  "tags": ["youtube", "android", "patches", "adblock"],
-  "starred": "true"
-}
-{
-  "name": "NewPipe",
-  "url": "https://newpipe.net/",
-  "description": "Lightweight Android YouTube frontend with no Google services.",
-  "category": "entertainment",
-  "tags": ["youtube", "android", "privacy", "frontend"],
-  "starred": "true"
-}
-{
-  "name": "FreeTube",
-  "url": "https://freetubeapp.io/",
-  "description": "Private desktop YouTube player with no ads or tracking.",
-  "category": "entertainment",
-  "tags": ["youtube", "desktop", "privacy", "player"],
-  "starred": "true"
-}
-{
-  "name": "yt-dlp",
-  "url": "https://github.com/yt-dlp/yt-dlp",
-  "description": "Command-line audio and video downloader for thousands of sites.",
-  "category": "entertainment",
-  "tags": ["youtube", "downloader", "cli", "video"],
-  "starred": "true"
-}
+[
+  {
+    "name": "SponsorBlock",
+    "url": "https://sponsor.ajay.app/",
+    "description": "Skips sponsor segments in YouTube videos.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "sponsors", "skip"],
+    "starred": "true",
+    "icon": "14"
+  },
+  {
+    "name": "ReVanced",
+    "url": "https://revanced.app/",
+    "description": "Patches Android apps like YouTube to remove ads and add features.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "android", "patches", "adblock"],
+    "starred": "true",
+    "icon": "14"
+  },
+  {
+    "name": "NewPipe",
+    "url": "https://newpipe.net/",
+    "description": "Lightweight Android YouTube frontend with no Google services.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "android", "privacy", "frontend"],
+    "starred": "true",
+    "icon": "14"
+  },
+  {
+    "name": "FreeTube",
+    "url": "https://freetubeapp.io/",
+    "description": "Private desktop YouTube player with no ads or tracking.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "desktop", "privacy", "player"],
+    "starred": "true",
+    "icon": "14"
+  },
+  {
+    "name": "yt-dlp",
+    "url": "https://github.com/yt-dlp/yt-dlp",
+    "description": "Command-line audio and video downloader for thousands of sites.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "downloader", "cli", "video"],
+    "starred": "true",
+    "icon": "14"
+  },
+  {
+    "name": "DeArrow",
+    "url": "https://dearrow.ajay.app/",
+    "description": "Crowdsourced better titles and thumbnails for YouTube, kills clickbait.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "extension", "thumbnails", "clickbait"],
+    "starred": "true",
+    "icon": "14"
+  }
+]
