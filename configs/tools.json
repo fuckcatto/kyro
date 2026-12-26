@@ -518,3 +518,67 @@
   "tags": ["proxy", "v2ray", "xray"],
   "starred": "false"
 }
+{
+  "name": "FitGirl Repacks",
+  "url": "https://fitgirl-repacks.site/",
+  "description": "Highly compressed PC game repacks with installers.",
+  "category": "gaming",
+  "tags": ["games", "repacks", "pc", "download"],
+  "starred": "true"
+}
+{
+  "name": "DODI Repacks",
+  "url": "https://dodi-repacks.site/",
+  "description": "Fast-install PC game repacks with compressed archives.",
+  "category": "gaming",
+  "tags": ["games", "repacks", "pc", "download"],
+  "starred": "true"
+}
+{
+  "name": "CS.RIN.RU",
+  "url": "https://cs.rin.ru/",
+  "description": "Large game cracking and Steam content forum.",
+  "category": "gaming",
+  "tags": ["games", "forum", "steam", "cracks"],
+  "starred": "true"
+}
+{
+  "name": "SteamRIP",
+  "url": "https://steamrip.com/",
+  "description": "Pre-installed PC game downloads with achievements.",
+  "category": "gaming",
+  "tags": ["games", "steam", "preinstalled", "download"],
+  "starred": "true"
+}
+{
+  "name": "Online Fix",
+  "url": "https://online-fix.me/",
+  "description": "Multiplayer fixes for cracked PC games.",
+  "category": "gaming",
+  "tags": ["games", "multiplayer", "fixes", "online"],
+  "starred": "true"
+}
+{
+  "name": "RuTracker",
+  "url": "https://rutracker.org/",
+  "description": "Massive torrent tracker with a large game catalog.",
+  "category": "gaming",
+  "tags": ["games", "torrent", "tracker", "catalog"],
+  "starred": "false"
+}
+{
+  "name": "1337x",
+  "url": "https://1337x.to/",
+  "description": "Public torrent index with a dedicated games section.",
+  "category": "gaming",
+  "tags": ["games", "torrent", "index"],
+  "starred": "false"
+}
+{
+  "name": "r/PiratedGames",
+  "url": "https://www.reddit.com/r/PiratedGames/",
+  "description": "Community hub for game piracy guides and megathreads.",
+  "category": "gaming",
+  "tags": ["games", "reddit", "community", "guides"],
+  "starred": "true"
+}
