@@ -39,3 +39,8 @@ dialog p{color:var(--muted);font-size:15px;line-height:1.55;margin:7px 0 24px}
 dialog .primary{width:100%}
 @media(max-width:480px){.site-header{padding:13px 18px}.center-page{padding:72px 20px}.actions{gap:8px}.pill{padding-inline:15px}.home-title{margin-bottom:17px!important}.slogan{margin-bottom:26px}}
 @media(pointer:coarse){.open{min-height:44px}}
+
+/* Kyro cat wordmark */
+.brand{gap:8px}
+.brand::before{content:"";display:block;flex:none;width:27px;height:27px;background:url("./logo.svg") center/contain no-repeat}
+.brand-icon::before{width:34px;height:34px}
