@@ -1,0 +1,31 @@
+name: KyroHub Windows test
+on:
+  push:
+    branches: [kyrohub-test]
+    paths: ['apps/**', '.github/workflows/kyrohub-test.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt "pyinstaller>=6.11,<7"
+      - run: python -m unittest discover
+      - run: node --check app.js && node --check extra.js
+      - run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KyroHub-Windows-x64
+          path: apps/dist/KyroHub.exe
+          if-no-files-found: error
+          retention-days: 14
