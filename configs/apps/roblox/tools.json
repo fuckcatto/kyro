@@ -1,288 +1,362 @@
-{
-  "name": "Xeno",
-  "url": "https://xeno.now/",
-  "description": "Free keyless external Roblox executor, often first to update after patches.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "free", "keyless", "external"],
-  "starred": "true"
-}
-{
-  "name": "Madium",
-  "url": "https://madium.org/",
-  "description": "Free keyless multi-platform executor with ~98% sUNC.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "free", "keyless", "mobile"],
-  "starred": "true"
-}
-{
-  "name": "Volt",
-  "url": "https://voltbz.net/",
-  "description": "Paid Windows executor with decompiler and high sUNC.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "paid", "decompiler"],
-  "starred": "true"
-}
-{
-  "name": "Synapse Z",
-  "url": "https://synapsez.org/",
-  "description": "Keyless Windows executor with 100% UNC and fast injection.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "keyless", "unc"],
-  "starred": "true"
-}
-{
-  "name": "OpiumWare",
-  "url": "https://opiumwa.re/",
-  "description": "Free keyless macOS Roblox executor with 100% sUNC.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "macos", "free"],
-  "starred": "false"
-}
-{
-  "name": "Lynx",
-  "url": "https://getlynx.gg/",
-  "description": "Paid lifetime Windows executor with full RakNet support.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "paid", "raknet"],
-  "starred": "false"
-}
-{
-  "name": "JJSploit",
-  "url": "https://wearedevs.net/",
-  "description": "Long-running free WeAreDevs executor with one-click injection.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "free", "wearedevs"],
-  "starred": "false"
-}
-{
-  "name": "Arceus X",
-  "url": "https://spdmteam.com/neo",
-  "description": "Popular Android and iOS Roblox executor with patched APK.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "android", "ios", "mobile"],
-  "starred": "false"
-}
-{
-  "name": "Athena",
-  "url": "https://getathena.gg/",
-  "description": "Free key-system Windows executor with 100% sUNC, decompiler and RakNet.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "free", "key", "sunc"],
-  "starred": "true"
-}
-{
-  "name": "Isaeva",
-  "url": "https://isaeva.xyz/",
-  "description": "Premium Windows executor with 100% sUNC, decompiler and account manager.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "paid", "sunc", "decompiler"],
-  "starred": "true"
-}
-{
-  "name": "Lucid",
-  "url": "https://getlucid.gg/",
-  "description": "Premium Windows executor with 96–100% sUNC, decompiler and RakNet support.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "paid", "sunc", "raknet"],
-  "starred": "true"
-}
-{
-  "name": "Potassium",
-  "url": "https://potassium.pro/",
-  "description": "Lifetime premium Windows executor with 100% sUNC and kernel-level injection.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "paid", "lifetime", "sunc"],
-  "starred": "true"
-}
-{
-  "name": "ScriptBlox Lite",
-  "url": "https://executor.scriptblox.com/",
-  "description": "ScriptBlox's own free executor: 100% sUNC, keyless, undetected.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "free", "keyless", "scriptblox"],
-  "starred": "true"
-}
-{
-  "name": "Delta",
-  "url": "https://deltaexploits.gg/",
-  "description": "Free mobile Roblox executor for Android and iOS with 100% sUNC.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "mobile", "android", "ios", "free"],
-  "starred": "true"
-}
-{
-  "name": "Wave Executor",
-  "url": "https://getwave.gg/",
-  "description": "Paid Roblox executor with high sUNC score.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "paid"],
-  "starred": "true"
-}
-{
-  "name": "ProjectReal",
-  "url": "https://projectreal.gg/",
-  "description": "Roblox executor with key system and mobile builds.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "key"],
-  "starred": "true"
-}
-{
-  "name": "WEAO",
-  "url": "https://weao.xyz/",
-  "description": "Live status tracker for Roblox executors and updates.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "status", "tracker"],
-  "starred": "true"
-}
-{
-  "name": "Rscripts",
-  "url": "https://rscripts.net/",
-  "description": "Executor status, sUNC scores, and trending scripts.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "scripts", "status"],
-  "starred": "true"
-}
-{
-  "name": "Inject.today",
-  "url": "https://inject.today/",
-  "description": "Roblox executor listing and status page.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "status"],
-  "starred": "false"
-}
-{
-  "name": "Voxlis",
-  "url": "https://voxlis.net/",
-  "description": "Roblox executor directory and trust list.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "directory"],
-  "starred": "false"
-}
-{
-  "name": "Pulsery",
-  "url": "https://pulsery.gg/",
-  "description": "Roblox executor status and download hub.",
-  "category": "gaming",
-  "tags": ["roblox", "executor", "status"],
-  "starred": "false"
-}
-{
-  "name": "ScriptBlox",
-  "url": "https://scriptblox.com/",
-  "description": "Huge community repository of free Roblox scripts.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "repository"],
-  "starred": "true"
-}
-{
-  "name": "Haxhell",
-  "url": "https://haxhell.com/",
-  "description": "Roblox script library with executor status.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "hub"],
-  "starred": "false"
-}
-{
-  "name": "Robloxscripts.com",
-  "url": "https://robloxscripts.com/",
-  "description": "Free Roblox scripts and exploit downloads.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "exploits"],
-  "starred": "false"
-}
-{
-  "name": "RBXScript",
-  "url": "https://rbxscript.com/",
-  "description": "Modern Roblox script hub with verified uploads.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "hub"],
-  "starred": "false"
-}
-{
-  "name": "Xeno Scripts",
-  "url": "https://xenoscripts.com/",
-  "description": "Roblox script library focused on universal hubs.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "hubs"],
-  "starred": "false"
-}
-{
-  "name": "ScriptVerse",
-  "url": "https://scriptverse.net/",
-  "description": "Roblox scripts with executor compatibility info.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "executors"],
-  "starred": "false"
-}
-{
-  "name": "BuiltByBit",
-  "url": "https://builtbybit.com/",
-  "description": "Marketplace for premium Roblox scripts and assets.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "marketplace"],
-  "starred": "false"
-}
-{
-  "name": "Corestrap",
-  "url": "https://corestrap.app/",
-  "description": "Third-party Roblox bootstrapper, formerly Bloxstrap.",
-  "category": "gaming",
-  "tags": ["roblox", "bootstrapper", "launcher", "fflags"],
-  "starred": "true"
-}
-{
-  "name": "Roblox FPS Unlocker",
-  "url": "https://github.com/axstin/rbxfpsunlocker",
-  "description": "Unlocks the Roblox framerate cap with custom FPS limits.",
-  "category": "gaming",
-  "tags": ["roblox", "fps", "unlocker", "performance"],
-  "starred": "true"
-}
-{
-  "name": "MultiAlt",
-  "url": "https://github.com/luanmacea/MultiAlt",
-  "description": "Multi-instance Roblox account manager and launcher.",
-  "category": "gaming",
-  "tags": ["roblox", "accounts", "multi-instance", "alts"],
-  "starred": "true"
-}
-{
-  "name": "Roblox Account Manager",
-  "url": "https://github.com/ic3w0lf22/Roblox-Account-Manager",
-  "description": "Original multi-account manager for Roblox alts.",
-  "category": "gaming",
-  "tags": ["roblox", "accounts", "alts", "manager"],
-  "starred": "false"
-}
-{
-  "name": "Rojo",
-  "url": "https://rojo.space/",
-  "description": "Syncs filesystem code into Roblox Studio for pro workflows.",
-  "category": "gaming",
-  "tags": ["roblox", "studio", "development", "sync"],
-  "starred": "true"
-}
-{
-  "name": "DeltaScript.dev",
-  "url": "https://deltascript.dev/",
-  "description": "Script hub with 500+ scripts for Delta Executor.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "delta", "hub"],
-  "starred": "true"
-}
-{
-  "name": "ThorHub",
-  "url": "https://thorhub.vercel.app/",
-  "description": "Keyless Luarmor-style Roblox script hub.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "hub", "keyless"],
-  "starred": "false"
-}
-{
-  "name": "Universal Hub",
-  "url": "https://github.com/Qryptic0/universal-hub",
-  "description": "Open-source universal Roblox script hub with GUI.",
-  "category": "gaming",
-  "tags": ["roblox", "scripts", "hub", "universal"],
-  "starred": "false"
-}
+[
+  {
+    "name": "Xeno",
+    "url": "https://xeno.now/",
+    "description": "Free keyless external Roblox executor, often first to update after patches.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "free", "keyless", "external"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Madium",
+    "url": "https://madium.org/",
+    "description": "Free keyless multi-platform executor with ~98% sUNC.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "free", "keyless", "mobile"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Volt",
+    "url": "https://voltbz.net/",
+    "description": "Paid Windows executor with decompiler and high sUNC.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "paid", "decompiler"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Synapse Z",
+    "url": "https://synapsez.org/",
+    "description": "Keyless Windows executor with 100% UNC and fast injection.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "keyless", "unc"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "OpiumWare",
+    "url": "https://opiumwa.re/",
+    "description": "Free keyless macOS Roblox executor with 100% sUNC.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "macos", "free"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "Lynx",
+    "url": "https://getlynx.gg/",
+    "description": "Paid lifetime Windows executor with full RakNet support.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "paid", "raknet"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "JJSploit",
+    "url": "https://wearedevs.net/",
+    "description": "Long-running free WeAreDevs executor with one-click injection.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "free", "wearedevs"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "Arceus X",
+    "url": "https://spdmteam.com/neo",
+    "description": "Popular Android and iOS Roblox executor with patched APK.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "android", "ios", "mobile"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "Athena",
+    "url": "https://getathena.gg/",
+    "description": "Free key-system Windows executor with 100% sUNC, decompiler and RakNet.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "free", "key", "sunc"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Isaeva",
+    "url": "https://isaeva.xyz/",
+    "description": "Premium Windows executor with 100% sUNC, decompiler and account manager.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "paid", "sunc", "decompiler"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Lucid",
+    "url": "https://getlucid.gg/",
+    "description": "Premium Windows executor with 96–100% sUNC, decompiler and RakNet support.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "paid", "sunc", "raknet"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Potassium",
+    "url": "https://potassium.pro/",
+    "description": "Lifetime premium Windows executor with 100% sUNC and kernel-level injection.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "paid", "lifetime", "sunc"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "ScriptBlox Lite",
+    "url": "https://executor.scriptblox.com/",
+    "description": "ScriptBlox's own free executor: 100% sUNC, keyless, undetected.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "free", "keyless", "scriptblox"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Delta",
+    "url": "https://deltaexploits.gg/",
+    "description": "Free mobile Roblox executor for Android and iOS with 100% sUNC.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "mobile", "android", "ios", "free"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Wave Executor",
+    "url": "https://getwave.gg/",
+    "description": "Paid Roblox executor with high sUNC score.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "paid"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "ProjectReal",
+    "url": "https://projectreal.gg/",
+    "description": "Roblox executor with key system and mobile builds.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "key"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "WEAO",
+    "url": "https://weao.xyz/",
+    "description": "Live status tracker for Roblox executors and updates.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "status", "tracker"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Rscripts",
+    "url": "https://rscripts.net/",
+    "description": "Executor status, sUNC scores, and trending scripts.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "scripts", "status"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Inject.today",
+    "url": "https://inject.today/",
+    "description": "Roblox executor listing and status page.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "status"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "Voxlis",
+    "url": "https://voxlis.net/",
+    "description": "Roblox executor directory and trust list.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "directory"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "Pulsery",
+    "url": "https://pulsery.gg/",
+    "description": "Roblox executor status and download hub.",
+    "category": "gaming",
+    "subcategory": "Roblox Executors",
+    "tags": ["roblox", "executor", "status"],
+    "starred": "false",
+    "icon": "1"
+  },
+  {
+    "name": "ScriptBlox",
+    "url": "https://scriptblox.com/",
+    "description": "Huge community repository of free Roblox scripts.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "repository"],
+    "starred": "true",
+    "icon": "51"
+  },
+  {
+    "name": "Haxhell",
+    "url": "https://haxhell.com/",
+    "description": "Roblox script library with executor status.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "hub"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "Robloxscripts.com",
+    "url": "https://robloxscripts.com/",
+    "description": "Free Roblox scripts and exploit downloads.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "exploits"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "RBXScript",
+    "url": "https://rbxscript.com/",
+    "description": "Modern Roblox script hub with verified uploads.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "hub"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "Xeno Scripts",
+    "url": "https://xenoscripts.com/",
+    "description": "Roblox script library focused on universal hubs.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "hubs"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "ScriptVerse",
+    "url": "https://scriptverse.net/",
+    "description": "Roblox scripts with executor compatibility info.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "executors"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "BuiltByBit",
+    "url": "https://builtbybit.com/",
+    "description": "Marketplace for premium Roblox scripts and assets.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "marketplace"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "Corestrap",
+    "url": "https://corestrap.app/",
+    "description": "Third-party Roblox bootstrapper, formerly Bloxstrap.",
+    "category": "gaming",
+    "subcategory": "Roblox Utilities",
+    "tags": ["roblox", "bootstrapper", "launcher", "fflags"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "Roblox FPS Unlocker",
+    "url": "https://github.com/axstin/rbxfpsunlocker",
+    "description": "Unlocks the Roblox framerate cap with custom FPS limits.",
+    "category": "gaming",
+    "subcategory": "Roblox Utilities",
+    "tags": ["roblox", "fps", "unlocker", "performance"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "MultiAlt",
+    "url": "https://github.com/luanmacea/MultiAlt",
+    "description": "Multi-instance Roblox account manager and launcher.",
+    "category": "gaming",
+    "subcategory": "Roblox Utilities",
+    "tags": ["roblox", "accounts", "multi-instance", "alts"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "Roblox Account Manager",
+    "url": "https://github.com/ic3w0lf22/Roblox-Account-Manager",
+    "description": "Original multi-account manager for Roblox alts.",
+    "category": "gaming",
+    "subcategory": "Roblox Utilities",
+    "tags": ["roblox", "accounts", "alts", "manager"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "Rojo",
+    "url": "https://rojo.space/",
+    "description": "Syncs filesystem code into Roblox Studio for pro workflows.",
+    "category": "gaming",
+    "subcategory": "Roblox Utilities",
+    "tags": ["roblox", "studio", "development", "sync"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "DeltaScript.dev",
+    "url": "https://deltascript.dev/",
+    "description": "Script hub with 500+ scripts for Delta Executor.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "delta", "hub"],
+    "starred": "true",
+    "icon": "51"
+  },
+  {
+    "name": "ThorHub",
+    "url": "https://thorhub.vercel.app/",
+    "description": "Keyless Luarmor-style Roblox script hub.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "hub", "keyless"],
+    "starred": "false",
+    "icon": "51"
+  },
+  {
+    "name": "Universal Hub",
+    "url": "https://github.com/Qryptic0/universal-hub",
+    "description": "Open-source universal Roblox script hub with GUI.",
+    "category": "gaming",
+    "subcategory": "Roblox Scripts",
+    "tags": ["roblox", "scripts", "hub", "universal"],
+    "starred": "false",
+    "icon": "51"
+  }
+]
