@@ -5,7 +5,11 @@
     "description": "IPTV M3U8 playlist and web player.",
     "category": "tools",
     "subcategory": "IPTV",
-    "tags": ["iptv", "m3u8", "playlist"],
+    "tags": [
+      "iptv",
+      "m3u8",
+      "playlist"
+    ],
     "starred": "false",
     "icon": "15"
   },
@@ -15,7 +19,11 @@
     "description": "IPTV documentation and setup guides.",
     "category": "tools",
     "subcategory": "IPTV",
-    "tags": ["iptv", "docs", "guides"],
+    "tags": [
+      "iptv",
+      "docs",
+      "guides"
+    ],
     "starred": "false",
     "icon": "15"
   },
@@ -25,7 +33,11 @@
     "description": "Free anime streaming with decent quality.",
     "category": "entertainment",
     "subcategory": "Anime",
-    "tags": ["anime", "streaming", "free"],
+    "tags": [
+      "anime",
+      "streaming",
+      "free"
+    ],
     "starred": "true",
     "icon": "14"
   },
@@ -35,7 +47,10 @@
     "description": "Anime streaming site with varying uptime.",
     "category": "entertainment",
     "subcategory": "Anime",
-    "tags": ["anime", "streaming"],
+    "tags": [
+      "anime",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "14"
   },
@@ -45,7 +60,11 @@
     "description": "Anime and manga streaming site.",
     "category": "entertainment",
     "subcategory": "Anime",
-    "tags": ["anime", "manga", "streaming"],
+    "tags": [
+      "anime",
+      "manga",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "14"
   },
@@ -55,7 +74,11 @@
     "description": "Anime streaming mirror with rotating domains.",
     "category": "entertainment",
     "subcategory": "Anime",
-    "tags": ["anime", "streaming", "mirror"],
+    "tags": [
+      "anime",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "14"
   },
@@ -65,7 +88,11 @@
     "description": "TV and movie streams with no account required.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -75,7 +102,11 @@
     "description": "Asian drama streaming and downloads.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["drama", "asian", "streaming"],
+    "tags": [
+      "drama",
+      "asian",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -85,7 +116,11 @@
     "description": "Movie and TV link aggregator.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "links"],
+    "tags": [
+      "movies",
+      "tv",
+      "links"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -95,7 +130,11 @@
     "description": "HD movie and TV streaming site.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "hd"],
+    "tags": [
+      "movies",
+      "tv",
+      "hd"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -105,7 +144,11 @@
     "description": "MKV movie and TV downloads.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "mkv", "download"],
+    "tags": [
+      "movies",
+      "mkv",
+      "download"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -115,7 +158,11 @@
     "description": "Direct download links for movies and TV.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "ddl", "download"],
+    "tags": [
+      "movies",
+      "ddl",
+      "download"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -125,7 +172,11 @@
     "description": "4K movie downloads.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "4k", "download"],
+    "tags": [
+      "movies",
+      "4k",
+      "download"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -135,7 +186,11 @@
     "description": "Bollywood and Hollywood movie downloads.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "bollywood", "download"],
+    "tags": [
+      "movies",
+      "bollywood",
+      "download"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -145,7 +200,11 @@
     "description": "Direct media downloads.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "download", "media"],
+    "tags": [
+      "movies",
+      "download",
+      "media"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -155,7 +214,12 @@
     "description": "Clean streaming mirror with low ad load.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "true",
     "icon": "12"
   },
@@ -165,7 +229,12 @@
     "description": "Streaming mirror with a fast player.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -175,7 +244,12 @@
     "description": "Streaming mirror with rotating domains.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -185,7 +259,12 @@
     "description": "Anime and movie streaming mirror.",
     "category": "entertainment",
     "subcategory": "Anime",
-    "tags": ["anime", "movies", "streaming", "mirror"],
+    "tags": [
+      "anime",
+      "movies",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "14"
   },
@@ -195,7 +274,12 @@
     "description": "Movies and TV streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -205,7 +289,12 @@
     "description": "Streaming mirror for movies and TV.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -215,7 +304,12 @@
     "description": "Streaming mirror for movies and TV.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -225,7 +319,11 @@
     "description": "Movie streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -235,7 +333,12 @@
     "description": "Movie and TV streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -245,7 +348,11 @@
     "description": "Movie streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -255,7 +362,12 @@
     "description": "Movie and TV streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -265,7 +377,12 @@
     "description": "Movie and TV streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -275,7 +392,12 @@
     "description": "Movie and TV streaming mirror.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -285,7 +407,12 @@
     "description": "Streaming mirror for movies and TV.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -295,7 +422,12 @@
     "description": "Streaming mirror for movies and TV.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -305,7 +437,12 @@
     "description": "Streaming mirror for movies and TV.",
     "category": "entertainment",
     "subcategory": "Movies & TV",
-    "tags": ["movies", "tv", "streaming", "mirror"],
+    "tags": [
+      "movies",
+      "tv",
+      "streaming",
+      "mirror"
+    ],
     "starred": "false",
     "icon": "12"
   },
@@ -315,7 +452,11 @@
     "description": "Free live sports streaming.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["sports", "live", "streaming"],
+    "tags": [
+      "sports",
+      "live",
+      "streaming"
+    ],
     "starred": "true",
     "icon": "7"
   },
@@ -325,7 +466,11 @@
     "description": "Live sports streams.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["sports", "live", "streaming"],
+    "tags": [
+      "sports",
+      "live",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -335,7 +480,11 @@
     "description": "Sports streaming mirror.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["sports", "live", "streaming"],
+    "tags": [
+      "sports",
+      "live",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -345,7 +494,11 @@
     "description": "Sports streaming mirror.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["sports", "live", "streaming"],
+    "tags": [
+      "sports",
+      "live",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -355,7 +508,11 @@
     "description": "Live PPV event streams.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["sports", "ppv", "live"],
+    "tags": [
+      "sports",
+      "ppv",
+      "live"
+    ],
     "starred": "true",
     "icon": "7"
   },
@@ -365,7 +522,11 @@
     "description": "Sports streaming mirror.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["sports", "live", "streaming"],
+    "tags": [
+      "sports",
+      "live",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -375,7 +536,11 @@
     "description": "Basketball video archive.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["basketball", "archive", "video"],
+    "tags": [
+      "basketball",
+      "archive",
+      "video"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -385,7 +550,11 @@
     "description": "Full football match archive with registration.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["football", "archive", "matches"],
+    "tags": [
+      "football",
+      "archive",
+      "matches"
+    ],
     "starred": "true",
     "icon": "7"
   },
@@ -395,7 +564,11 @@
     "description": "Wrestling streams.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["wrestling", "live", "streaming"],
+    "tags": [
+      "wrestling",
+      "live",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -405,7 +578,11 @@
     "description": "Official free NASCAR race archive.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["nascar", "official", "archive"],
+    "tags": [
+      "nascar",
+      "official",
+      "archive"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -415,7 +592,11 @@
     "description": "Full race replay archive.",
     "category": "entertainment",
     "subcategory": "Sports",
-    "tags": ["racing", "replays", "archive"],
+    "tags": [
+      "racing",
+      "replays",
+      "archive"
+    ],
     "starred": "false",
     "icon": "7"
   },
@@ -425,7 +606,11 @@
     "description": "Streaming hub with addon support.",
     "category": "entertainment",
     "subcategory": "Streaming Apps",
-    "tags": ["streaming", "hub", "addons"],
+    "tags": [
+      "streaming",
+      "hub",
+      "addons"
+    ],
     "starred": "true",
     "icon": "9"
   },
@@ -435,7 +620,11 @@
     "description": "Streaming app with 60+ sources, no account.",
     "category": "entertainment",
     "subcategory": "Streaming Apps",
-    "tags": ["streaming", "sources", "noaccount"],
+    "tags": [
+      "streaming",
+      "sources",
+      "noaccount"
+    ],
     "starred": "false",
     "icon": "9"
   },
@@ -445,7 +634,11 @@
     "description": "Self-hosted anime and manga media server.",
     "category": "entertainment",
     "subcategory": "Streaming Apps",
-    "tags": ["anime", "manga", "selfhost"],
+    "tags": [
+      "anime",
+      "manga",
+      "selfhost"
+    ],
     "starred": "false",
     "icon": "9"
   },
@@ -455,7 +648,12 @@
     "description": "Ad-free TIDAL frontend with lossless streaming.",
     "category": "entertainment",
     "subcategory": "Music",
-    "tags": ["music", "tidal", "lossless", "adfree"],
+    "tags": [
+      "music",
+      "tidal",
+      "lossless",
+      "adfree"
+    ],
     "starred": "true",
     "icon": "17"
   },
@@ -465,7 +663,12 @@
     "description": "Track TV, anime and movies with sync and discovery.",
     "category": "entertainment",
     "subcategory": "Media Trackers",
-    "tags": ["tracker", "tv", "anime", "movies"],
+    "tags": [
+      "tracker",
+      "tv",
+      "anime",
+      "movies"
+    ],
     "starred": "true",
     "icon": "77"
   },
@@ -475,7 +678,11 @@
     "description": "Official Mystery Science Theater 3000 channel, free streams.",
     "category": "entertainment",
     "subcategory": "YouTube",
-    "tags": ["youtube", "official", "streaming"],
+    "tags": [
+      "youtube",
+      "official",
+      "streaming"
+    ],
     "starred": "false",
     "icon": "14"
   },
@@ -485,7 +692,12 @@
     "description": "Minimalist media player with GPU-accelerated playback and scriptable config.",
     "category": "entertainment",
     "subcategory": "Media Players",
-    "tags": ["media-player", "video", "open-source", "lightweight"],
+    "tags": [
+      "media-player",
+      "video",
+      "open-source",
+      "lightweight"
+    ],
     "starred": "true",
     "icon": "11"
   },
@@ -495,7 +707,12 @@
     "description": "Lightweight media player classic with broad codec support on Windows.",
     "category": "entertainment",
     "subcategory": "Media Players",
-    "tags": ["media-player", "video", "windows", "lightweight"],
+    "tags": [
+      "media-player",
+      "video",
+      "windows",
+      "lightweight"
+    ],
     "starred": "true",
     "icon": "11"
   },
@@ -505,7 +722,11 @@
     "description": "Independent search index with no user profiling.",
     "category": "privacy",
     "subcategory": "Search Engines",
-    "tags": ["search", "privacy", "index"],
+    "tags": [
+      "search",
+      "privacy",
+      "index"
+    ],
     "starred": "true",
     "icon": "33"
   },
@@ -515,7 +736,11 @@
     "description": "Clean privacy-focused search homepage with no tracking.",
     "category": "privacy",
     "subcategory": "Search Engines",
-    "tags": ["search", "privacy", "startpage"],
+    "tags": [
+      "search",
+      "privacy",
+      "startpage"
+    ],
     "starred": "false",
     "icon": "33"
   },
@@ -525,7 +750,11 @@
     "description": "Proxy metasearch with rotating proxies and result filters.",
     "category": "privacy",
     "subcategory": "Search Engines",
-    "tags": ["search", "metasearch", "proxy"],
+    "tags": [
+      "search",
+      "metasearch",
+      "proxy"
+    ],
     "starred": "true",
     "icon": "33"
   },
@@ -535,7 +764,11 @@
     "description": "Best-in-class ad and tracker blocker.",
     "category": "privacy",
     "subcategory": "Ad Blockers",
-    "tags": ["blocker", "ads", "trackers"],
+    "tags": [
+      "blocker",
+      "ads",
+      "trackers"
+    ],
     "starred": "true",
     "icon": "93"
   },
@@ -545,7 +778,11 @@
     "description": "Malware scanner with a free manual tier.",
     "category": "privacy",
     "subcategory": "Antivirus",
-    "tags": ["antivirus", "scanner", "security"],
+    "tags": [
+      "antivirus",
+      "scanner",
+      "security"
+    ],
     "starred": "false",
     "icon": "93"
   },
@@ -555,7 +792,11 @@
     "description": "Tor-based OS with strong isolation.",
     "category": "privacy",
     "subcategory": "Operating Systems",
-    "tags": ["tor", "os", "isolation"],
+    "tags": [
+      "tor",
+      "os",
+      "isolation"
+    ],
     "starred": "false",
     "icon": "41"
   },
@@ -565,7 +806,11 @@
     "description": "Generate GDPR and CCPA data deletion requests.",
     "category": "privacy",
     "subcategory": "Data Rights",
-    "tags": ["gdpr", "ccpa", "deletion"],
+    "tags": [
+      "gdpr",
+      "ccpa",
+      "deletion"
+    ],
     "starred": "true",
     "icon": "94"
   },
@@ -575,7 +820,11 @@
     "description": "Anti-fingerprinting browser built with Tor Browser.",
     "category": "privacy",
     "subcategory": "Browsers",
-    "tags": ["browser", "fingerprint", "privacy"],
+    "tags": [
+      "browser",
+      "fingerprint",
+      "privacy"
+    ],
     "starred": "true",
     "icon": "31"
   },
@@ -585,7 +834,11 @@
     "description": "Hardened Firefox fork with telemetry removed.",
     "category": "privacy",
     "subcategory": "Browsers",
-    "tags": ["browser", "firefox", "hardened"],
+    "tags": [
+      "browser",
+      "firefox",
+      "hardened"
+    ],
     "starred": "true",
     "icon": "31"
   },
@@ -595,7 +848,11 @@
     "description": "Chromium browser with uBlock Origin built in.",
     "category": "privacy",
     "subcategory": "Browsers",
-    "tags": ["browser", "chromium", "ublock"],
+    "tags": [
+      "browser",
+      "chromium",
+      "ublock"
+    ],
     "starred": "false",
     "icon": "31"
   },
@@ -605,7 +862,11 @@
     "description": "No-logs VPN with flat pricing.",
     "category": "privacy",
     "subcategory": "VPN",
-    "tags": ["vpn", "nologs", "privacy"],
+    "tags": [
+      "vpn",
+      "nologs",
+      "privacy"
+    ],
     "starred": "true",
     "icon": "93"
   },
@@ -615,7 +876,11 @@
     "description": "Swiss VPN with a free tier.",
     "category": "privacy",
     "subcategory": "VPN",
-    "tags": ["vpn", "free", "swiss"],
+    "tags": [
+      "vpn",
+      "free",
+      "swiss"
+    ],
     "starred": "true",
     "icon": "93"
   },
@@ -625,7 +890,11 @@
     "description": "GPO script to disable Windows telemetry.",
     "category": "privacy",
     "subcategory": "Windows Privacy",
-    "tags": ["windows", "telemetry", "gpo"],
+    "tags": [
+      "windows",
+      "telemetry",
+      "gpo"
+    ],
     "starred": "false",
     "icon": "93"
   },
@@ -635,7 +904,11 @@
     "description": "Fast DNS with DNS-over-HTTPS.",
     "category": "privacy",
     "subcategory": "DNS",
-    "tags": ["dns", "doh", "cloudflare"],
+    "tags": [
+      "dns",
+      "doh",
+      "cloudflare"
+    ],
     "starred": "true",
     "icon": "40"
   },
@@ -645,7 +918,11 @@
     "description": "Modern VPN protocol, DIY setup.",
     "category": "privacy",
     "subcategory": "VPN Protocols",
-    "tags": ["vpn", "protocol", "diy"],
+    "tags": [
+      "vpn",
+      "protocol",
+      "diy"
+    ],
     "starred": "true",
     "icon": "93"
   },
@@ -655,7 +932,11 @@
     "description": "V2Ray and Xray proxy client.",
     "category": "privacy",
     "subcategory": "Proxy Clients",
-    "tags": ["proxy", "v2ray", "xray"],
+    "tags": [
+      "proxy",
+      "v2ray",
+      "xray"
+    ],
     "starred": "false",
     "icon": "100"
   },
@@ -665,7 +946,12 @@
     "description": "Free antispy tool for Windows 10 and 11 with one-click privacy presets.",
     "category": "privacy",
     "subcategory": "Windows Privacy",
-    "tags": ["windows", "privacy", "telemetry", "antispy"],
+    "tags": [
+      "windows",
+      "privacy",
+      "telemetry",
+      "antispy"
+    ],
     "starred": "false",
     "icon": "93"
   },
@@ -675,7 +961,12 @@
     "description": "Offline open-source password manager with browser integration and audits.",
     "category": "privacy",
     "subcategory": "Passwords",
-    "tags": ["passwords", "offline", "open-source", "security"],
+    "tags": [
+      "passwords",
+      "offline",
+      "open-source",
+      "security"
+    ],
     "starred": "true",
     "icon": "94"
   },
@@ -685,7 +976,12 @@
     "description": "Open-source password manager with a generous free tier and cross-device sync.",
     "category": "privacy",
     "subcategory": "Passwords",
-    "tags": ["passwords", "cloud", "open-source", "sync"],
+    "tags": [
+      "passwords",
+      "cloud",
+      "open-source",
+      "sync"
+    ],
     "starred": "true",
     "icon": "94"
   },
@@ -695,7 +991,12 @@
     "description": "Highly compressed PC game repacks with installers.",
     "category": "gaming",
     "subcategory": "Game Repacks",
-    "tags": ["games", "repacks", "pc", "download"],
+    "tags": [
+      "games",
+      "repacks",
+      "pc",
+      "download"
+    ],
     "starred": "true",
     "icon": "99"
   },
@@ -705,7 +1006,12 @@
     "description": "Fast-install PC game repacks with compressed archives.",
     "category": "gaming",
     "subcategory": "Game Repacks",
-    "tags": ["games", "repacks", "pc", "download"],
+    "tags": [
+      "games",
+      "repacks",
+      "pc",
+      "download"
+    ],
     "starred": "true",
     "icon": "99"
   },
@@ -715,7 +1021,12 @@
     "description": "Large game cracking and Steam content forum.",
     "category": "gaming",
     "subcategory": "Game Cracking",
-    "tags": ["games", "forum", "steam", "cracks"],
+    "tags": [
+      "games",
+      "forum",
+      "steam",
+      "cracks"
+    ],
     "starred": "true",
     "icon": "59"
   },
@@ -725,7 +1036,12 @@
     "description": "Pre-installed PC game downloads with achievements.",
     "category": "gaming",
     "subcategory": "Game Downloads",
-    "tags": ["games", "steam", "preinstalled", "download"],
+    "tags": [
+      "games",
+      "steam",
+      "preinstalled",
+      "download"
+    ],
     "starred": "true",
     "icon": "99"
   },
@@ -735,7 +1051,12 @@
     "description": "Multiplayer fixes for cracked PC games.",
     "category": "gaming",
     "subcategory": "Game Fixes",
-    "tags": ["games", "multiplayer", "fixes", "online"],
+    "tags": [
+      "games",
+      "multiplayer",
+      "fixes",
+      "online"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -745,7 +1066,12 @@
     "description": "Massive torrent tracker with a large game catalog.",
     "category": "gaming",
     "subcategory": "Torrent Trackers",
-    "tags": ["games", "torrent", "tracker", "catalog"],
+    "tags": [
+      "games",
+      "torrent",
+      "tracker",
+      "catalog"
+    ],
     "starred": "false",
     "icon": "31"
   },
@@ -755,7 +1081,11 @@
     "description": "Public torrent index with a dedicated games section.",
     "category": "gaming",
     "subcategory": "Torrent Trackers",
-    "tags": ["games", "torrent", "index"],
+    "tags": [
+      "games",
+      "torrent",
+      "index"
+    ],
     "starred": "false",
     "icon": "31"
   },
@@ -765,7 +1095,12 @@
     "description": "Community hub for game piracy guides and megathreads.",
     "category": "gaming",
     "subcategory": "Community",
-    "tags": ["games", "reddit", "community", "guides"],
+    "tags": [
+      "games",
+      "reddit",
+      "community",
+      "guides"
+    ],
     "starred": "true",
     "icon": "83"
   },
@@ -775,7 +1110,12 @@
     "description": "Steam database tracking prices, packages and app changes.",
     "category": "gaming",
     "subcategory": "Steam Databases",
-    "tags": ["steam", "database", "prices", "tracking"],
+    "tags": [
+      "steam",
+      "database",
+      "prices",
+      "tracking"
+    ],
     "starred": "true",
     "icon": "56"
   },
@@ -785,7 +1125,12 @@
     "description": "Custom artwork and grids for Steam library games.",
     "category": "gaming",
     "subcategory": "Steam Artwork",
-    "tags": ["steam", "artwork", "grids", "customization"],
+    "tags": [
+      "steam",
+      "artwork",
+      "grids",
+      "customization"
+    ],
     "starred": "false",
     "icon": "61"
   },
@@ -795,7 +1140,12 @@
     "description": "Fixes, tweaks and technical info for PC games.",
     "category": "gaming",
     "subcategory": "Game Wikis",
-    "tags": ["games", "wiki", "fixes", "tweaks"],
+    "tags": [
+      "games",
+      "wiki",
+      "fixes",
+      "tweaks"
+    ],
     "starred": "true",
     "icon": "26"
   },
@@ -805,7 +1155,12 @@
     "description": "Community Linux and Proton compatibility reports for Steam games.",
     "category": "gaming",
     "subcategory": "Compatibility",
-    "tags": ["linux", "proton", "compatibility", "steam"],
+    "tags": [
+      "linux",
+      "proton",
+      "compatibility",
+      "steam"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -815,7 +1170,12 @@
     "description": "Open-source game library manager for all launchers.",
     "category": "gaming",
     "subcategory": "Game Libraries",
-    "tags": ["launcher", "library", "manager", "emulation"],
+    "tags": [
+      "launcher",
+      "library",
+      "manager",
+      "emulation"
+    ],
     "starred": "true",
     "icon": "3"
   },
@@ -825,7 +1185,12 @@
     "description": "Open-source frontend for emulators, game engines and media players.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "frontend", "libretro", "multi-system"],
+    "tags": [
+      "emulator",
+      "frontend",
+      "libretro",
+      "multi-system"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -835,7 +1200,11 @@
     "description": "PlayStation 1 emulator focused on accuracy and game support.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "ps1", "playstation"],
+    "tags": [
+      "emulator",
+      "ps1",
+      "playstation"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -845,7 +1214,11 @@
     "description": "Open-source PlayStation 2 emulator with a large compatibility list.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "ps2", "playstation"],
+    "tags": [
+      "emulator",
+      "ps2",
+      "playstation"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -855,7 +1228,11 @@
     "description": "Open-source PlayStation 3 emulator and debugger.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "ps3", "playstation"],
+    "tags": [
+      "emulator",
+      "ps3",
+      "playstation"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -865,7 +1242,11 @@
     "description": "GameCube and Wii emulator with high compatibility.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "gamecube", "wii"],
+    "tags": [
+      "emulator",
+      "gamecube",
+      "wii"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -875,7 +1256,11 @@
     "description": "Fast and portable PSP emulator with HD rendering.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "psp", "handheld"],
+    "tags": [
+      "emulator",
+      "psp",
+      "handheld"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -885,7 +1270,11 @@
     "description": "Open-source Nintendo Switch emulator forked from Yuzu.",
     "category": "gaming",
     "subcategory": "Emulators",
-    "tags": ["emulator", "switch", "nintendo"],
+    "tags": [
+      "emulator",
+      "switch",
+      "nintendo"
+    ],
     "starred": "true",
     "icon": "1"
   },
@@ -895,7 +1284,11 @@
     "description": "Long-running ROM archive with manuals, reviews and classic games.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "archive", "emulation"],
+    "tags": [
+      "roms",
+      "archive",
+      "emulation"
+    ],
     "starred": "true",
     "icon": "3"
   },
@@ -905,7 +1298,11 @@
     "description": "Curated navigation center for safe ROMs and archives.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "megathread", "reddit"],
+    "tags": [
+      "roms",
+      "megathread",
+      "reddit"
+    ],
     "starred": "true",
     "icon": "3"
   },
@@ -915,7 +1312,12 @@
     "description": "No-ads ROM site with direct downloads for older consoles and MAME.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "direct-download", "retro", "mame"],
+    "tags": [
+      "roms",
+      "direct-download",
+      "retro",
+      "mame"
+    ],
     "starred": "true",
     "icon": "3"
   },
@@ -925,7 +1327,12 @@
     "description": "Decentralized permanent ROM archive on Arweave with verified copies.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "blockchain", "archive", "verified"],
+    "tags": [
+      "roms",
+      "blockchain",
+      "archive",
+      "verified"
+    ],
     "starred": "true",
     "icon": "3"
   },
@@ -935,7 +1342,11 @@
     "description": "Long-running French ROM site with full MAME CHDs and older computers.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "arcade", "mame"],
+    "tags": [
+      "roms",
+      "arcade",
+      "mame"
+    ],
     "starred": "false",
     "icon": "3"
   },
@@ -945,7 +1356,12 @@
     "description": "Backup ROM site offering Redump and No-Intro validated sets.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "backup", "redump", "no-intro"],
+    "tags": [
+      "roms",
+      "backup",
+      "redump",
+      "no-intro"
+    ],
     "starred": "false",
     "icon": "3"
   },
@@ -955,7 +1371,12 @@
     "description": "Installs verified BIOS and firmware files for 300+ emulators.",
     "category": "gaming",
     "subcategory": "BIOS & Firmware",
-    "tags": ["bios", "firmware", "retroarch", "verified"],
+    "tags": [
+      "bios",
+      "firmware",
+      "retroarch",
+      "verified"
+    ],
     "starred": "true",
     "icon": "48"
   },
@@ -965,7 +1386,12 @@
     "description": "Cross-platform ROM manager that sorts, patches, archives and rebuilds collections.",
     "category": "gaming",
     "subcategory": "ROM Managers",
-    "tags": ["rom-manager", "mame", "dat", "organizer"],
+    "tags": [
+      "rom-manager",
+      "mame",
+      "dat",
+      "organizer"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -975,7 +1401,12 @@
     "description": "Self-hosted ROM manager and player that scans, enriches and plays collections.",
     "category": "gaming",
     "subcategory": "ROM Managers",
-    "tags": ["rom-manager", "self-hosted", "scanner", "metadata"],
+    "tags": [
+      "rom-manager",
+      "self-hosted",
+      "scanner",
+      "metadata"
+    ],
     "starred": "true",
     "icon": "49"
   },
@@ -985,7 +1416,12 @@
     "description": "Open-source ROM organizer that checks files against DATs and archives losslessly.",
     "category": "gaming",
     "subcategory": "ROM Managers",
-    "tags": ["rom-manager", "dat", "archiver", "open-source"],
+    "tags": [
+      "rom-manager",
+      "dat",
+      "archiver",
+      "open-source"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -995,7 +1431,12 @@
     "description": "MAME-centric ROM manager for rebuilding and verifying arcade sets.",
     "category": "gaming",
     "subcategory": "ROM Managers",
-    "tags": ["rom-manager", "mame", "rebuilder", "classic"],
+    "tags": [
+      "rom-manager",
+      "mame",
+      "rebuilder",
+      "classic"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -1005,7 +1446,12 @@
     "description": "Hub for ROM hacks, fan translations, utilities and hacking documentation.",
     "category": "gaming",
     "subcategory": "ROM Hacking",
-    "tags": ["rom-hacking", "translations", "patches", "utilities"],
+    "tags": [
+      "rom-hacking",
+      "translations",
+      "patches",
+      "utilities"
+    ],
     "starred": "true",
     "icon": "51"
   },
@@ -1015,7 +1461,12 @@
     "description": "Internet Archive collection of ROM and disc hack patches with docs and source.",
     "category": "gaming",
     "subcategory": "ROM Hacking",
-    "tags": ["rom-hacking", "patches", "archive", "translations"],
+    "tags": [
+      "rom-hacking",
+      "patches",
+      "archive",
+      "translations"
+    ],
     "starred": "true",
     "icon": "28"
   },
@@ -1025,7 +1476,12 @@
     "description": "Patcher for applying IPS and BPS patches to ROMs, with Windows and GTK+ GUIs.",
     "category": "gaming",
     "subcategory": "ROM Hacking",
-    "tags": ["patcher", "ips", "bps", "rom-hacking"],
+    "tags": [
+      "patcher",
+      "ips",
+      "bps",
+      "rom-hacking"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -1035,7 +1491,13 @@
     "description": "Browser-based ROM patcher supporting IPS, UPS, APS, BPS, RUP, PPF and xdelta.",
     "category": "gaming",
     "subcategory": "ROM Hacking",
-    "tags": ["patcher", "browser", "ips", "bps", "online"],
+    "tags": [
+      "patcher",
+      "browser",
+      "ips",
+      "bps",
+      "online"
+    ],
     "starred": "false",
     "icon": "34"
   },
@@ -1045,7 +1507,12 @@
     "description": "Android ROM patcher supporting IPS, BPS, UPS, APS, PPF, DPS, EBP and xdelta.",
     "category": "gaming",
     "subcategory": "ROM Hacking",
-    "tags": ["patcher", "android", "mobile", "rom-hacking"],
+    "tags": [
+      "patcher",
+      "android",
+      "mobile",
+      "rom-hacking"
+    ],
     "starred": "false",
     "icon": "43"
   },
@@ -1055,7 +1522,12 @@
     "description": "Community wiki for emulator recommendations, ROM sites, BIOS info and setup guides.",
     "category": "gaming",
     "subcategory": "Community",
-    "tags": ["wiki", "emulation", "reference", "guides"],
+    "tags": [
+      "wiki",
+      "emulation",
+      "reference",
+      "guides"
+    ],
     "starred": "true",
     "icon": "31"
   },
@@ -1065,7 +1537,13 @@
     "description": "Community continuation of Myrient's 385TB ROM catalogue, distributed as torrents.",
     "category": "gaming",
     "subcategory": "ROM Repositories",
-    "tags": ["roms", "torrents", "archive", "minerva", "myrient"],
+    "tags": [
+      "roms",
+      "torrents",
+      "archive",
+      "minerva",
+      "myrient"
+    ],
     "starred": "true",
     "icon": "3"
   },
@@ -1075,7 +1553,12 @@
     "description": "Userscript manager for running scripts that modify web pages.",
     "category": "tools",
     "subcategory": "Browser Extensions",
-    "tags": ["userscript", "browser-extension", "tampermonkey", "utility"],
+    "tags": [
+      "userscript",
+      "browser-extension",
+      "tampermonkey",
+      "utility"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -1085,7 +1568,12 @@
     "description": "Open-source Windows and Office activator with HWID, Ohook, TSforge and KMS methods.",
     "category": "tools",
     "subcategory": "System & Activation",
-    "tags": ["windows", "office", "activation", "open-source"],
+    "tags": [
+      "windows",
+      "office",
+      "activation",
+      "open-source"
+    ],
     "starred": "true",
     "icon": "95"
   },
@@ -1095,7 +1583,12 @@
     "description": "All-in-one Windows toolbox for debloat, installs and tweaks.",
     "category": "tools",
     "subcategory": "System & Activation",
-    "tags": ["windows", "debloat", "installer", "tweaks"],
+    "tags": [
+      "windows",
+      "debloat",
+      "installer",
+      "tweaks"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -1105,7 +1598,12 @@
     "description": "PowerShell script to remove pre-installed apps and disable telemetry on Windows.",
     "category": "tools",
     "subcategory": "System & Activation",
-    "tags": ["windows", "debloat", "telemetry", "script"],
+    "tags": [
+      "windows",
+      "debloat",
+      "telemetry",
+      "script"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -1115,7 +1613,12 @@
     "description": "PowerShell module with 150+ functions for fine-tuning Windows 10 and 11.",
     "category": "tools",
     "subcategory": "System & Activation",
-    "tags": ["windows", "tweaks", "powershell", "optimization"],
+    "tags": [
+      "windows",
+      "tweaks",
+      "powershell",
+      "optimization"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -1125,7 +1628,12 @@
     "description": "Open-source Windows optimizer for debloating, privacy and performance.",
     "category": "tools",
     "subcategory": "System & Activation",
-    "tags": ["windows", "optimization", "debloat", "privacy"],
+    "tags": [
+      "windows",
+      "optimization",
+      "debloat",
+      "privacy"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -1135,7 +1643,12 @@
     "description": "All-in-one Windows tweaker for hidden system settings and UI changes.",
     "category": "tools",
     "subcategory": "System & Activation",
-    "tags": ["windows", "tweaks", "customization", "ui"],
+    "tags": [
+      "windows",
+      "tweaks",
+      "customization",
+      "ui"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -1145,7 +1658,12 @@
     "description": "Scripting language for Windows automation, hotkeys and macros.",
     "category": "tools",
     "subcategory": "Search & Productivity",
-    "tags": ["automation", "hotkeys", "macros", "scripting"],
+    "tags": [
+      "automation",
+      "hotkeys",
+      "macros",
+      "scripting"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -1155,7 +1673,12 @@
     "description": "Open-source bulk uninstaller that removes apps and leftover files.",
     "category": "tools",
     "subcategory": "Files & Disk",
-    "tags": ["uninstaller", "bulk", "cleanup", "open-source"],
+    "tags": [
+      "uninstaller",
+      "bulk",
+      "cleanup",
+      "open-source"
+    ],
     "starred": "true",
     "icon": "91"
   },
@@ -1165,7 +1688,12 @@
     "description": "Fast disk space analyzer that reads the MFT directly for instant scans.",
     "category": "tools",
     "subcategory": "Files & Disk",
-    "tags": ["disk", "analyzer", "storage", "cleanup"],
+    "tags": [
+      "disk",
+      "analyzer",
+      "storage",
+      "cleanup"
+    ],
     "starred": "true",
     "icon": "47"
   },
@@ -1175,7 +1703,12 @@
     "description": "Monitors SSD and HDD health, temperature and S.M.A.R.T. data.",
     "category": "tools",
     "subcategory": "Files & Disk",
-    "tags": ["disk", "health", "smart", "monitoring"],
+    "tags": [
+      "disk",
+      "health",
+      "smart",
+      "monitoring"
+    ],
     "starred": "true",
     "icon": "47"
   },
@@ -1185,7 +1718,12 @@
     "description": "Comprehensive hardware monitoring for sensors, temperatures and specs.",
     "category": "tools",
     "subcategory": "Files & Disk",
-    "tags": ["hardware", "monitoring", "sensors", "system-info"],
+    "tags": [
+      "hardware",
+      "monitoring",
+      "sensors",
+      "system-info"
+    ],
     "starred": "true",
     "icon": "48"
   },
@@ -1195,7 +1733,12 @@
     "description": "Offline driver installer that works without internet and bundles driver packs.",
     "category": "tools",
     "subcategory": "Files & Disk",
-    "tags": ["drivers", "offline", "installer", "windows"],
+    "tags": [
+      "drivers",
+      "offline",
+      "installer",
+      "windows"
+    ],
     "starred": "false",
     "icon": "91"
   },
@@ -1205,7 +1748,12 @@
     "description": "Open-source BitTorrent client with search, scheduling and remote control.",
     "category": "tools",
     "subcategory": "Downloads",
-    "tags": ["torrent", "download", "p2p", "open-source"],
+    "tags": [
+      "torrent",
+      "download",
+      "p2p",
+      "open-source"
+    ],
     "starred": "true",
     "icon": "99"
   },
@@ -1215,7 +1763,12 @@
     "description": "Download manager for file-hosting links with automatic extraction.",
     "category": "tools",
     "subcategory": "Downloads",
-    "tags": ["download", "manager", "hosters", "java"],
+    "tags": [
+      "download",
+      "manager",
+      "hosters",
+      "java"
+    ],
     "starred": "true",
     "icon": "99"
   },
@@ -1225,7 +1778,12 @@
     "description": "Cross-platform file sharing over local network without internet or accounts.",
     "category": "tools",
     "subcategory": "Downloads",
-    "tags": ["file-transfer", "lan", "cross-platform", "privacy"],
+    "tags": [
+      "file-transfer",
+      "lan",
+      "cross-platform",
+      "privacy"
+    ],
     "starred": "true",
     "icon": "38"
   },
@@ -1235,7 +1793,12 @@
     "description": "Open-source continuous file sync between devices with no cloud dependency.",
     "category": "tools",
     "subcategory": "Downloads",
-    "tags": ["sync", "files", "p2p", "self-hosted"],
+    "tags": [
+      "sync",
+      "files",
+      "p2p",
+      "self-hosted"
+    ],
     "starred": "true",
     "icon": "100"
   },
@@ -1245,7 +1808,12 @@
     "description": "Creates bootable USB drives from ISO files, fast and lightweight.",
     "category": "tools",
     "subcategory": "USB & Boot",
-    "tags": ["usb", "bootable", "iso", "windows"],
+    "tags": [
+      "usb",
+      "bootable",
+      "iso",
+      "windows"
+    ],
     "starred": "true",
     "icon": "47"
   },
@@ -1255,7 +1823,12 @@
     "description": "Boot multiple ISO files from one USB drive with a boot menu.",
     "category": "tools",
     "subcategory": "USB & Boot",
-    "tags": ["usb", "multiboot", "iso", "open-source"],
+    "tags": [
+      "usb",
+      "multiboot",
+      "iso",
+      "open-source"
+    ],
     "starred": "true",
     "icon": "47"
   },
@@ -1265,7 +1838,12 @@
     "description": "Mirrors and controls Android devices from PC over USB or Wi-Fi.",
     "category": "tools",
     "subcategory": "Notes & Passwords",
-    "tags": ["android", "mirroring", "adb", "screen"],
+    "tags": [
+      "android",
+      "mirroring",
+      "adb",
+      "screen"
+    ],
     "starred": "true",
     "icon": "43"
   },
@@ -1275,7 +1853,12 @@
     "description": "i3-style tiling window manager for Windows 10 and 11.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["window-manager", "tiling", "i3", "keyboard"],
+    "tags": [
+      "window-manager",
+      "tiling",
+      "i3",
+      "keyboard"
+    ],
     "starred": "true",
     "icon": "41"
   },
@@ -1285,7 +1868,12 @@
     "description": "Tiling window manager for Windows with scriptable socket commands.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["window-manager", "tiling", "scripting", "workspaces"],
+    "tags": [
+      "window-manager",
+      "tiling",
+      "scripting",
+      "workspaces"
+    ],
     "starred": "false",
     "icon": "41"
   },
@@ -1295,7 +1883,12 @@
     "description": "Volume mixer for Windows with per-app audio control.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["audio", "volume", "mixer", "system-tray"],
+    "tags": [
+      "audio",
+      "volume",
+      "mixer",
+      "system-tray"
+    ],
     "starred": "true",
     "icon": "16"
   },
@@ -1305,7 +1898,12 @@
     "description": "Makes the Windows taskbar transparent or blurred with dynamic states.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["taskbar", "transparency", "customization", "windows"],
+    "tags": [
+      "taskbar",
+      "transparency",
+      "customization",
+      "windows"
+    ],
     "starred": "false",
     "icon": "41"
   },
@@ -1315,7 +1913,12 @@
     "description": "Classic Start menu replacement for Windows with customizable styles.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["start-menu", "classic", "customization", "windows"],
+    "tags": [
+      "start-menu",
+      "classic",
+      "customization",
+      "windows"
+    ],
     "starred": "false",
     "icon": "41"
   },
@@ -1325,7 +1928,12 @@
     "description": "Integrates Everything search into the Windows taskbar.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["search", "taskbar", "everything", "productivity"],
+    "tags": [
+      "search",
+      "taskbar",
+      "everything",
+      "productivity"
+    ],
     "starred": "false",
     "icon": "33"
   },
@@ -1335,7 +1943,12 @@
     "description": "Desktop customization engine with skins for clocks, meters and system stats.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["desktop", "customization", "skins", "widgets"],
+    "tags": [
+      "desktop",
+      "customization",
+      "skins",
+      "widgets"
+    ],
     "starred": "true",
     "icon": "41"
   },
@@ -1345,7 +1958,12 @@
     "description": "Open-source animated desktop wallpapers from videos, GIFs and web pages.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["wallpaper", "animated", "desktop", "open-source"],
+    "tags": [
+      "wallpaper",
+      "animated",
+      "desktop",
+      "open-source"
+    ],
     "starred": "true",
     "icon": "41"
   },
@@ -1355,7 +1973,12 @@
     "description": "Open-source game streaming client for low-latency play from anywhere.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["game-streaming", "remote-play", "open-source", "low-latency"],
+    "tags": [
+      "game-streaming",
+      "remote-play",
+      "open-source",
+      "low-latency"
+    ],
     "starred": "true",
     "icon": "41"
   },
@@ -1365,7 +1988,12 @@
     "description": "Self-hosted game stream host that pairs with Moonlight.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["game-streaming", "host", "self-hosted", "moonlight"],
+    "tags": [
+      "game-streaming",
+      "host",
+      "self-hosted",
+      "moonlight"
+    ],
     "starred": "true",
     "icon": "49"
   },
@@ -1375,7 +2003,12 @@
     "description": "Low-latency remote desktop and game streaming with coop sessions.",
     "category": "tools",
     "subcategory": "Desktop & Windows",
-    "tags": ["game-streaming", "remote-desktop", "coop", "low-latency"],
+    "tags": [
+      "game-streaming",
+      "remote-desktop",
+      "coop",
+      "low-latency"
+    ],
     "starred": "true",
     "icon": "41"
   },
@@ -1385,7 +2018,12 @@
     "description": "Minimal, fast, customizable cross-shell prompt.",
     "category": "tools",
     "subcategory": "Terminal",
-    "tags": ["cli", "shell", "prompt", "customization"],
+    "tags": [
+      "cli",
+      "shell",
+      "prompt",
+      "customization"
+    ],
     "starred": "true",
     "icon": "53"
   },
@@ -1395,7 +2033,12 @@
     "description": "Cross-platform network traffic monitor with a friendly GUI.",
     "category": "tools",
     "subcategory": "Terminal",
-    "tags": ["network", "monitor", "traffic", "gui"],
+    "tags": [
+      "network",
+      "monitor",
+      "traffic",
+      "gui"
+    ],
     "starred": "true",
     "icon": "40"
   },
@@ -1405,17 +2048,12 @@
     "description": "Modern ps replacement with colored output, tree view and search.",
     "category": "tools",
     "subcategory": "Terminal",
-    "tags": ["cli", "process", "system", "rust"],
-    "starred": "false",
-    "icon": "53"
-  },
-  {
-    "name": "delta",
-    "url": "https://github.com/dandavison/delta",
-    "description": "Syntax-highlighting pager for git diffs and blame output.",
-    "category": "tools",
-    "subcategory": "Terminal",
-    "tags": ["cli", "git", "diff", "syntax-highlighting"],
+    "tags": [
+      "cli",
+      "process",
+      "system",
+      "rust"
+    ],
     "starred": "false",
     "icon": "53"
   },
@@ -1425,7 +2063,12 @@
     "description": "Terminal-based graphical activity monitor for CPU, memory and network.",
     "category": "tools",
     "subcategory": "Terminal",
-    "tags": ["cli", "monitor", "system", "tui"],
+    "tags": [
+      "cli",
+      "monitor",
+      "system",
+      "tui"
+    ],
     "starred": "false",
     "icon": "53"
   },
@@ -1435,7 +2078,12 @@
     "description": "Terminal UI for tshark, inspired by Wireshark.",
     "category": "tools",
     "subcategory": "Terminal",
-    "tags": ["cli", "network", "packets", "wireshark"],
+    "tags": [
+      "cli",
+      "network",
+      "packets",
+      "wireshark"
+    ],
     "starred": "false",
     "icon": "53"
   }
