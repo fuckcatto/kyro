@@ -26,3 +26,9 @@ button.primary:hover{background:#dfd5ff;color:#17141e}
 .achievement strong,.achievement small{overflow-wrap:anywhere}
 @media(max-width:860px){.achievement{grid-template-columns:38px minmax(0,1fr)}.achievement-state{grid-column:2;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.starting{display:flex;align-items:center;gap:12px;min-height:140px;justify-content:center;color:var(--muted)}
+.item,.toolsbar,.row,.game-info{min-width:0}
+.toolsbar input,.toolsbar select{min-width:0;max-width:100%}
+.game-info strong,.hero-clean h2,.item button{overflow-wrap:anywhere}
+@media(max-width:860px){.toolsbar{display:flex;flex-wrap:wrap}.toolsbar input,.toolsbar select{flex:1 1 160px}}

@@ -49,8 +49,8 @@ def scan(base=None):
     for lib in libs:
         for manifest in (lib/'steamapps').glob('appmanifest_*.acf'):
             d=read(manifest).get('AppState',{}); app=d.get('appid','') if isinstance(d,dict) else ''
-            if not app.isdigit() or not d.get('name'):continue
-            games[app]={'id':app,'name':d['name'],'installed':True,'size':nonnegative_int(d.get('SizeOnDisk')),'last':nonnegative_int(d.get('LastPlayed')),'minutes':None,'folder':str(lib/'steamapps/common'/d.get('installdir',''))}
+            if not isinstance(app,str) or not app.isdigit() or not isinstance(d.get('name'),str) or not d['name']:continue
+            games[app]={'id':app,'name':d['name'],'installed':True,'size':nonnegative_int(d.get('SizeOnDisk')),'last':nonnegative_int(d.get('LastPlayed')),'minutes':None,'folder':str(lib/'steamapps/common'/str(d.get('installdir','')))}
     accounts=read(base/'config/loginusers.vdf').get('users',{}); users=[{'id':k,'name':x.get('PersonaName','Steam user'),'recent':str(next((v for k,v in x.items() if k.lower()=='mostrecent'),'0'))=='1'} for k,x in (accounts.items() if isinstance(accounts,dict) else []) if k.isdigit() and isinstance(x,dict)]
     selected=next((x for x in users if x['recent']),users[0] if len(users)==1 else None)
     # Local playtime is useful even when the account's online library is private.
@@ -72,7 +72,7 @@ def scan(base=None):
                 if info and str(info.get('type','')).lower()!='game':
                     games.pop(app,None);continue
                 if app not in games:
-                    if not info.get('name'):continue
+                    if not isinstance(info.get('name'),str) or not info['name']:continue
                     games[app]={'id':app,'name':info['name'],'installed':False,'minutes':None,'last':0,'cached':True}
                 g=games[app];a=apps.get(app,{})
                 if isinstance(a,dict):

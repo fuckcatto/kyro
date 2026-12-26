@@ -1,20 +1,34 @@
 import os, sys, json, secrets, threading, time, webbrowser, urllib.request, urllib.parse, urllib.error, re, subprocess
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-import automation, steam, extensions as ext, base64, community, math, logging, native_achievements
+import desktop, automation, steam, extensions as ext, base64, community, math, logging, native_achievements
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).parent)); HOME=Path(os.getenv('LOCALAPPDATA',Path.home()/'.local/share'))/'KyroHub'; HOME.mkdir(parents=True,exist_ok=True)
+desktop.prepare(HOME)
 STATE=HOME/'state.json'; lock=threading.RLock(); token=secrets.token_urlsafe(24)
 DEFAULT={'games':[],'achievements':{},'ratings':{},'wishlist':[],'completionTimes':{},'settings':{'launchWithSteam':False,'spoilers':False,'autoSync':True,'trackSessions':True},'discord':None,'plugins':[],'history':[],'metadata':{},'sessions':[], 'activeSession':None,'artwork':{},'shareLinks':[],'presenceConfig':{'showGame':True,'showElapsed':True,'showProgress':True},'accountProfiles':{}}
+def reject_invalid(value):
+    raise ValueError('Invalid number')
+
 def load():
     base=json.loads(json.dumps(DEFAULT))
     try:
-        loaded=json.loads(STATE.read_text(encoding='utf-8'))
+        loaded=json.loads(STATE.read_text(encoding='utf-8-sig'),parse_constant=reject_invalid)
         if not isinstance(loaded,dict):raise ValueError('Invalid state')
         for k,v in loaded.items():
             if k not in base or base[k] is None or isinstance(v,type(base[k])):base[k]=v
         base['settings']={**DEFAULT['settings'],**base['settings']}
         base['presenceConfig']={**DEFAULT['presenceConfig'],**base['presenceConfig']}
-    except (OSError,ValueError):pass
+    except ValueError:
+        if STATE.exists():
+            STATE.replace(STATE.with_name('state-invalid-'+str(time.time_ns())+'.json'))
+    except FileNotFoundError:pass
+    base['games']=[g for g in base['games'] if isinstance(g,dict) and isinstance(g.get('name'),str)
+                   and isinstance(g.get('id'),str) and g['id'].isdigit()]
+    base['metadata']={k:v for k,v in base['metadata'].items() if isinstance(v,dict)}
+    base['achievements']={k:v for k,v in base['achievements'].items() if isinstance(v,list) and
+        all(isinstance(x,dict) and isinstance(x.get('id'),str) and isinstance(x.get('name'),str) for x in v)}
+    base['sessions']=[x for x in base['sessions'] if isinstance(x,dict) and isinstance(x.get('app'),str)
+                      and isinstance(x.get('start'),int) and isinstance(x.get('end'),int)]
     return base
 state=load(); credentials={'key':os.getenv('STEAM_WEB_API_KEY',''),'sid':state.get('onlineSteamId'),'grid':os.getenv('STEAMGRIDDB_API_KEY',''),'community':''}; pending=None
 try:
@@ -27,7 +41,7 @@ def auth_origin():
 
 def save():
     with lock:
-        p=STATE.with_suffix('.tmp');p.write_text(json.dumps(state,indent=2,allow_nan=False),encoding='utf-8');p.replace(STATE)
+        p=STATE.with_suffix('.tmp');p.write_text(json.dumps(state,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8');p.replace(STATE)
 
 def safe_id(x):
     x=str(x)
@@ -35,7 +49,7 @@ def safe_id(x):
     return x
 
 def view_state():
-    return {**{k:v for k,v in state.items() if k!='accountProfiles'},'connection':{'steamConfigured':bool(credentials['key'] and credentials['sid']), 'steamId':credentials['sid'], 'publicSync':state.get('publicSync','pending'), 'discordConnected':bool(credentials['community']), 'serviceConfigured':bool(auth_origin()), 'windows':os.name=='nt'}}
+    return {**{k:v for k,v in state.items() if k!='accountProfiles'},'components':desktop.status.copy(),'connection':{'steamConfigured':bool(credentials['key'] and credentials['sid']), 'steamId':credentials['sid'], 'publicSync':state.get('publicSync','pending'), 'discordConnected':bool(credentials['community']), 'serviceConfigured':bool(auth_origin()), 'windows':os.name=='nt'}}
 
 def sync(online=False):
     data=steam.scan(); detected=data['steamid']; previous=credentials['sid'] or state.get('lastLocalSteamId')
@@ -93,8 +107,9 @@ def achievement_request(action,d):
     mode='write' if action=='achievement-write' else 'read'
     ids=d.get('ids');target=d.get('target')
     if mode=='write':
+        if d.get('account')!=sid:raise ValueError('Steam account changed. Refresh and confirm again.')
         if d.get('confirmed') is not True or type(target) is not bool:raise ValueError('Confirm the requested achievement changes first.')
-        if ids is not None and (not isinstance(ids,list) or not ids or len(ids)>100000 or any(not isinstance(i,str) or len(i)>1024 for i in ids)):raise ValueError('Invalid achievement selection.')
+        if (not isinstance(ids,list) or not ids or len(ids)>100000 or any(not isinstance(i,str) or len(i)>1024 for i in ids)):raise ValueError('Invalid achievement selection.')
     if not achievement_lock.acquire(blocking=False):raise ValueError('Another Steam achievement request is running. Try again in a moment.')
     try:
         result=native_achievements.invoke(root,app,sid,mode,ids,target)
@@ -113,6 +128,12 @@ def achievement_request(action,d):
 
 def handle(action,d):
     global pending
+    if action=='retry-components':
+        threading.Thread(target=desktop.install,args=(HOME,),daemon=True).start()
+        return {'ok':True}
+    if action=='logs' and os.name=='nt':
+        os.startfile(str(HOME))
+        return {'ok':True}
     if action=='sync':
         result=sync(bool(d.get('online')) and bool(credentials['key']))
         resync.set();wake.set();return result
@@ -162,6 +183,7 @@ def handle(action,d):
     if action=='art-search':return ext.sgdb(safe_id(d['id']),d['kind'],credentials['grid'])
     if action in ('art-upload','art-apply'):
         app=safe_id(d['id']);kind=d['kind']
+        if desktop.status.get('PIL')!='ready':raise ValueError('Artwork editing needs Pillow. Retry optional downloads in Settings.')
         if action=='art-apply':
             url=d['url']
             if not ext.valid_art_url(url):raise ValueError('Unsupported artwork URL.')
@@ -173,11 +195,9 @@ def handle(action,d):
         if not name:raise ValueError('No custom artwork.')
         path=ext.grid_dir(credentials['sid'])/name
         if path.stat().st_size>8_000_000:raise ValueError('Artwork too large to preview.')
-        from PIL import Image
-        import io
-        with Image.open(path) as im:
-            im.thumbnail((800,800));buf=io.BytesIO();im.convert('RGBA').save(buf,'PNG')
-        return {'url':'data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()}
+        if path.is_symlink():raise ValueError('Linked artwork is unavailable.')
+        mime={'.png':'png','.jpg':'jpeg','.jpeg':'jpeg','.ico':'x-icon','.webp':'webp'}[path.suffix]
+        return {'url':'data:image/'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()}
     if action=='presence-config':
         cid=str(d.get('clientId','')).strip()
         if cid and not re.fullmatch(r'\d{17,22}',cid):raise ValueError('Invalid Discord application ID.')
@@ -291,6 +311,12 @@ class Handler(BaseHTTPRequestHandler):
             d=json.loads(self.rfile.read(n) or b'{}');
             if not isinstance(d,dict):raise ValueError('Expected a JSON object.')
             action=self.path.removeprefix('/api/')
+            if action in ('heartbeat','close'):
+                desktop.heartbeat(action=='close')
+                return self.response(200,{'ok':True})
+            if action=='state':
+                with lock:raw=json.dumps(view_state(),separators=(',',':')).encode()
+                return self.response(200,raw,'application/json; charset=utf-8')
             if action in ('achievements','achievement-write'):out=achievement_request(action,d)
             elif action in ('free-dlc','metadata'):out=handle(action,d)
             else:
@@ -342,6 +368,9 @@ wake=threading.Event(); resync=threading.Event(); priorities=[]
 
 def merge_public(remote,sid):
     if credentials['sid']!=sid:return
+    if not remote and any(g.get('owned') for g in state['games']):
+        state['publicSync']='limited'
+        return
     old={g['id']:g for g in state['games']}
     merged={g['id']:{**g,'owned':True} for g in remote}
     for aid,g in old.items():
@@ -380,6 +409,7 @@ def metadata_worker(kind):
     while True:
         try:
             if not state['settings'].get('autoSync',True):time.sleep(3);continue
+            if kind=='time' and desktop.status.get('howlongtobeatpy')!='ready':time.sleep(3);continue
             now=time.time()
             with lock:
                 rank={a:i for i,a in enumerate(priorities)}
@@ -393,8 +423,8 @@ def metadata_worker(kind):
                 if result:
                     with lock:
                         m=state['metadata'].setdefault(aid,{})
-                        if kind=='review' and result.get('rating') is None:
-                            m.pop('rating',None)
+                        if kind=='review' and result.get('rating') is None and m.get('rating') is not None:
+                            result={'reviewChecked':int(time.time())}
                         if kind=='rarity':
                             for a in state['achievements'].get(aid,[]):
                                 if a['id'] in result['rarity']:a['rarity']=result['rarity'][a['id']]
@@ -428,16 +458,28 @@ def main():
         mutex=kernel.CreateMutexW(None,False,'Local\\KyroHubDesktop')
         if not mutex or ctypes.get_last_error()==183:return
     if state.get('activeSession'):state['activeSession']=None;save()
-    sync();threading.Thread(target=automatic_worker,daemon=True).start();threading.Thread(target=session_watch,daemon=True).start();threading.Thread(target=presence_watch,daemon=True).start(); server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
-    if '--browser' in sys.argv:webbrowser.open(url);threading.Event().wait()
-    else:
-        try:import webview
-        except ImportError: print(url);webbrowser.open(url);threading.Event().wait();return
-        webview.create_window('KyroHub',url,width=1220,height=780,min_size=(680,520),minimized=bool(state['settings'].get('startMinimized')));webview.start()
-    server.shutdown()
+    if not state['settings'].get('autoSync',True):
+        try:sync()
+        except Exception:logging.exception('Local scan failed')
+    if os.name=='nt' and (state['settings'].get('launchWithWindows') or state['settings'].get('launchWithSteam')):
+        try:startup(state['settings'].get('launchWithSteam'),state['settings'].get('launchWithWindows'))
+        except OSError:logging.exception('Startup shortcut unavailable')
+    if state['settings'].get('autoSync',True):
+        threading.Thread(target=desktop.install,args=(HOME,),daemon=True).start()
+    threading.Thread(target=automatic_worker,daemon=True).start();threading.Thread(target=session_watch,daemon=True).start();threading.Thread(target=presence_watch,daemon=True).start(); server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
+    try:
+        if '--browser' in sys.argv:webbrowser.open(url);threading.Event().wait()
+        else:desktop.window(url,HOME,bool(state['settings'].get('startMinimized')))
+    finally:
+        server.shutdown()
+        with lock:
+            if state.get('activeSession') and state['settings'].get('trackSessions'):
+                ext.finish_session(state['sessions'],state['activeSession'],int(time.time()))
+            state['activeSession']=None
+            save()
 if __name__=='__main__':
     if sys.argv[1:]==['--self-test']:
-        import webview
+        if getattr(sys,'frozen',False):import webview
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         threading.Thread(target=server.serve_forever,daemon=True).start()
         for asset in ('','app.js','extra.js','steam.css','formline.css','formline.svg'):
