@@ -6,3 +6,35 @@
   "tags": ["youtube", "sponsors", "skip"],
   "starred": "true"
 }
+{
+  "name": "ReVanced",
+  "url": "https://revanced.app/",
+  "description": "Patches Android apps like YouTube to remove ads and add features.",
+  "category": "entertainment",
+  "tags": ["youtube", "android", "patches", "adblock"],
+  "starred": "true"
+}
+{
+  "name": "NewPipe",
+  "url": "https://newpipe.net/",
+  "description": "Lightweight Android YouTube frontend with no Google services.",
+  "category": "entertainment",
+  "tags": ["youtube", "android", "privacy", "frontend"],
+  "starred": "true"
+}
+{
+  "name": "FreeTube",
+  "url": "https://freetubeapp.io/",
+  "description": "Private desktop YouTube player with no ads or tracking.",
+  "category": "entertainment",
+  "tags": ["youtube", "desktop", "privacy", "player"],
+  "starred": "true"
+}
+{
+  "name": "yt-dlp",
+  "url": "https://github.com/yt-dlp/yt-dlp",
+  "description": "Command-line audio and video downloader for thousands of sites.",
+  "category": "entertainment",
+  "tags": ["youtube", "downloader", "cli", "video"],
+  "starred": "true"
+}
