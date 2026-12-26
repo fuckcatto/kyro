@@ -14,3 +14,15 @@
 .game-card img.missing-art,.hero-clean>img.missing-art{background:#171719;opacity:.68;object-fit:contain}
 
 .achievement-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.achievement-heading h2{margin:0}.achievement-state{display:flex;align-items:center;justify-content:flex-end;gap:10px}.achievement-state button{min-width:70px}.achievement-section .progress{height:5px}.achievement-section .stack{gap:12px}@media(max-width:640px){.achievement-state{flex-wrap:wrap}.achievement-state button{min-width:0}}
+
+:root{--accent:#cbbaff}
+nav button.active{color:#e1d8ff;background:#292535;border-color:#423854}
+button.primary{background:#cbbaff;color:#181420;border-color:transparent}
+button.primary:hover{background:#dfd5ff;color:#17141e}
+:focus-visible{outline:2px solid #cbbaff;outline-offset:3px}
+.achievement-state input[type=checkbox]{width:18px;height:18px;min-width:18px;accent-color:#cbbaff;cursor:pointer}
+.achievement:has(input:checked){background:#cbbaff0c}
+.achievement-state,.row{flex-wrap:wrap}
+.achievement strong,.achievement small{overflow-wrap:anywhere}
+@media(max-width:860px){.achievement{grid-template-columns:38px minmax(0,1fr)}.achievement-state{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

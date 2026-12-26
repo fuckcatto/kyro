@@ -29,3 +29,5 @@ jobs:
           path: apps/dist/KyroHub.exe
           if-no-files-found: error
           retention-days: 14
+      - run: python -m pip install playwright
+      - run: python smoke.py

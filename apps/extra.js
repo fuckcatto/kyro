@@ -1,4 +1,4 @@
-const FALLBACK_ART='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215"><rect width="460" height="215" fill="#242427"/><g fill="none" stroke="#727277" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M195 128V87h70m-70 20h45m-12 21h37v-18"/></g></svg>');
+const FALLBACK_ART='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215"><rect width="460" height="215" fill="#242427"/><g fill="none" stroke="#727277" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M207 77V138M253 77L219 108L253 138"/></g></svg>');
 'use strict';
 function switchRow(k,t,d){let i=input('checkbox','','');i.checked=!!state.settings[k];i.onchange=async()=>{if(!await run(()=>mutate('settings',{[k]:i.checked})))i.checked=!!state.settings[k]};return A(E('label',undefined,'setting'),A(E('div'),E('strong',t),cap(d)),i)}
 function imgSrc(url,cls){let i=E('img',undefined,cls);i.alt='';i.loading='lazy';i.src=url;return i}
