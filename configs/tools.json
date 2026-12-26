@@ -582,3 +582,43 @@
   "tags": ["games", "reddit", "community", "guides"],
   "starred": "true"
 }
+{
+  "name": "SteamDB",
+  "url": "https://steamdb.info/",
+  "description": "Steam database tracking prices, packages and app changes.",
+  "category": "gaming",
+  "tags": ["steam", "database", "prices", "tracking"],
+  "starred": "true"
+}
+{
+  "name": "SteamGridDB",
+  "url": "https://www.steamgriddb.com/",
+  "description": "Custom artwork and grids for Steam library games.",
+  "category": "gaming",
+  "tags": ["steam", "artwork", "grids", "customization"],
+  "starred": "false"
+}
+{
+  "name": "PCGamingWiki",
+  "url": "https://www.pcgamingwiki.com/",
+  "description": "Fixes, tweaks and technical info for PC games.",
+  "category": "gaming",
+  "tags": ["games", "wiki", "fixes", "tweaks"],
+  "starred": "true"
+}
+{
+  "name": "ProtonDB",
+  "url": "https://www.protondb.com/",
+  "description": "Community Linux and Proton compatibility reports for Steam games.",
+  "category": "gaming",
+  "tags": ["linux", "proton", "compatibility", "steam"],
+  "starred": "false"
+}
+{
+  "name": "Playnite",
+  "url": "https://playnite.link/",
+  "description": "Open-source game library manager for all launchers.",
+  "category": "gaming",
+  "tags": ["launcher", "library", "manager", "emulation"],
+  "starred": "true"
+}
