@@ -23,8 +23,6 @@ class PolishTests(unittest.TestCase):
         app.handle('time',{'id':'1','value':''});self.assertNotIn('1',app.state['completionTimes'])
         for invalid in ['NaN','Infinity','-1']:
             with self.assertRaises(ValueError):app.handle('time',{'id':'1','value':invalid})
-    def test_discord_cached_identity_not_connected(self):
-        app.state['discord']={'username':'Example'};self.assertFalse(app.view_state()['connection']['discordConnected']);app.credentials['community']='secret';view=app.view_state();self.assertTrue(view['connection']['discordConnected']);self.assertNotIn('secret',json.dumps(view))
     def test_invalid_saved_state(self):
         app.STATE.write_text('{"games":null,"settings":{"spoilers":true},"ratings":[]}');s=app.load();self.assertEqual(s['games'],[]);self.assertEqual(s['ratings'],{});self.assertTrue(s['settings']['spoilers']);self.assertFalse(s['settings']['launchWithSteam'])
     def test_malformed_manifest(self):

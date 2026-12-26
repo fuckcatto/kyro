@@ -1,18 +1,19 @@
-# KyroHub · Windows test
-Steam companion for Windows x64. Download KyroHub.exe from this branch. The portable build uses 64-bit Python 3.10 or newer with py.exe or python.exe available. It opens the local interface in an Edge or Chrome app window, with your default browser as fallback. No installer or administrator rights are required. The launcher unpacks the application into %LOCALAPPDATA%/KyroHub/versions. Keep Steam open and signed in.
+# KyroHub · Windows desktop test
 
-With automatic sync enabled, optional packages for artwork editing, completion times and Discord presence download independently in the background using pip. Check Settings → Optional features for status and retries. Logs are under %LOCALAPPDATA%/KyroHub (startup.log, launcher.log and components.log). Rebuild the portable variant on x64 Linux with GCC, GNU binutils and Python via bash launcher/make.sh.
+KyroHub is a native Windows application using its own bundled Qt WebEngine renderer. It does not launch or sign into Microsoft Edge, Chrome or any other installed browser. Python, Qt, artwork and completion-time dependencies are all packaged.
 
-The separate Windows Actions build uses PyInstaller to include Python. When available, extract its KyroHub-Windows-x64 artifact. Start Steam and sign in first. Requires WebView2. Test builds are unsigned.
+Download the KyroHub-Windows-x64 artifact from the latest successful test-branch Actions run. Extract the entire ZIP to one folder, keep the included runtime files alongside KyroHub.exe, and double-click KyroHub.exe. Do not move the executable out of that folder. No installer, administrator privileges or developer environment is needed. This is an unsigned test build.
 
-KyroHub keeps its own data in %LOCALAPPDATA%/KyroHub. The previous Formline installation stays separate. Library coverage depends on local Steam caches and public profile visibility. Online ratings and times are best effort. Discord pairing and hosted recaps depend on the existing Formline service. Plugins are coming soon.
+Steam detection, local data and settings are preserved in %LOCALAPPDATA%/KyroHub. The only Discord integration is a Join Discord button that opens Kyro's invitation in the default browser on click. There is no Discord authentication, Rich Presence, role check or hosted recap account. You can still export an offline HTML recap. Plugins remain coming soon.
 
-Check the active account and game before confirming achievement edits. Changing an achievement filter clears the current selection. Changes affect the real profile and timestamps may be lost. Some games reject edits. Refresh to verify. Only use where allowed.
+Check the account and game before editing achievements. Selection clears on filter changes. Changes affect the real profile; some games reject them and unlock dates may be lost. Only use where allowed. Steam library coverage depends on local Steam caches and profile visibility. Online metadata is best effort.
 
-To build from this directory on Windows with 64-bit Python 3.11, run the following in a fresh virtual environment.
-
+Build on Windows x64 with Python 3.11:
+    
     python -m pip install -r requirements.txt "pyinstaller>=6.11,<7"
     python -m unittest discover
+    node filters.test.js
+    node controls.test.js
     python build.py
 
-The build checks packaged assets via the loopback server without writing to Steam. It does not exercise live Steam, Discord or WebView2 rendering.
+The build tests the packaged executable, local API and embedded window using synthetic data. It does not connect to Steam for the test or modify achievements. The portable build includes dynamically linked Qt libraries and their license information. Startup errors are logged to %LOCALAPPDATA%/KyroHub/startup.log.

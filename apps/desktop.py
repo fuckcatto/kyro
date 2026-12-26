@@ -1,72 +1,95 @@
-"""Window host and optional components for the portable build."""
-import importlib.util,importlib,os,sys,threading,subprocess,time,webbrowser
+"""KyroHub's native desktop window, with its own bundled Qt rendering engine."""
+import importlib.util
+import os
+import sys
 from pathlib import Path
-from collections import OrderedDict
 
-packages=OrderedDict([('PIL','Pillow>=11,<13'),('pypresence','pypresence>=4.3,<5'),('howlongtobeatpy','howlongtobeatpy>=1,<2')])
-lock=threading.Lock()
 status={}
-last_seen=time.monotonic()
-closed=None
+PACKAGES={'PIL':'Artwork editing','howlongtobeatpy':'Completion time estimates'}
 
 def prepare(home):
-    global directory
-    directory=home/('components-%d.%d'%sys.version_info[:2])
-    if not getattr(sys,'frozen',False):
-        for name in packages:
-            sys.path.append(str(directory/name))
-    for name in packages:
-        status[name]='ready' if importlib.util.find_spec(name) else 'pending'
+    for name in PACKAGES:
+        status[name]='ready' if importlib.util.find_spec(name) else 'failed'
 
-def install(home):
-    if getattr(sys,'frozen',False) or not lock.acquire(False):return
-    try:
-        python=Path(sys.executable).with_name('python.exe')
-        for name,package in packages.items():
-            if status[name]=='ready':continue
-            status[name]='loading'
-            try:
-                with (home/'components.log').open('a',encoding='utf8') as log:
-                    subprocess.run([str(python),'-I','-m','pip','install','--disable-pip-version-check',
-                        '--only-binary=:all:','--retries','1','--timeout','10','--upgrade','--target',str(directory/name),package],
-                        stdout=log,stderr=subprocess.STDOUT,timeout=120,check=True,creationflags=subprocess.CREATE_NO_WINDOW)
-                importlib.invalidate_caches()
-                status[name]='ready' if importlib.util.find_spec(name) else 'failed'
-            except Exception:status[name]='failed'
-    finally:lock.release()
+def window(url,home,minimized=False,*,smoke=False,icon=None):
+    from PySide6.QtCore import QTimer,QUrl,Qt
+    from PySide6.QtGui import QIcon,QColor
+    from PySide6.QtWidgets import QApplication,QMainWindow,QFileDialog,QMessageBox
+    from PySide6.QtWebEngineCore import QWebEnginePage,QWebEngineProfile,QWebEngineSettings
+    from PySide6.QtWebEngineWidgets import QWebEngineView
 
-def heartbeat(leaving=False):
-    global last_seen,closed
-    last_seen=time.monotonic()
-    closed=last_seen if leaving else None
+    app=QApplication(['KyroHub'])
+    app.setApplicationName('KyroHub')
+    app.setOrganizationName('Kyro')
+    if icon and Path(icon).exists():app.setWindowIcon(QIcon(str(icon)))
+    frame=QMainWindow()
+    frame.setWindowTitle('KyroHub')
+    frame.resize(1220,780)
+    frame.setMinimumSize(680,520)
+    frame.setStyleSheet('QMainWindow{background:#0b0b0c}')
+    root=QUrl(url)
 
-def window(url,home,minimized):
-    if getattr(sys,'frozen',False):
-        import webview
-        webview.create_window('KyroHub',url,width=1220,height=780,min_size=(680,520),minimized=minimized)
-        webview.start()
-        return
-    opened=False
-    if os.name=='nt':
-        for folder in ('ProgramFiles(x86)','ProgramFiles','LOCALAPPDATA'):
-            if not os.getenv(folder):continue
-            for relative in ('Microsoft/Edge/Application/msedge.exe','Google/Chrome/Application/chrome.exe'):
-                browser=Path(os.environ[folder])/relative
-                if not browser.is_file():continue
-                info=subprocess.STARTUPINFO()
-                if minimized:
-                    info.dwFlags|=subprocess.STARTF_USESHOWWINDOW
-                    info.wShowWindow=2
-                try:
-                    subprocess.Popen([str(browser),'--app='+url,'--window-size=1220,780','--no-first-run',
-                        '--user-data-dir='+str(home/'window')],startupinfo=info)
-                    opened=True
-                    break
-                except OSError:pass
-            if opened:break
-    if not opened and not webbrowser.open(url):raise RuntimeError('No browser available.')
-    heartbeat()
-    while True:
-        time.sleep(1)
-        if closed is not None and time.monotonic()-last_seen>2:return
-        if time.monotonic()-last_seen>240:return
+    # The profile has no storage name, so it is off the record and cannot
+    # share a Microsoft/Chrome browser profile or trigger their account setup.
+    profile=QWebEngineProfile(frame)
+    settings=profile.settings()
+    for attribute in ('JavascriptCanOpenWindows','LocalContentCanAccessRemoteUrls','LocalContentCanAccessFileUrls','PluginsEnabled'):
+        settings.setAttribute(getattr(QWebEngineSettings.WebAttribute,attribute),False)
+    class Page(QWebEnginePage):
+        def acceptNavigationRequest(self,destination,kind,isMainFrame):
+            return (destination.scheme(),destination.host(),destination.port())==(root.scheme(),root.host(),root.port())
+        def createWindow(self,_kind):
+            return None
+
+    view=QWebEngineView(frame)
+    page=Page(profile,view)
+    page.setBackgroundColor(QColor('#0b0b0c'))
+    view.setPage(page)
+    frame.setCentralWidget(view)
+    view.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
+
+    def download(request):
+        path,_=QFileDialog.getSaveFileName(frame,'Save export',str(Path.home()/'Downloads'/Path(request.downloadFileName()).name))
+        if not path:
+            request.cancel()
+            return
+        target=Path(path)
+        request.setDownloadDirectory(str(target.parent))
+        request.setDownloadFileName(target.name)
+        request.accept()
+    profile.downloadRequested.connect(download)
+
+    check={'ok':False,'reason':'Window did not finish loading'}
+    if smoke:
+        def inspect():
+            page.runJavaScript("document.querySelector('#heading')?.textContent === 'Overview.' && document.querySelector('#account')?.textContent === 'Join Discord ↗' && !!document.querySelector('nav button') && typeof state !== 'undefined' && state.games.length === 1", checked)
+        def checked(result):
+            if result:
+                check['ok']=True
+                check['reason']=''
+                frame.grab().save(str(home/'window-preview.png'))
+                frame.close()
+        timer=QTimer(frame)
+        timer.timeout.connect(inspect)
+        timer.start(600)
+        QTimer.singleShot(25000,frame.close)
+    else:
+        def loaded(ok):
+            if not ok:QMessageBox.warning(frame,'KyroHub','The local interface did not load. Reopen KyroHub to retry.')
+        view.loadFinished.connect(loaded)
+
+    view.load(root)
+    frame.showMinimized() if minimized else frame.show()
+    if sys.platform=='win32':
+        # Match the native system title bar to the dark application.
+        try:
+            import ctypes
+            flag=ctypes.c_int(1)
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(ctypes.c_void_p(int(frame.winId())),20,ctypes.byref(flag),ctypes.sizeof(flag))
+        except Exception:pass
+    result=app.exec()
+    view.setPage(QWebEnginePage(view))
+    page.deleteLater()
+    profile.deleteLater()
+    if smoke and not check['ok']:raise RuntimeError(check['reason'])
+    if result:raise RuntimeError('Desktop window exited with code '+str(result))

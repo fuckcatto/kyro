@@ -4,7 +4,6 @@ from unittest.mock import patch
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 import app, desktop
-from launcher.bootstrap import unpack
 
 class PortableTests(unittest.TestCase):
     def setUp(self):
@@ -13,23 +12,6 @@ class PortableTests(unittest.TestCase):
         self.base=Path(tmp.name)
         for key,value in [('STATE',self.base/'state.json'),('state',copy.deepcopy(app.DEFAULT)),('credentials',dict(sid='123',community='',key=''))]:
             p=patch.object(app,key,value);p.start();self.addCleanup(p.stop)
-
-    def test_no_packages_required(self):
-        root=unpack(Path('KyroHub.exe'),self.base)
-        subprocess.run([sys.executable,'-S',str(root/'app.py'),'--self-test'],env={**os.environ,'LOCALAPPDATA':str(self.base)},check=True,timeout=20)
-        self.assertTrue((self.base/'KyroHub'/'passed').exists())
-
-    def test_partial_extract_repairs(self):
-        root=unpack(Path('KyroHub.exe'),self.base)
-        (root/'app.js').write_bytes(b'broken')
-        unpack(Path('KyroHub.exe'),self.base)
-        self.assertEqual((root/'app.js').read_bytes(),Path('app.js').read_bytes())
-
-    def test_failure_isolated(self):
-        with patch.object(desktop,'status',{'PIL':'pending','pypresence':'ready','howlongtobeatpy':'ready'}),patch.object(subprocess,'CREATE_NO_WINDOW',0,create=True),patch.object(subprocess,'run',side_effect=OSError('no pip')):
-            desktop.install(self.base)
-            self.assertEqual(app.view_state()['components']['PIL'],'failed')
-            self.assertEqual(app.view_state()['components']['pypresence'],'ready')
 
     def test_wrong_account(self):
         app.state['games']=[{'id':'10','name':'Game'}]

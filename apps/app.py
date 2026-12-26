@@ -1,11 +1,11 @@
 import os, sys, json, secrets, threading, time, webbrowser, urllib.request, urllib.parse, urllib.error, re, subprocess
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-import desktop, automation, steam, extensions as ext, base64, community, math, logging, native_achievements
+import desktop, automation, steam, extensions as ext, base64, math, logging, native_achievements
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).parent)); HOME=Path(os.getenv('LOCALAPPDATA',Path.home()/'.local/share'))/'KyroHub'; HOME.mkdir(parents=True,exist_ok=True)
 desktop.prepare(HOME)
 STATE=HOME/'state.json'; lock=threading.RLock(); token=secrets.token_urlsafe(24)
-DEFAULT={'games':[],'achievements':{},'ratings':{},'wishlist':[],'completionTimes':{},'settings':{'launchWithSteam':False,'spoilers':False,'autoSync':True,'trackSessions':True},'discord':None,'plugins':[],'history':[],'metadata':{},'sessions':[], 'activeSession':None,'artwork':{},'shareLinks':[],'presenceConfig':{'showGame':True,'showElapsed':True,'showProgress':True},'accountProfiles':{}}
+DEFAULT={'games':[],'achievements':{},'ratings':{},'wishlist':[],'completionTimes':{},'settings':{'launchWithSteam':False,'spoilers':False,'autoSync':True,'trackSessions':True},'plugins':[],'history':[],'metadata':{},'sessions':[], 'activeSession':None,'artwork':{},'accountProfiles':{}}
 def reject_invalid(value):
     raise ValueError('Invalid number')
 
@@ -17,7 +17,9 @@ def load():
         for k,v in loaded.items():
             if k not in base or base[k] is None or isinstance(v,type(base[k])):base[k]=v
         base['settings']={**DEFAULT['settings'],**base['settings']}
-        base['presenceConfig']={**DEFAULT['presenceConfig'],**base['presenceConfig']}
+        for legacy in ('discord','presenceConfig','shareLinks'):
+            base.pop(legacy,None)
+        base['settings'].pop('presence',None)
     except ValueError:
         if STATE.exists():
             STATE.replace(STATE.with_name('state-invalid-'+str(time.time_ns())+'.json'))
@@ -30,14 +32,8 @@ def load():
     base['sessions']=[x for x in base['sessions'] if isinstance(x,dict) and isinstance(x.get('app'),str)
                       and isinstance(x.get('start'),int) and isinstance(x.get('end'),int)]
     return base
-state=load(); credentials={'key':os.getenv('STEAM_WEB_API_KEY',''),'sid':state.get('onlineSteamId'),'grid':os.getenv('STEAMGRIDDB_API_KEY',''),'community':''}; pending=None
-try:
-    PUBLIC_CONFIG=json.loads((ROOT/'steam-config.json').read_text(encoding='utf-8-sig'))
-except (OSError,ValueError):PUBLIC_CONFIG={}
-def auth_origin():
-    origin=os.getenv('FORMLINE_FREE_AUTH_ORIGIN',PUBLIC_CONFIG.get('origin','')).rstrip('/')
-    u=urllib.parse.urlsplit(origin)
-    return origin if u.scheme=='https' and u.hostname and not (u.username or u.password or u.path or u.query or u.fragment) else ''
+state=load(); credentials={'key':os.getenv('STEAM_WEB_API_KEY',''),'sid':state.get('onlineSteamId'),'grid':os.getenv('STEAMGRIDDB_API_KEY','')}
+DISCORD_INVITE='https://discord.gg/sXUpCHF6zW'
 
 def save():
     with lock:
@@ -49,7 +45,7 @@ def safe_id(x):
     return x
 
 def view_state():
-    return {**{k:v for k,v in state.items() if k!='accountProfiles'},'components':desktop.status.copy(),'connection':{'steamConfigured':bool(credentials['key'] and credentials['sid']), 'steamId':credentials['sid'], 'publicSync':state.get('publicSync','pending'), 'discordConnected':bool(credentials['community']), 'serviceConfigured':bool(auth_origin()), 'windows':os.name=='nt'}}
+    return {**{k:v for k,v in state.items() if k!='accountProfiles'},'components':desktop.status.copy(),'connection':{'steamConfigured':bool(credentials['key'] and credentials['sid']), 'steamId':credentials['sid'], 'publicSync':state.get('publicSync','pending'), 'windows':os.name=='nt'}}
 
 def sync(online=False):
     data=steam.scan(); detected=data['steamid']; previous=credentials['sid'] or state.get('lastLocalSteamId')
@@ -84,18 +80,6 @@ def sync(online=False):
     if detected:state['lastLocalSteamId']=detected
     state['steam']={k:v for k,v in data.items() if k!='games'};state['lastLocalSync']=int(time.time());save();return view_state()
 
-def broker(path,body):
-    origin=auth_origin()
-    if not origin.startswith('https://') or urllib.parse.urlsplit(origin).path:raise ValueError('Free Discord authentication service is not configured.')
-    req=urllib.request.Request(origin+path,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'},method='POST')
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self,*args,**kwargs):return None
-    try:
-        with urllib.request.build_opener(NoRedirect()).open(req,timeout=15) as r:return json.loads(r.read(100000))
-    except urllib.error.HTTPError as e:
-        if e.code==404:raise ValueError('Discord connection service is not available yet. Please try again later.') from e
-        raise ValueError('Formline service unavailable (HTTP %s). Try again later.'%e.code) from e
-
 achievement_lock=threading.Lock()
 
 def achievement_request(action,d):
@@ -127,9 +111,8 @@ def achievement_request(action,d):
     finally:achievement_lock.release()
 
 def handle(action,d):
-    global pending
-    if action=='retry-components':
-        threading.Thread(target=desktop.install,args=(HOME,),daemon=True).start()
+    if action=='join-discord':
+        if not webbrowser.open(DISCORD_INVITE):raise ValueError('Could not open your browser. Visit '+DISCORD_INVITE)
         return {'ok':True}
     if action=='logs' and os.name=='nt':
         os.startfile(str(HOME))
@@ -144,12 +127,6 @@ def handle(action,d):
         app=safe_id(d['id'])
         if not any(g['id']==app for g in state['games']):raise ValueError('Game not found')
         priorities[:] = ([app]+[x for x in priorities if x!=app])[:48];wake.set();return {'ok':True}
-    if action=='discord-cancel':
-        old=pending;pending=None
-        if old:
-            try:broker('/steam/auth/cancel',{'pair':old['pair'],'key':old['key']})
-            except (OSError,ValueError):pass
-        return {'ok':True}
     if action=='launch-game':
         app=safe_id(d['id']);g=next((g for g in state['games'] if g['id']==app),None)
         if not g:raise ValueError('Game not found in your library.')
@@ -183,7 +160,7 @@ def handle(action,d):
     if action=='art-search':return ext.sgdb(safe_id(d['id']),d['kind'],credentials['grid'])
     if action in ('art-upload','art-apply'):
         app=safe_id(d['id']);kind=d['kind']
-        if desktop.status.get('PIL')!='ready':raise ValueError('Artwork editing needs Pillow. Retry optional downloads in Settings.')
+        if desktop.status.get('PIL')!='ready':raise ValueError('Artwork editing is unavailable. See Diagnostics in Settings.')
         if action=='art-apply':
             url=d['url']
             if not ext.valid_art_url(url):raise ValueError('Unsupported artwork URL.')
@@ -198,10 +175,6 @@ def handle(action,d):
         if path.is_symlink():raise ValueError('Linked artwork is unavailable.')
         mime={'.png':'png','.jpg':'jpeg','.jpeg':'jpeg','.ico':'x-icon','.webp':'webp'}[path.suffix]
         return {'url':'data:image/'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()}
-    if action=='presence-config':
-        cid=str(d.get('clientId','')).strip()
-        if cid and not re.fullmatch(r'\d{17,22}',cid):raise ValueError('Invalid Discord application ID.')
-        state['presenceConfig']={'clientId':cid,'showGame':bool(d.get('showGame')),'showElapsed':bool(d.get('showElapsed')),'showProgress':bool(d.get('showProgress'))};save();return view_state()
     if action=='rate':state['ratings'][safe_id(d['id'])]=max(0,min(5,int(d['value'])))
     elif action=='wishlist':
         app=safe_id(d['id']);state['wishlist']=list(set(state['wishlist'])^{app})
@@ -213,38 +186,12 @@ def handle(action,d):
             if not math.isfinite(number) or not 0<=number<=100000:raise ValueError('Enter a valid completion time from 0 to 100,000 hours.')
             state['completionTimes'][app]=number
     elif action=='settings':
-        allowed={'spoilers','launchWithSteam','launchWithWindows','startMinimized','closeToTray','exitWithSteam','autoSync','presence','trackSessions'}
+        allowed={'spoilers','launchWithSteam','launchWithWindows','startMinimized','closeToTray','exitWithSteam','autoSync','trackSessions'}
         updated={**state['settings'],**{k:bool(v) for k,v in d.items() if k in allowed}}
         if 'launchWithSteam' in d or 'launchWithWindows' in d:
             if os.name!='nt':raise ValueError('Startup settings are available on Windows only.')
             startup(updated.get('launchWithSteam',False),updated.get('launchWithWindows',False))
         state['settings']=updated
-    elif action=='discord-begin':
-        candidate=broker('/steam/auth/begin',{}); url=urllib.parse.urlsplit(candidate['url']); q=urllib.parse.parse_qs(url.query)
-        if url.scheme!='https' or url.netloc!='discord.com' or url.path!='/oauth2/authorize' or not q.get('state'):raise ValueError('Unexpected Discord authorization URL.')
-        if auth_origin()==PUBLIC_CONFIG.get('origin') and PUBLIC_CONFIG.get('client_id') and (q.get('client_id')!=[PUBLIC_CONFIG['client_id']] or q.get('redirect_uri')!=[PUBLIC_CONFIG['callback']]):raise ValueError('Unexpected Formline Discord application.')
-        pending=candidate;webbrowser.open(pending['url']);return {'ok':True}
-    elif action=='discord-poll':
-        if not pending:raise ValueError('Start Discord sign-in first.')
-        result=broker('/steam/auth/poll',{'pair':pending['pair'],'key':pending['key']})
-        if result.get('status')=='connected':
-            if not result.get('session') or not isinstance(result.get('user'),dict):raise ValueError('Invalid sign-in response.')
-            state['discord']=result['user'];credentials['community']=result['session'];pending=None;save()
-        elif result.get('status') in ('expired','failed','cancelled'):pending=None
-        return {k:v for k,v in result.items() if k!='session'}
-    elif action=='discord-disconnect':
-        if credentials['community']:
-            try:broker('/steam/community/revoke',{'session':credentials['community']})
-            except (OSError,ValueError):pass
-        credentials['community']='';state['discord']=None;pending=None
-    elif action=='community-list':return broker('/steam/community/plugins',{})
-    elif action=='community-publish':return broker('/steam/community/publish',{'session':credentials['community'],'manifest':community.manifest(d['manifest'])})
-    elif action=='share-create':
-        stats={'games':len(state['games']),'hours':round(sum(g.get('minutes') or 0 for g in state['games'])/60),'completed':sum(bool(a) and all(x['unlocked'] for x in a) for a in state['achievements'].values()),'achievements':sum(x['unlocked'] for a in state['achievements'].values() for x in a)}
-        result=broker('/steam/community/share',{'session':credentials['community'],'stats':stats});state['shareLinks'].append(result);save();return result
-    elif action=='share-delete':
-        broker('/steam/community/delete-share',{'session':credentials['community'],'id':d['id']});state['shareLinks']=[x for x in state['shareLinks'] if x['id']!=d['id']]
-
     elif action=='plugin':
         p=d.get('manifest',{});name=str(p.get('name','')).strip();pid=str(p.get('id',''))
         if not re.fullmatch(r'[a-z0-9][a-z0-9.-]{1,63}',pid) or not name or len(name)>80:raise ValueError('Invalid plugin ID/name.')
@@ -311,9 +258,6 @@ class Handler(BaseHTTPRequestHandler):
             d=json.loads(self.rfile.read(n) or b'{}');
             if not isinstance(d,dict):raise ValueError('Expected a JSON object.')
             action=self.path.removeprefix('/api/')
-            if action in ('heartbeat','close'):
-                desktop.heartbeat(action=='close')
-                return self.response(200,{'ok':True})
             if action=='state':
                 with lock:raw=json.dumps(view_state(),separators=(',',':')).encode()
                 return self.response(200,raw,'application/json; charset=utf-8')
@@ -328,34 +272,10 @@ class Handler(BaseHTTPRequestHandler):
             logging.error('Request failed for action %s', self.path.split('?')[0])
             self.response(500,{'error':'Something went wrong. Your request could not be completed.'})
 
-def presence_watch():
-    rpc=None;current=None;last=None
-    while True:
-        try:
-            cfg=state.get('presenceConfig',{});cid=cfg.get('clientId') or os.getenv('FORMLINE_DISCORD_APPLICATION_ID') or PUBLIC_CONFIG.get('client_id','');active=state.get('activeSession')
-            if state['settings'].get('presence') and active and cid:
-                from pypresence import Presence
-                if current!=cid or rpc is None:
-                    if rpc:rpc.close()
-                    rpc=Presence(cid);rpc.connect();current=cid;last=None
-                g=next((g for g in state['games'] if g['id']==active['app']),None);a=state['achievements'].get(active['app'],[])
-                values={'details':('Playing '+(g['name'] if g else 'a Steam game'))[:128] if cfg.get('showGame') else 'Playing on Steam'}
-                if cfg.get('showProgress') and a:values['state']=f"{sum(x['unlocked'] for x in a)} / {len(a)} achievements"
-                if cfg.get('showElapsed'):values['start']=active['start']
-                if last!=values:rpc.update(**values);last=values
-            elif rpc:
-                rpc.clear();rpc.close();rpc=None;current=None;last=None
-        except Exception:
-            if rpc:
-                try:rpc.close()
-                except Exception:pass
-            rpc=None;current=None;last=None
-        time.sleep(15)
-
 def session_watch():
     while True:
         try:
-            active=ext.active_game() if state['settings'].get('trackSessions') or state['settings'].get('presence') else None
+            active=ext.active_game() if state['settings'].get('trackSessions') else None
             with lock:
                 old=state.get('activeSession');now=int(time.time())
                 if (old or {}).get('app')!=active:
@@ -457,19 +377,17 @@ def main():
         kernel.CreateMutexW.restype=ctypes.c_void_p
         mutex=kernel.CreateMutexW(None,False,'Local\\KyroHubDesktop')
         if not mutex or ctypes.get_last_error()==183:return
-    if state.get('activeSession'):state['activeSession']=None;save()
+    if state.get('activeSession'):state['activeSession']=None
+    save()
     if not state['settings'].get('autoSync',True):
         try:sync()
         except Exception:logging.exception('Local scan failed')
     if os.name=='nt' and (state['settings'].get('launchWithWindows') or state['settings'].get('launchWithSteam')):
         try:startup(state['settings'].get('launchWithSteam'),state['settings'].get('launchWithWindows'))
         except OSError:logging.exception('Startup shortcut unavailable')
-    if state['settings'].get('autoSync',True):
-        threading.Thread(target=desktop.install,args=(HOME,),daemon=True).start()
-    threading.Thread(target=automatic_worker,daemon=True).start();threading.Thread(target=session_watch,daemon=True).start();threading.Thread(target=presence_watch,daemon=True).start(); server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
+    threading.Thread(target=automatic_worker,daemon=True).start();threading.Thread(target=session_watch,daemon=True).start(); server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
     try:
-        if '--browser' in sys.argv:webbrowser.open(url);threading.Event().wait()
-        else:desktop.window(url,HOME,bool(state['settings'].get('startMinimized')))
+        desktop.window(url,HOME,bool(state['settings'].get('startMinimized')),icon=ROOT/'formline.svg')
     finally:
         server.shutdown()
         with lock:
@@ -478,15 +396,29 @@ def main():
             state['activeSession']=None
             save()
 if __name__=='__main__':
-    if sys.argv[1:]==['--self-test']:
-        if getattr(sys,'frozen',False):import webview
+    if sys.argv[1:] in (['--self-test'],['--window-test']):
+        window_test=sys.argv[1]=='--window-test'
+        if window_test:
+            state=json.loads(json.dumps(DEFAULT))
+            state['games']=[{'id':'620','name':'Test library game','installed':False,'minutes':45}]
+
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         threading.Thread(target=server.serve_forever,daemon=True).start()
         for asset in ('','app.js','extra.js','steam.css','formline.css','formline.svg'):
             with urllib.request.urlopen(f'http://127.0.0.1:{server.server_port}/'+asset,timeout=5) as r:
                 content=r.read().decode('utf-8')
                 assert content and (asset or token in content)
-        server.shutdown()
-        (HOME/'passed').touch()
+        try:
+            if window_test:desktop.window(f'http://127.0.0.1:{server.server_port}/',HOME,smoke=True,icon=ROOT/'formline.svg')
+            (HOME/('window-passed' if window_test else 'passed')).touch()
+        finally:server.shutdown()
     elif len(sys.argv)==4 and sys.argv[1]=='--achievement-worker':native_achievements.worker(sys.argv[2],sys.argv[3])
-    else:main()
+    else:
+        logging.basicConfig(filename=str(HOME/'startup.log'),level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
+        try:main()
+        except Exception as exc:
+            logging.exception('Desktop startup failed')
+            if os.name=='nt':
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(None,'KyroHub could not open. See '+str(HOME/'startup.log'),'KyroHub',16)
+            raise

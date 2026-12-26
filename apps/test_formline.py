@@ -11,11 +11,4 @@ class SteamTest(unittest.TestCase):
     (p/f'steamapps/appmanifest_{i}.acf').write_text(f'"AppState" {{ "appid" "{i}" "name" "Game {i}" "SizeOnDisk" "100" "LastPlayed" "42" "installdir" "Game{i}" }}')
    found=steam.scan(root);self.assertEqual({g['id'] for g in found['games']},{'10','20'});self.assertEqual(found['steamid'],'76561198000000001')
  def test_vdf(self):self.assertEqual(steam.vdf('"a" { "b" "c" }'),{'a':{'b':'c'}})
-class BrokerTest(unittest.TestCase):
- def test_pairing(self):
-  import auth_broker as a
-  with tempfile.TemporaryDirectory() as temp:
-   a.DB=str(Path(temp)/'test.db');p=a.begin();self.assertEqual(a.poll(p['pair'],'invalid')['status'],'expired');self.assertEqual(a.poll(p['pair'],p['key'])['status'],'pending')
-   with a.db() as c:c.execute('UPDATE pairs SET status=?,user=? WHERE pair=?',('connected',json.dumps({'id':'1','username':'Test'}),p['pair']))
-   self.assertEqual(a.poll(p['pair'],p['key'])['user']['id'],'1');self.assertEqual(a.poll(p['pair'],p['key'])['status'],'expired')
 if __name__=='__main__':unittest.main()

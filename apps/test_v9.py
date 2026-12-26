@@ -21,5 +21,3 @@ class V9Tests(unittest.TestCase):
         s=copy.deepcopy(app.DEFAULT);s.update(wishlist=['1'],ratings={'1':4},sessions=[{'app':'1'}],activeSession={'app':'1'},achievements={'1':[{'id':'a'}]})
         with patch.object(app,'state',s),patch.object(app,'credentials',{'sid':'123','key':'','community':''}),patch.object(app,'save'),patch('steam.scan',return_value={'path':'test','steamid':'456','games':[]}):
             app.sync();self.assertEqual(s['ratings'],{});self.assertEqual(s['wishlist'],[]);self.assertEqual(s['sessions'],[]);self.assertIsNone(s['activeSession'])
-    def test_presence_defaults(self):
-        self.assertTrue(app.DEFAULT['presenceConfig']['showGame']);self.assertTrue(app.PUBLIC_CONFIG['client_id'])
