@@ -14,3 +14,19 @@
   "tags": ["steam", "epic", "ubisoft", "dlc", "unlocker"],
   "starred": "true"
 }
+{
+  "name": "Steamless",
+  "url": "https://github.com/atom0s/Steamless",
+  "description": "Removes SteamStub DRM from Steam games and apps.",
+  "category": "gaming",
+  "tags": ["steam", "drm", "unpacker", "steamstub"],
+  "starred": "true"
+}
+{
+  "name": "Goldberg Steam Emulator",
+  "url": "https://gitlab.com/Mr_Goldberg/goldberg_emulator",
+  "description": "Steam emulator for LAN multiplayer and achievements.",
+  "category": "gaming",
+  "tags": ["steam", "emulator", "multiplayer", "achievements"],
+  "starred": "true"
+}
