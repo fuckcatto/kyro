@@ -1,160 +1,202 @@
-{
-  "name": "Requestrr",
-  "url": "https://github.com/thomst08/requestrr",
-  "description": "Discord bot for *arr media requests.",
-  "category": "tools",
-  "tags": ["discord", "arr", "requests"]
-  "starred": "true"
-}
-{
-  "name": "discord-qc-local",
-  "url": "https://github.com/expgg/discord-qc-local",
-  "description": "CLI tool to farm Discord orbs across multiple accounts.",
-  "category": "tools",
-  "tags": ["discord", "orbs", "quests", "farm"],
-  "starred": "true"
-}
-{
-  "name": "discord-orb-watcher",
-  "url": "https://github.com/aro4848/discord-orb-watcher",
-  "description": "Headless Discord orb farmer and quest auto-completer.",
-  "category": "tools",
-  "tags": ["discord", "orbs", "quests", "headless"],
-  "starred": "true"
-}
-{
-  "name": "discord-quest-completer",
-  "url": "https://github.com/nyxxbit/discord-quest-completer",
-  "description": "Completes all five Discord quest types without playing.",
-  "category": "tools",
-  "tags": ["discord", "quests", "automation"],
-  "starred": "true"
-}
-{
-  "name": "MIRAGE Quest Completer",
-  "url": "https://github.com/MO1-O1/mirage-discord-quest-completer",
-  "description": "Userscript that farms orbs and completes Discord quests.",
-  "category": "tools",
-  "tags": ["discord", "orbs", "quests", "userscript"],
-  "starred": "false"
-}
-{
-  "name": "discord.py-self",
-  "url": "https://github.com/dolfies/discord.py-self",
-  "description": "Python API wrapper for Discord user accounts.",
-  "category": "tools",
-  "tags": ["discord", "selfbot", "api", "python"],
-  "starred": "true"
-}
-{
-  "name": "dismoy",
-  "url": "https://pypi.org/project/dismoy/",
-  "description": "All-in-one Discord selfbot for moderation and utility.",
-  "category": "tools",
-  "tags": ["discord", "selfbot", "moderation"],
-  "starred": "false"
-}
-{
-  "name": "Riyoway Discord Scripts",
-  "url": "https://github.com/Riyoway/discord-scripts",
-  "description": "Collection of Discord console scripts including autoquest.",
-  "category": "tools",
-  "tags": ["discord", "scripts", "quests"],
-  "starred": "false"
-}
-{
-  "name": "doiksub",
-  "url": "https://github.com/ghxstprey/doiksub",
-  "description": "Vencord fork with extra plugins and feature packs.",
-  "category": "tools",
-  "tags": ["discord", "vencord", "plugins", "client"],
-  "starred": "false"
-}
-{
-  "name": "Vencord",
-  "url": "https://github.com/Vendicated/Vencord",
-  "description": "Feature-rich Discord client mod with built-in plugins.",
-  "category": "tools",
-  "tags": ["discord", "client-mod", "plugins", "themes"],
-  "starred": "true"
-}
-{
-  "name": "Equicord",
-  "url": "https://github.com/Equicord/Equicord",
-  "description": "Vencord fork with 300+ extra plugins.",
-  "category": "tools",
-  "tags": ["discord", "client-mod", "plugins", "fork"],
-  "starred": "true"
-}
-{
-  "name": "BetterDiscord",
-  "url": "https://betterdiscord.app/",
-  "description": "Classic Discord client mod with plugin and theme support.",
-  "category": "tools",
-  "tags": ["discord", "client-mod", "plugins", "themes"],
-  "starred": "true"
-}
-{
-  "name": "Vesktop",
-  "url": "https://github.com/Vencord/Vesktop",
-  "description": "Custom Discord desktop app with Vencord built in.",
-  "category": "tools",
-  "tags": ["discord", "client", "vencord", "electron"],
-  "starred": "false"
-}
-{
-  "name": "Legcord",
-  "url": "https://github.com/Legcord/Legcord",
-  "description": "Lightweight Discord client with plugin support.",
-  "category": "tools",
-  "tags": ["discord", "client", "lightweight", "plugins"],
-  "starred": "false"
-}
-{
-  "name": "Dorion",
-  "url": "https://github.com/SpikeHD/Dorion",
-  "description": "Minimal Discord client with plugin support.",
-  "category": "tools",
-  "tags": ["discord", "client", "minimal", "plugins"],
-  "starred": "false"
-}
-{
-  "name": "GoofCord",
-  "url": "https://github.com/Milkshiift/GoofCord",
-  "description": "Privacy-focused Discord client with built-in Vencord.",
-  "category": "tools",
-  "tags": ["discord", "client", "privacy", "vencord"],
-  "starred": "false"
-}
-{
-  "name": "Awesome Discord Mods",
-  "url": "https://github.com/mak74ik/awesome-discord-mods",
-  "description": "Curated list of Discord mods, clients and plugins.",
-  "category": "tools",
-  "tags": ["discord", "list", "mods", "clients"],
-  "starred": "true"
-}
-{
-  "name": "Discord3rdparties",
-  "url": "https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties",
-  "description": "Encyclopedia of third-party Discord clients and mods.",
-  "category": "tools",
-  "tags": ["discord", "encyclopedia", "clients", "mods"],
-  "starred": "false"
-}
-{
-  "name": "discord.js",
-  "url": "https://github.com/discordjs/discord.js",
-  "description": "JavaScript library for building Discord bots.",
-  "category": "tools",
-  "tags": ["discord", "library", "bots", "javascript"],
-  "starred": "true"
-}
-{
-  "name": "discord-mcp",
-  "url": "https://github.com/bradtraversy/discord-mcp",
-  "description": "MCP server connecting AI clients to Discord bots.",
-  "category": "tools",
-  "tags": ["discord", "mcp", "ai", "bots"],
-  "starred": "false"
-}
+[
+  {
+    "name": "Requestrr",
+    "url": "https://github.com/thomst08/requestrr",
+    "description": "Discord bot for *arr media requests.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "arr", "requests"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "discord-qc-local",
+    "url": "https://github.com/expgg/discord-qc-local",
+    "description": "CLI tool to farm Discord orbs across multiple accounts.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "orbs", "quests", "farm"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "discord-orb-watcher",
+    "url": "https://github.com/aro4848/discord-orb-watcher",
+    "description": "Headless Discord orb farmer and quest auto-completer.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "orbs", "quests", "headless"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "discord-quest-completer",
+    "url": "https://github.com/nyxxbit/discord-quest-completer",
+    "description": "Completes all five Discord quest types without playing.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "quests", "automation"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "MIRAGE Quest Completer",
+    "url": "https://github.com/MO1-O1/mirage-discord-quest-completer",
+    "description": "Userscript that farms orbs and completes Discord quests.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "orbs", "quests", "userscript"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "discord.py-self",
+    "url": "https://github.com/dolfies/discord.py-self",
+    "description": "Python API wrapper for Discord user accounts.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "selfbot", "api", "python"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "dismoy",
+    "url": "https://pypi.org/project/dismoy/",
+    "description": "All-in-one Discord selfbot for moderation and utility.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "selfbot", "moderation"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "Riyoway Discord Scripts",
+    "url": "https://github.com/Riyoway/discord-scripts",
+    "description": "Collection of Discord console scripts including autoquest.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "scripts", "quests"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "doiksub",
+    "url": "https://github.com/ghxstprey/doiksub",
+    "description": "Vencord fork with extra plugins and feature packs.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "vencord", "plugins", "client"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord",
+    "description": "Feature-rich Discord client mod with built-in plugins.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client-mod", "plugins", "themes"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "Equicord",
+    "url": "https://github.com/Equicord/Equicord",
+    "description": "Vencord fork with 300+ extra plugins.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client-mod", "plugins", "fork"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "BetterDiscord",
+    "url": "https://betterdiscord.app/",
+    "description": "Classic Discord client mod with plugin and theme support.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client-mod", "plugins", "themes"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "Vesktop",
+    "url": "https://github.com/Vencord/Vesktop",
+    "description": "Custom Discord desktop app with Vencord built in.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client", "vencord", "electron"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "Legcord",
+    "url": "https://github.com/Legcord/Legcord",
+    "description": "Lightweight Discord client with plugin support.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client", "lightweight", "plugins"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "Dorion",
+    "url": "https://github.com/SpikeHD/Dorion",
+    "description": "Minimal Discord client with plugin support.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client", "minimal", "plugins"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "GoofCord",
+    "url": "https://github.com/Milkshiift/GoofCord",
+    "description": "Privacy-focused Discord client with built-in Vencord.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "client", "privacy", "vencord"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "Awesome Discord Mods",
+    "url": "https://github.com/mak74ik/awesome-discord-mods",
+    "description": "Curated list of Discord mods, clients and plugins.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "list", "mods", "clients"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "Discord3rdparties",
+    "url": "https://github.com/Discord-Client-Encyclopedia-Management/Discord3rdparties",
+    "description": "Encyclopedia of third-party Discord clients and mods.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "encyclopedia", "clients", "mods"],
+    "starred": "false",
+    "icon": "81"
+  },
+  {
+    "name": "discord.js",
+    "url": "https://github.com/discordjs/discord.js",
+    "description": "JavaScript library for building Discord bots.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "library", "bots", "javascript"],
+    "starred": "true",
+    "icon": "81"
+  },
+  {
+    "name": "discord-mcp",
+    "url": "https://github.com/bradtraversy/discord-mcp",
+    "description": "MCP server connecting AI clients to Discord bots.",
+    "category": "tools",
+    "subcategory": "Discord",
+    "tags": ["discord", "mcp", "ai", "bots"],
+    "starred": "false",
+    "icon": "81"
+  }
+]
