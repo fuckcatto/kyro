@@ -40,7 +40,7 @@ test('page uses separate scripts and has accessible search, filters, results and
   assert.match(html,/aria-label="Clear search"/);
   assert.match(html,/role="status"/);
   assert.ok(html.indexOf('src="./model.js?v=')<html.indexOf('src="./app.js?v='));
-  assert.match(html,/src="\.\.\/background\.js"/);
+  assert.match(html,/src="\.\.\/background\.js(?:\?[^"]*)?"/);
 });
 test('current catalog loads without dropping its manually selected resources',()=>{
   const actual=JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'));
@@ -146,3 +146,28 @@ test('Starred deep links and legacy Discovery normalization',()=>{assert.equal(r
 test('legacy software category maps to Tools',()=>{assert.equal(readState('?category=software').category,'tools');assert.equal(validateCatalog([{slug:'x',name:'X',category:'software'}])[0].category,'tools');});
 
 test('Discovery includes every tool regardless of category',()=>{assert.equal(filterCatalog(entries,{...state,category:'discovery'}).length,entries.length);});
+
+test('icon numbers are canonical and invalid values use the normal glyph',()=>{
+  for(const [input,wanted] of [['1','1'],[100,'100'],['23','23'],[true,''],['0',''],['101',''],['01',''],['../x',''],['<svg>','']]) assert.equal(model.iconId(input),wanted);
+  const entry=validateCatalog([{slug:'demo',name:'Demo',category:'gaming',subcategory:' Game libraries ',icon:'12'}])[0];
+  assert.equal(entry.iconId,'12');assert.equal(entry.subcategory,'Game libraries');
+});
+test('sections come from metadata, combine case variants and retain ungrouped tools',()=>{
+  const grouped=model.groupTools(validateCatalog([
+    {slug:'a',name:'A',category:'gaming',subcategory:'Libraries'},
+    {slug:'b',name:'B',category:'gaming',subcategory:'libraries'},
+    {slug:'c',name:'C',category:'gaming',subcategory:'Editors'},
+    {slug:'d',name:'D',category:'gaming'}
+  ]));
+  assert.deepEqual(grouped.map(g=>[g.name,g.entries.map(x=>x.slug)]),[['Editors',['c']],['Libraries',['a','b']],['Other',['d']]]);
+  assert.equal(model.groupTools(entries)[0].name,'');
+});
+test('all 100 documented icon IDs map to unique valid sprite symbols',()=>{
+  const icons=JSON.parse(fs.readFileSync('assets/icons.json','utf8'));
+  const sprite=fs.readFileSync('assets/icons.svg','utf8');
+  assert.equal(icons.length,100);
+  assert.equal(new Set(icons.map(i=>i.name)).size,100);
+  assert.deepEqual(icons.map(i=>i.id),Array.from({length:100},(_,i)=>String(i+1)));
+  assert.equal((sprite.match(/<symbol /g)||[]).length,100);
+  for(const i of icons)assert.ok(sprite.includes('id="i'+i.id+'"'));
+});

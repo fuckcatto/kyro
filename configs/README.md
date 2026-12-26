@@ -35,3 +35,21 @@ Add `"starred": "true"` to a tool to show a filled Kyro Pick star and prioritize
 Discovery automatically includes every tool across all apps and categories. No duplicate config files are needed. Explicit categories generate their own filtered tiles.
 
 The former software category is displayed as Tools. Existing `software` values remain supported; use `tools` for new entries.
+
+## Sections and custom icons
+
+Tools can have an optional `subcategory` string. When browsing a category or an app, tools with the same subcategory display together beneath their section heading. Unspecified subcategories stay in Other when sections are present. Flat search results retain their relevance ranking.
+
+The [icon library](https://kyro.rip/collection/icons/) shows 100 stable icon IDs and copies the JSON field when you select a tile. Example for a public-domain or open-source resource:
+
+```json
+{
+  "name": "Example Game Editor",
+  "url": "https://example.com/",
+  "category": "gaming",
+  "subcategory": "Development tools",
+  "icon": "1"
+}
+```
+
+Icons work for both tools and app definitions. IDs are strings from "1" through "100" (integer values also work). Omit the field to use the original category icon or an app's existing logo. Invalid IDs fall back to the standard icon. The icon glyphs are from Lucide and the license is included in assets/icons.LICENSE.txt.

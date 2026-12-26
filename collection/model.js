@@ -6,6 +6,7 @@
   const validSlug = value => typeof value === 'string' && value.length <= 100 && slugPattern.test(value) && !reserved.has(value);
   const normalize = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').trim().toLowerCase();
   const clean = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
+  const iconId = value => /^(?:[1-9]|[1-9][0-9]|100)$/.test(typeof value === 'string' || Number.isInteger(value) ? String(value) : '') ? String(value) : '';
   function validateCatalog(data) {
     if (!Array.isArray(data)) throw new TypeError('Invalid catalog');
     const seen = new Set(), entries = [];
@@ -15,7 +16,7 @@
       if (!name || !category) continue;
       seen.add(item.slug);
       entries.push({
-        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true, starred: item.starred === true || (typeof item.starred === 'string' && item.starred.trim().toLowerCase() === 'true'),
+        slug: item.slug, name, category, featured: item.featured !== false, icon: item.icon === true, iconId: iconId(item.icon), subcategory: clean(item.subcategory, 80), starred: item.starred === true || (typeof item.starred === 'string' && item.starred.trim().toLowerCase() === 'true'),
         kind: item.kind === 'app' ? 'app' : 'tool', unavailable: item.unavailable === true,
         platforms: Array.isArray(item.platforms) ? [...new Set(item.platforms.filter(validSlug))] : [],
         description: clean(item.description, 220),
@@ -55,9 +56,28 @@
     return entries.filter(entry => {
       if (state.favoritesOnly && !entry.starred) return false;
       if (category && category !== 'discovery' && normalize(entry.category) !== category) return false;
-      const haystack = normalize([entry.name, entry.slug, entry.category, entry.description, ...(entry.tags || [])].join(' '));
+      const haystack = normalize([entry.name, entry.slug, entry.category, entry.subcategory, entry.description, ...(entry.tags || [])].join(' '));
       return tokens.every(token => haystack.includes(token));
     }).sort((a, b) => rank(a) - rank(b) || Number(Boolean(b.starred)) - Number(Boolean(a.starred)) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  }
+  function groupTools(entries) {
+    const groups = new Map();
+    const other = [];
+    for (const entry of entries) {
+      const label = entry.subcategory?.trim();
+      if (!label) { other.push(entry); continue; }
+      const key = normalize(label);
+      if (!groups.has(key)) groups.set(key, { name: label, entries: [] });
+      groups.get(key).entries.push(entry);
+    }
+    if (!groups.size) return [{ name: '', entries }];
+    const sorted = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    if (other.length) {
+      const existing = groups.get('other');
+      if (existing) existing.entries.push(...other);
+      else sorted.push({ name: 'Other', entries: other });
+    }
+    return sorted;
   }
   function splitCatalog(entries) {
     return { tools: entries.filter(entry => entry.kind !== 'app'), apps: entries.filter(entry => entry.kind === 'app') };
@@ -73,7 +93,7 @@
     }
     return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
   }
-  const api = { validateCatalog, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode };
+  const api = { validateCatalog, iconId, groupTools, readState, writeState, filterCatalog, splitCatalog, toolCategories, platformTools, browseMode };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.KyroCollection = api;
 })(globalThis);

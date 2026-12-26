@@ -135,3 +135,7 @@
 .list-toggle[aria-pressed=true] svg{fill:currentColor;color:var(--highlight)}
 .entry a{padding-right:19px}
 @media(max-width:560px){.search input:not([type=hidden]){font-size:16px}.view-all{min-height:44px}.entry a{padding-right:14px}}
+
+.tool-group-heading{grid-column:1/-1;margin:22px 0 0;color:var(--muted);font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.tool-group-heading:first-child{margin-top:4px}
+.category-icon svg use{pointer-events:none}

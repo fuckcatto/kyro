@@ -1,0 +1,502 @@
+[
+  {
+    "id": "1",
+    "name": "Gamepad 2",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "2",
+    "name": "Joystick",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "3",
+    "name": "Library",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "4",
+    "name": "Puzzle",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "5",
+    "name": "Dices",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "6",
+    "name": "Blocks",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "7",
+    "name": "Trophy",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "8",
+    "name": "Medal",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "9",
+    "name": "Monitor Play",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "10",
+    "name": "Rocket",
+    "group": "Games and entertainment"
+  },
+  {
+    "id": "11",
+    "name": "Play",
+    "group": "Video and audio"
+  },
+  {
+    "id": "12",
+    "name": "Film",
+    "group": "Video and audio"
+  },
+  {
+    "id": "13",
+    "name": "Clapperboard",
+    "group": "Video and audio"
+  },
+  {
+    "id": "14",
+    "name": "Video",
+    "group": "Video and audio"
+  },
+  {
+    "id": "15",
+    "name": "TV",
+    "group": "Video and audio"
+  },
+  {
+    "id": "16",
+    "name": "Headphones",
+    "group": "Video and audio"
+  },
+  {
+    "id": "17",
+    "name": "Music",
+    "group": "Video and audio"
+  },
+  {
+    "id": "18",
+    "name": "Mic",
+    "group": "Video and audio"
+  },
+  {
+    "id": "19",
+    "name": "Radio",
+    "group": "Video and audio"
+  },
+  {
+    "id": "20",
+    "name": "Disc 3",
+    "group": "Video and audio"
+  },
+  {
+    "id": "21",
+    "name": "Folder",
+    "group": "Files and collections"
+  },
+  {
+    "id": "22",
+    "name": "Folder Open",
+    "group": "Files and collections"
+  },
+  {
+    "id": "23",
+    "name": "Files",
+    "group": "Files and collections"
+  },
+  {
+    "id": "24",
+    "name": "File Text",
+    "group": "Files and collections"
+  },
+  {
+    "id": "25",
+    "name": "File Archive",
+    "group": "Files and collections"
+  },
+  {
+    "id": "26",
+    "name": "Book Open",
+    "group": "Files and collections"
+  },
+  {
+    "id": "27",
+    "name": "Bookmark",
+    "group": "Files and collections"
+  },
+  {
+    "id": "28",
+    "name": "Archive",
+    "group": "Files and collections"
+  },
+  {
+    "id": "29",
+    "name": "Package",
+    "group": "Files and collections"
+  },
+  {
+    "id": "30",
+    "name": "Layers",
+    "group": "Files and collections"
+  },
+  {
+    "id": "31",
+    "name": "Globe",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "32",
+    "name": "Compass",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "33",
+    "name": "Search",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "34",
+    "name": "Link",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "35",
+    "name": "External Link",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "36",
+    "name": "Map",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "37",
+    "name": "Map Pin",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "38",
+    "name": "Cloud",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "39",
+    "name": "RSS",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "40",
+    "name": "Wifi",
+    "group": "Web and discovery"
+  },
+  {
+    "id": "41",
+    "name": "Monitor",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "42",
+    "name": "Laptop",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "43",
+    "name": "Smartphone",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "44",
+    "name": "Tablet",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "45",
+    "name": "Keyboard",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "46",
+    "name": "Mouse",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "47",
+    "name": "Hard Drive",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "48",
+    "name": "CPU",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "49",
+    "name": "Server",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "50",
+    "name": "Printer",
+    "group": "Devices and desktop"
+  },
+  {
+    "id": "51",
+    "name": "Code",
+    "group": "Development"
+  },
+  {
+    "id": "52",
+    "name": "Code Xml",
+    "group": "Development"
+  },
+  {
+    "id": "53",
+    "name": "Terminal",
+    "group": "Development"
+  },
+  {
+    "id": "54",
+    "name": "Git Branch",
+    "group": "Development"
+  },
+  {
+    "id": "55",
+    "name": "Braces",
+    "group": "Development"
+  },
+  {
+    "id": "56",
+    "name": "Database",
+    "group": "Development"
+  },
+  {
+    "id": "57",
+    "name": "File Code",
+    "group": "Development"
+  },
+  {
+    "id": "58",
+    "name": "Workflow",
+    "group": "Development"
+  },
+  {
+    "id": "59",
+    "name": "Bug",
+    "group": "Development"
+  },
+  {
+    "id": "60",
+    "name": "Settings",
+    "group": "Development"
+  },
+  {
+    "id": "61",
+    "name": "Palette",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "62",
+    "name": "Brush",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "63",
+    "name": "Paintbrush",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "64",
+    "name": "Pencil",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "65",
+    "name": "Image",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "66",
+    "name": "Camera",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "67",
+    "name": "Crop",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "68",
+    "name": "Pen Tool",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "69",
+    "name": "Shapes",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "70",
+    "name": "Wand Sparkles",
+    "group": "Design and creativity"
+  },
+  {
+    "id": "71",
+    "name": "Calendar",
+    "group": "Productivity"
+  },
+  {
+    "id": "72",
+    "name": "Clock",
+    "group": "Productivity"
+  },
+  {
+    "id": "73",
+    "name": "Clipboard List",
+    "group": "Productivity"
+  },
+  {
+    "id": "74",
+    "name": "List Checks",
+    "group": "Productivity"
+  },
+  {
+    "id": "75",
+    "name": "Check Circle",
+    "group": "Productivity"
+  },
+  {
+    "id": "76",
+    "name": "Notebook",
+    "group": "Productivity"
+  },
+  {
+    "id": "77",
+    "name": "Chart Bar",
+    "group": "Productivity"
+  },
+  {
+    "id": "78",
+    "name": "Calculator",
+    "group": "Productivity"
+  },
+  {
+    "id": "79",
+    "name": "Mail",
+    "group": "Productivity"
+  },
+  {
+    "id": "80",
+    "name": "Inbox",
+    "group": "Productivity"
+  },
+  {
+    "id": "81",
+    "name": "Message Circle",
+    "group": "Communication"
+  },
+  {
+    "id": "82",
+    "name": "Message Square",
+    "group": "Communication"
+  },
+  {
+    "id": "83",
+    "name": "Users",
+    "group": "Communication"
+  },
+  {
+    "id": "84",
+    "name": "User Round",
+    "group": "Communication"
+  },
+  {
+    "id": "85",
+    "name": "Bell",
+    "group": "Communication"
+  },
+  {
+    "id": "86",
+    "name": "At sign",
+    "group": "Communication"
+  },
+  {
+    "id": "87",
+    "name": "Send",
+    "group": "Communication"
+  },
+  {
+    "id": "88",
+    "name": "Heart",
+    "group": "Communication"
+  },
+  {
+    "id": "89",
+    "name": "Star",
+    "group": "Communication"
+  },
+  {
+    "id": "90",
+    "name": "Flag",
+    "group": "Communication"
+  },
+  {
+    "id": "91",
+    "name": "Wrench",
+    "group": "Utilities"
+  },
+  {
+    "id": "92",
+    "name": "Sliders Horizontal",
+    "group": "Utilities"
+  },
+  {
+    "id": "93",
+    "name": "Shield",
+    "group": "Utilities"
+  },
+  {
+    "id": "94",
+    "name": "Lock",
+    "group": "Utilities"
+  },
+  {
+    "id": "95",
+    "name": "Key Round",
+    "group": "Utilities"
+  },
+  {
+    "id": "96",
+    "name": "Eye",
+    "group": "Utilities"
+  },
+  {
+    "id": "97",
+    "name": "Lightbulb",
+    "group": "Utilities"
+  },
+  {
+    "id": "98",
+    "name": "Zap",
+    "group": "Utilities"
+  },
+  {
+    "id": "99",
+    "name": "Download",
+    "group": "Utilities"
+  },
+  {
+    "id": "100",
+    "name": "Refresh Cw",
+    "group": "Utilities"
+  }
+]

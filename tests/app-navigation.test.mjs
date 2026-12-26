@@ -96,3 +96,19 @@ test('unavailable app is not shown as empty',async()=>{
   const {nodes}=await setup('','steam',data);
   assert.equal(nodes.results.children[0].children[0].textContent,'This collection is temporarily unavailable.');
 });
+
+test('scoped sections and custom icons render from safe JSON fixtures',async()=>{
+  const fixtures=[...apps,
+    {slug:'sample-editor',name:'Sample Editor',category:'gaming',subcategory:'Editors',icon:'2'},
+    {slug:'sample-library',name:'Sample Library',category:'gaming',subcategory:'Libraries',icon:'1'},
+    {slug:'misc',name:'Misc',category:'gaming'}
+  ];
+  const {nodes}=await setup('?browse=1&category=gaming','',fixtures);
+  assert.deepEqual(nodes.results.children.filter(el=>el.className==='tool-group-heading').map(el=>el.textContent),['Editors','Libraries','Other']);
+  const cards=nodes.results.children.filter(el=>el.className==='entry');
+  assert.equal(cards.length,3);
+  assert.match(cards[0].children[0].children[0].innerHTML,/icons\.svg#i2/);
+  nodes.search.handlers.input({target:{value:'sample'}});
+  assert.equal(nodes.results.children.filter(el=>el.className==='tool-group-heading').length,0);
+  assert.equal(nodes.results.children.length,2);
+});

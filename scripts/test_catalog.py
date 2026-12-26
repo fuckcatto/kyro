@@ -149,6 +149,21 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(mod.generate(data), 0)
         self.assertEqual(mod.generate(mod.catalog(), True), 0)
 
+    def test_icon_and_subcategory_flow_from_json_to_pages(self):
+        folder = self.root / "configs/apps/demo"
+        (folder / "tools").mkdir(parents=True)
+        (folder / "app.json").write_text('{"name":"Demo","icon":"5"}')
+        (folder / "tools/sample.json").write_text(json.dumps({"name":"Sample","url":"https://example.com/","icon":2,"subcategory":"  Editors  "}))
+        items = mod.catalog()
+        self.assertEqual(items[0]["icon"], "5")
+        self.assertEqual(items[1]["icon"], "2")
+        self.assertEqual(items[1]["subcategory"], "Editors")
+        self.assertEqual(mod.generate(items), 0)
+        self.assertIn('icons.svg#i5', (self.root / "demo/index.html").read_text())
+        self.assertIn('icons.svg#i2', (self.root / "sample/index.html").read_text())
+        (folder / "tools/sample.json").write_text('{"name":"Sample","url":"https://example.com/","icon":"101"}')
+        self.assertNotIn("icon", mod.catalog()[1])
+
     def test_link_results(self):
         response = MagicMock()
         response.__enter__.return_value.status = 200
@@ -162,4 +177,3 @@ class CatalogTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
