@@ -1,624 +1,1442 @@
-{
-  "name": "Together AI Chat",
-  "url": "https://chat.together.ai/",
-  "description": "Free multi-model AI chat interface.",
-  "category": "tools",
-  "tags": ["ai", "chat", "tools"],
-  "starred": "true"
-}
-{
-  "name": "Easy-Web-TV-M3u8",
-  "url": "https://zhangboheng.github.io/Easy-Web-TV-M3u8/routes/tv.html",
-  "description": "IPTV M3U8 playlist and web player.",
-  "category": "tools",
-  "tags": ["iptv", "m3u8", "playlist"],
-  "starred": "false"
-}
-{
-  "name": "tbeezy ynotvdoc",
-  "url": "https://tbeezy.github.io/ynotvdoc/",
-  "description": "IPTV documentation and setup guides.",
-  "category": "tools",
-  "tags": ["iptv", "docs", "guides"],
-  "starred": "false"
-}
-{
-  "name": "AnimePahe",
-  "url": "https://animepahe.pw/",
-  "description": "Free anime streaming with decent quality.",
-  "category": "entertainment",
-  "tags": ["anime", "streaming", "free"],
-  "starred": "true"
-}
-{
-  "name": "Aniyan",
-  "url": "https://aniyan.to/",
-  "description": "Anime streaming site with varying uptime.",
-  "category": "entertainment",
-  "tags": ["anime", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "Gotaku",
-  "url": "https://gotaku.to/",
-  "description": "Anime and manga streaming site.",
-  "category": "entertainment",
-  "tags": ["anime", "manga", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "Mkissa",
-  "url": "https://mkissa.to/",
-  "description": "Anime streaming mirror with rotating domains.",
-  "category": "entertainment",
-  "tags": ["anime", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "wco.tv",
-  "url": "https://www.wco.tv/",
-  "description": "TV and movie streams with no account required.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "TokyoInsider",
-  "url": "https://www.tokyoinsider.com/",
-  "description": "Asian drama streaming and downloads.",
-  "category": "entertainment",
-  "tags": ["drama", "asian", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "MovieParadise",
-  "url": "https://movieparadise.org/",
-  "description": "Movie and TV link aggregator.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "links"],
-  "starred": "false"
-}
-{
-  "name": "XDMovies",
-  "url": "https://xdmovies.com/",
-  "description": "HD movie and TV streaming site.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "hd"],
-  "starred": "false"
-}
-{
-  "name": "MKVBase",
-  "url": "https://mkvbase.site/",
-  "description": "MKV movie and TV downloads.",
-  "category": "entertainment",
-  "tags": ["movies", "mkv", "download"],
-  "starred": "false"
-}
-{
-  "name": "DDLBase",
-  "url": "https://ddlbase.com/",
-  "description": "Direct download links for movies and TV.",
-  "category": "entertainment",
-  "tags": ["movies", "ddl", "download"],
-  "starred": "false"
-}
-{
-  "name": "4KHDHub",
-  "url": "https://4khdhub.one/",
-  "description": "4K movie downloads.",
-  "category": "entertainment",
-  "tags": ["movies", "4k", "download"],
-  "starred": "false"
-}
-{
-  "name": "1VegaMovies",
-  "url": "https://1vegamovies.baby/",
-  "description": "Bollywood and Hollywood movie downloads.",
-  "category": "entertainment",
-  "tags": ["movies", "bollywood", "download"],
-  "starred": "false"
-}
-{
-  "name": "Media Tung",
-  "url": "https://media.tung.download/",
-  "description": "Direct media downloads.",
-  "category": "entertainment",
-  "tags": ["movies", "download", "media"],
-  "starred": "false"
-}
-{
-  "name": "Sleepy",
-  "url": "https://sleepy.lat/",
-  "description": "Clean streaming mirror with low ad load.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "true"
-}
-{
-  "name": "Vumeto",
-  "url": "https://vumeto.live/",
-  "description": "Streaming mirror with a fast player.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Arc018",
-  "url": "https://arc018.stream/",
-  "description": "Streaming mirror with rotating domains.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Anicine",
-  "url": "https://anicine.live/",
-  "description": "Anime and movie streaming mirror.",
-  "category": "entertainment",
-  "tags": ["anime", "movies", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Zetmoon",
-  "url": "https://zetmoon.live/",
-  "description": "Movies and TV streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Fireflix4",
-  "url": "https://fireflix4.pages.dev/",
-  "description": "Streaming mirror for movies and TV.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Atlantic",
-  "url": "https://atlantic.st/",
-  "description": "Streaming mirror for movies and TV.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "PopcornMovies",
-  "url": "https://popcornmovies.st/",
-  "description": "Movie streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Catflix",
-  "url": "https://catflix.mov/",
-  "description": "Movie and TV streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "7Movies",
-  "url": "https://7movies.mn/",
-  "description": "Movie streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Nexa",
-  "url": "https://nexa.mov/",
-  "description": "Movie and TV streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Ghostflix",
-  "url": "https://ghostflix.st/",
-  "description": "Movie and TV streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "BasementX",
-  "url": "https://basementx.pro/",
-  "description": "Movie and TV streaming mirror.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Aether",
-  "url": "https://aether.st/",
-  "description": "Streaming mirror for movies and TV.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "NTV",
-  "url": "https://ntv.st/",
-  "description": "Streaming mirror for movies and TV.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "TheDaddy",
-  "url": "https://thedaddy.li/",
-  "description": "Streaming mirror for movies and TV.",
-  "category": "entertainment",
-  "tags": ["movies", "tv", "streaming", "mirror"],
-  "starred": "false"
-}
-{
-  "name": "Sports4U",
-  "url": "https://sports4u.st/",
-  "description": "Free live sports streaming.",
-  "category": "entertainment",
-  "tags": ["sports", "live", "streaming"],
-  "starred": "true"
-}
-{
-  "name": "TimStreams",
-  "url": "https://tim-streams.com/",
-  "description": "Live sports streams.",
-  "category": "entertainment",
-  "tags": ["sports", "live", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "StrmCrnr",
-  "url": "https://strmcrnr.st/",
-  "description": "Sports streaming mirror.",
-  "category": "entertainment",
-  "tags": ["sports", "live", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "StrmFree",
-  "url": "https://strmfree.pk/",
-  "description": "Sports streaming mirror.",
-  "category": "entertainment",
-  "tags": ["sports", "live", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "PPV.st",
-  "url": "https://ppv.st/",
-  "description": "Live PPV event streams.",
-  "category": "entertainment",
-  "tags": ["sports", "ppv", "live"],
-  "starred": "true"
-}
-{
-  "name": "SportsBite",
-  "url": "https://sportsbite.org/",
-  "description": "Sports streaming mirror.",
-  "category": "entertainment",
-  "tags": ["sports", "live", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "Basketball Video",
-  "url": "https://basketball-video.com/",
-  "description": "Basketball video archive.",
-  "category": "entertainment",
-  "tags": ["basketball", "archive", "video"],
-  "starred": "false"
-}
-{
-  "name": "Footballia",
-  "url": "https://footballia.net/",
-  "description": "Full football match archive with registration.",
-  "category": "entertainment",
-  "tags": ["football", "archive", "matches"],
-  "starred": "true"
-}
-{
-  "name": "Watch Wrestling",
-  "url": "https://watch-wrestling.eu/",
-  "description": "Wrestling streams.",
-  "category": "entertainment",
-  "tags": ["wrestling", "live", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "NASCAR Classics",
-  "url": "https://classics.nascar.com/",
-  "description": "Official free NASCAR race archive.",
-  "category": "entertainment",
-  "tags": ["nascar", "official", "archive"],
-  "starred": "false"
-}
-{
-  "name": "FullRaces",
-  "url": "https://fullraces.com/",
-  "description": "Full race replay archive.",
-  "category": "entertainment",
-  "tags": ["racing", "replays", "archive"],
-  "starred": "false"
-}
-{
-  "name": "Stremio",
-  "url": "https://www.stremio.com/",
-  "description": "Streaming hub with addon support.",
-  "category": "entertainment",
-  "tags": ["streaming", "hub", "addons"],
-  "starred": "true"
-}
-{
-  "name": "Vyla Home",
-  "url": "https://vyla.cc/products/home",
-  "description": "Streaming app with 60+ sources, no account.",
-  "category": "entertainment",
-  "tags": ["streaming", "sources", "noaccount"],
-  "starred": "false"
-}
-{
-  "name": "Seanime",
-  "url": "https://seanime.app/",
-  "description": "Self-hosted anime and manga media server.",
-  "category": "entertainment",
-  "tags": ["anime", "manga", "selfhost"],
-  "starred": "false"
-}
-{
-  "name": "Monochrome",
-  "url": "https://monochrome.st/",
-  "description": "Ad-free TIDAL frontend with lossless streaming.",
-  "category": "entertainment",
-  "tags": ["music", "tidal", "lossless", "adfree"],
-  "starred": "true"
-}
-{
-  "name": "Simkl",
-  "url": "https://simkl.com/",
-  "description": "Track TV, anime and movies with sync and discovery.",
-  "category": "entertainment",
-  "tags": ["tracker", "tv", "anime", "movies"],
-  "starred": "true"
-}
-{
-  "name": "MST3K YouTube",
-  "url": "https://www.youtube.com/@MST3K/streams",
-  "description": "Official Mystery Science Theater 3000 channel, free streams.",
-  "category": "entertainment",
-  "tags": ["youtube", "official", "streaming"],
-  "starred": "false"
-}
-{
-  "name": "Brave Search",
-  "url": "https://search.brave.com/",
-  "description": "Independent search index with no user profiling.",
-  "category": "privacy",
-  "tags": ["search", "privacy", "index"],
-  "starred": "true"
-}
-{
-  "name": "DuckDuckGo Start",
-  "url": "https://start.duckduckgo.com/",
-  "description": "Clean privacy-focused search homepage with no tracking.",
-  "category": "privacy",
-  "tags": ["search", "privacy", "startpage"],
-  "starred": "false"
-}
-{
-  "name": "4get.ca",
-  "url": "https://4get.ca/",
-  "description": "Proxy metasearch with rotating proxies and result filters.",
-  "category": "privacy",
-  "tags": ["search", "metasearch", "proxy"],
-  "starred": "true"
-}
-{
-  "name": "uBlock Origin",
-  "url": "https://github.com/gorhill/uBlock",
-  "description": "Best-in-class ad and tracker blocker.",
-  "category": "privacy",
-  "tags": ["blocker", "ads", "trackers"],
-  "starred": "true"
-}
-{
-  "name": "Malwarebytes",
-  "url": "https://www.malwarebytes.com/",
-  "description": "Malware scanner with a free manual tier.",
-  "category": "privacy",
-  "tags": ["antivirus", "scanner", "security"],
-  "starred": "false"
-}
-{
-  "name": "Whonix",
-  "url": "https://www.whonix.org/",
-  "description": "Tor-based OS with strong isolation.",
-  "category": "privacy",
-  "tags": ["tor", "os", "isolation"],
-  "starred": "false"
-}
-{
-  "name": "YourDigitalRights.org",
-  "url": "https://yourdigitalrights.org/",
-  "description": "Generate GDPR and CCPA data deletion requests.",
-  "category": "privacy",
-  "tags": ["gdpr", "ccpa", "deletion"],
-  "starred": "true"
-}
-{
-  "name": "Mullvad Browser",
-  "url": "https://mullvad.net/en/browser",
-  "description": "Anti-fingerprinting browser built with Tor Browser.",
-  "category": "privacy",
-  "tags": ["browser", "fingerprint", "privacy"],
-  "starred": "true"
-}
-{
-  "name": "LibreWolf",
-  "url": "https://librewolf.net/",
-  "description": "Hardened Firefox fork with telemetry removed.",
-  "category": "privacy",
-  "tags": ["browser", "firefox", "hardened"],
-  "starred": "true"
-}
-{
-  "name": "Helium",
-  "url": "https://helium.computer/",
-  "description": "Chromium browser with uBlock Origin built in.",
-  "category": "privacy",
-  "tags": ["browser", "chromium", "ublock"],
-  "starred": "false"
-}
-{
-  "name": "Mullvad VPN",
-  "url": "https://mullvad.net/",
-  "description": "No-logs VPN with flat pricing.",
-  "category": "privacy",
-  "tags": ["vpn", "nologs", "privacy"],
-  "starred": "true"
-}
-{
-  "name": "Proton VPN",
-  "url": "https://protonvpn.com/",
-  "description": "Swiss VPN with a free tier.",
-  "category": "privacy",
-  "tags": ["vpn", "free", "swiss"],
-  "starred": "true"
-}
-{
-  "name": "Windows Telemetry Gist",
-  "url": "https://gist.github.com/ave9858/a2153957afb053f7d0e7ffdd6c3dcb89",
-  "description": "GPO script to disable Windows telemetry.",
-  "category": "privacy",
-  "tags": ["windows", "telemetry", "gpo"],
-  "starred": "false"
-}
-{
-  "name": "1.1.1.1",
-  "url": "https://one.one.one.one/",
-  "description": "Fast DNS with DNS-over-HTTPS.",
-  "category": "privacy",
-  "tags": ["dns", "doh", "cloudflare"],
-  "starred": "true"
-}
-{
-  "name": "WireGuard",
-  "url": "https://www.wireguard.com/",
-  "description": "Modern VPN protocol, DIY setup.",
-  "category": "privacy",
-  "tags": ["vpn", "protocol", "diy"],
-  "starred": "true"
-}
-{
-  "name": "v2rayN",
-  "url": "https://github.com/2dust/v2rayN",
-  "description": "V2Ray and Xray proxy client.",
-  "category": "privacy",
-  "tags": ["proxy", "v2ray", "xray"],
-  "starred": "false"
-}
-{
-  "name": "FitGirl Repacks",
-  "url": "https://fitgirl-repacks.site/",
-  "description": "Highly compressed PC game repacks with installers.",
-  "category": "gaming",
-  "tags": ["games", "repacks", "pc", "download"],
-  "starred": "true"
-}
-{
-  "name": "DODI Repacks",
-  "url": "https://dodi-repacks.site/",
-  "description": "Fast-install PC game repacks with compressed archives.",
-  "category": "gaming",
-  "tags": ["games", "repacks", "pc", "download"],
-  "starred": "true"
-}
-{
-  "name": "CS.RIN.RU",
-  "url": "https://cs.rin.ru/",
-  "description": "Large game cracking and Steam content forum.",
-  "category": "gaming",
-  "tags": ["games", "forum", "steam", "cracks"],
-  "starred": "true"
-}
-{
-  "name": "SteamRIP",
-  "url": "https://steamrip.com/",
-  "description": "Pre-installed PC game downloads with achievements.",
-  "category": "gaming",
-  "tags": ["games", "steam", "preinstalled", "download"],
-  "starred": "true"
-}
-{
-  "name": "Online Fix",
-  "url": "https://online-fix.me/",
-  "description": "Multiplayer fixes for cracked PC games.",
-  "category": "gaming",
-  "tags": ["games", "multiplayer", "fixes", "online"],
-  "starred": "true"
-}
-{
-  "name": "RuTracker",
-  "url": "https://rutracker.org/",
-  "description": "Massive torrent tracker with a large game catalog.",
-  "category": "gaming",
-  "tags": ["games", "torrent", "tracker", "catalog"],
-  "starred": "false"
-}
-{
-  "name": "1337x",
-  "url": "https://1337x.to/",
-  "description": "Public torrent index with a dedicated games section.",
-  "category": "gaming",
-  "tags": ["games", "torrent", "index"],
-  "starred": "false"
-}
-{
-  "name": "r/PiratedGames",
-  "url": "https://www.reddit.com/r/PiratedGames/",
-  "description": "Community hub for game piracy guides and megathreads.",
-  "category": "gaming",
-  "tags": ["games", "reddit", "community", "guides"],
-  "starred": "true"
-}
-{
-  "name": "SteamDB",
-  "url": "https://steamdb.info/",
-  "description": "Steam database tracking prices, packages and app changes.",
-  "category": "gaming",
-  "tags": ["steam", "database", "prices", "tracking"],
-  "starred": "true"
-}
-{
-  "name": "SteamGridDB",
-  "url": "https://www.steamgriddb.com/",
-  "description": "Custom artwork and grids for Steam library games.",
-  "category": "gaming",
-  "tags": ["steam", "artwork", "grids", "customization"],
-  "starred": "false"
-}
-{
-  "name": "PCGamingWiki",
-  "url": "https://www.pcgamingwiki.com/",
-  "description": "Fixes, tweaks and technical info for PC games.",
-  "category": "gaming",
-  "tags": ["games", "wiki", "fixes", "tweaks"],
-  "starred": "true"
-}
-{
-  "name": "ProtonDB",
-  "url": "https://www.protondb.com/",
-  "description": "Community Linux and Proton compatibility reports for Steam games.",
-  "category": "gaming",
-  "tags": ["linux", "proton", "compatibility", "steam"],
-  "starred": "false"
-}
-{
-  "name": "Playnite",
-  "url": "https://playnite.link/",
-  "description": "Open-source game library manager for all launchers.",
-  "category": "gaming",
-  "tags": ["launcher", "library", "manager", "emulation"],
-  "starred": "true"
-}
+[
+  {
+    "name": "Easy-Web-TV-M3u8",
+    "url": "https://zhangboheng.github.io/Easy-Web-TV-M3u8/routes/tv.html",
+    "description": "IPTV M3U8 playlist and web player.",
+    "category": "tools",
+    "subcategory": "IPTV",
+    "tags": ["iptv", "m3u8", "playlist"],
+    "starred": "false",
+    "icon": "15"
+  },
+  {
+    "name": "tbeezy ynotvdoc",
+    "url": "https://tbeezy.github.io/ynotvdoc/",
+    "description": "IPTV documentation and setup guides.",
+    "category": "tools",
+    "subcategory": "IPTV",
+    "tags": ["iptv", "docs", "guides"],
+    "starred": "false",
+    "icon": "15"
+  },
+  {
+    "name": "AnimePahe",
+    "url": "https://animepahe.pw/",
+    "description": "Free anime streaming with decent quality.",
+    "category": "entertainment",
+    "subcategory": "Anime",
+    "tags": ["anime", "streaming", "free"],
+    "starred": "true",
+    "icon": "14"
+  },
+  {
+    "name": "Aniyan",
+    "url": "https://aniyan.to/",
+    "description": "Anime streaming site with varying uptime.",
+    "category": "entertainment",
+    "subcategory": "Anime",
+    "tags": ["anime", "streaming"],
+    "starred": "false",
+    "icon": "14"
+  },
+  {
+    "name": "Gotaku",
+    "url": "https://gotaku.to/",
+    "description": "Anime and manga streaming site.",
+    "category": "entertainment",
+    "subcategory": "Anime",
+    "tags": ["anime", "manga", "streaming"],
+    "starred": "false",
+    "icon": "14"
+  },
+  {
+    "name": "Mkissa",
+    "url": "https://mkissa.to/",
+    "description": "Anime streaming mirror with rotating domains.",
+    "category": "entertainment",
+    "subcategory": "Anime",
+    "tags": ["anime", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "14"
+  },
+  {
+    "name": "wco.tv",
+    "url": "https://www.wco.tv/",
+    "description": "TV and movie streams with no account required.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "TokyoInsider",
+    "url": "https://www.tokyoinsider.com/",
+    "description": "Asian drama streaming and downloads.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["drama", "asian", "streaming"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "MovieParadise",
+    "url": "https://movieparadise.org/",
+    "description": "Movie and TV link aggregator.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "links"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "XDMovies",
+    "url": "https://xdmovies.com/",
+    "description": "HD movie and TV streaming site.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "hd"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "MKVBase",
+    "url": "https://mkvbase.site/",
+    "description": "MKV movie and TV downloads.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "mkv", "download"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "DDLBase",
+    "url": "https://ddlbase.com/",
+    "description": "Direct download links for movies and TV.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "ddl", "download"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "4KHDHub",
+    "url": "https://4khdhub.one/",
+    "description": "4K movie downloads.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "4k", "download"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "1VegaMovies",
+    "url": "https://1vegamovies.baby/",
+    "description": "Bollywood and Hollywood movie downloads.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "bollywood", "download"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Media Tung",
+    "url": "https://media.tung.download/",
+    "description": "Direct media downloads.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "download", "media"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Sleepy",
+    "url": "https://sleepy.lat/",
+    "description": "Clean streaming mirror with low ad load.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "true",
+    "icon": "12"
+  },
+  {
+    "name": "Vumeto",
+    "url": "https://vumeto.live/",
+    "description": "Streaming mirror with a fast player.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Arc018",
+    "url": "https://arc018.stream/",
+    "description": "Streaming mirror with rotating domains.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Anicine",
+    "url": "https://anicine.live/",
+    "description": "Anime and movie streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Anime",
+    "tags": ["anime", "movies", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "14"
+  },
+  {
+    "name": "Zetmoon",
+    "url": "https://zetmoon.live/",
+    "description": "Movies and TV streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Fireflix4",
+    "url": "https://fireflix4.pages.dev/",
+    "description": "Streaming mirror for movies and TV.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Atlantic",
+    "url": "https://atlantic.st/",
+    "description": "Streaming mirror for movies and TV.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "PopcornMovies",
+    "url": "https://popcornmovies.st/",
+    "description": "Movie streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Catflix",
+    "url": "https://catflix.mov/",
+    "description": "Movie and TV streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "7Movies",
+    "url": "https://7movies.mn/",
+    "description": "Movie streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Nexa",
+    "url": "https://nexa.mov/",
+    "description": "Movie and TV streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Ghostflix",
+    "url": "https://ghostflix.st/",
+    "description": "Movie and TV streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "BasementX",
+    "url": "https://basementx.pro/",
+    "description": "Movie and TV streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Aether",
+    "url": "https://aether.st/",
+    "description": "Streaming mirror for movies and TV.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "NTV",
+    "url": "https://ntv.st/",
+    "description": "Streaming mirror for movies and TV.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "TheDaddy",
+    "url": "https://thedaddy.li/",
+    "description": "Streaming mirror for movies and TV.",
+    "category": "entertainment",
+    "subcategory": "Movies & TV",
+    "tags": ["movies", "tv", "streaming", "mirror"],
+    "starred": "false",
+    "icon": "12"
+  },
+  {
+    "name": "Sports4U",
+    "url": "https://sports4u.st/",
+    "description": "Free live sports streaming.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["sports", "live", "streaming"],
+    "starred": "true",
+    "icon": "7"
+  },
+  {
+    "name": "TimStreams",
+    "url": "https://tim-streams.com/",
+    "description": "Live sports streams.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["sports", "live", "streaming"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "StrmCrnr",
+    "url": "https://strmcrnr.st/",
+    "description": "Sports streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["sports", "live", "streaming"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "StrmFree",
+    "url": "https://strmfree.pk/",
+    "description": "Sports streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["sports", "live", "streaming"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "PPV.st",
+    "url": "https://ppv.st/",
+    "description": "Live PPV event streams.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["sports", "ppv", "live"],
+    "starred": "true",
+    "icon": "7"
+  },
+  {
+    "name": "SportsBite",
+    "url": "https://sportsbite.org/",
+    "description": "Sports streaming mirror.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["sports", "live", "streaming"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "Basketball Video",
+    "url": "https://basketball-video.com/",
+    "description": "Basketball video archive.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["basketball", "archive", "video"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "Footballia",
+    "url": "https://footballia.net/",
+    "description": "Full football match archive with registration.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["football", "archive", "matches"],
+    "starred": "true",
+    "icon": "7"
+  },
+  {
+    "name": "Watch Wrestling",
+    "url": "https://watch-wrestling.eu/",
+    "description": "Wrestling streams.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["wrestling", "live", "streaming"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "NASCAR Classics",
+    "url": "https://classics.nascar.com/",
+    "description": "Official free NASCAR race archive.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["nascar", "official", "archive"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "FullRaces",
+    "url": "https://fullraces.com/",
+    "description": "Full race replay archive.",
+    "category": "entertainment",
+    "subcategory": "Sports",
+    "tags": ["racing", "replays", "archive"],
+    "starred": "false",
+    "icon": "7"
+  },
+  {
+    "name": "Stremio",
+    "url": "https://www.stremio.com/",
+    "description": "Streaming hub with addon support.",
+    "category": "entertainment",
+    "subcategory": "Streaming Apps",
+    "tags": ["streaming", "hub", "addons"],
+    "starred": "true",
+    "icon": "9"
+  },
+  {
+    "name": "Vyla Home",
+    "url": "https://vyla.cc/products/home",
+    "description": "Streaming app with 60+ sources, no account.",
+    "category": "entertainment",
+    "subcategory": "Streaming Apps",
+    "tags": ["streaming", "sources", "noaccount"],
+    "starred": "false",
+    "icon": "9"
+  },
+  {
+    "name": "Seanime",
+    "url": "https://seanime.app/",
+    "description": "Self-hosted anime and manga media server.",
+    "category": "entertainment",
+    "subcategory": "Streaming Apps",
+    "tags": ["anime", "manga", "selfhost"],
+    "starred": "false",
+    "icon": "9"
+  },
+  {
+    "name": "Monochrome",
+    "url": "https://monochrome.st/",
+    "description": "Ad-free TIDAL frontend with lossless streaming.",
+    "category": "entertainment",
+    "subcategory": "Music",
+    "tags": ["music", "tidal", "lossless", "adfree"],
+    "starred": "true",
+    "icon": "17"
+  },
+  {
+    "name": "Simkl",
+    "url": "https://simkl.com/",
+    "description": "Track TV, anime and movies with sync and discovery.",
+    "category": "entertainment",
+    "subcategory": "Media Trackers",
+    "tags": ["tracker", "tv", "anime", "movies"],
+    "starred": "true",
+    "icon": "77"
+  },
+  {
+    "name": "MST3K YouTube",
+    "url": "https://www.youtube.com/@MST3K/streams",
+    "description": "Official Mystery Science Theater 3000 channel, free streams.",
+    "category": "entertainment",
+    "subcategory": "YouTube",
+    "tags": ["youtube", "official", "streaming"],
+    "starred": "false",
+    "icon": "14"
+  },
+  {
+    "name": "MPV",
+    "url": "https://mpv.io/",
+    "description": "Minimalist media player with GPU-accelerated playback and scriptable config.",
+    "category": "entertainment",
+    "subcategory": "Media Players",
+    "tags": ["media-player", "video", "open-source", "lightweight"],
+    "starred": "true",
+    "icon": "11"
+  },
+  {
+    "name": "MPC-HC",
+    "url": "https://github.com/clsid2/mpc-hc",
+    "description": "Lightweight media player classic with broad codec support on Windows.",
+    "category": "entertainment",
+    "subcategory": "Media Players",
+    "tags": ["media-player", "video", "windows", "lightweight"],
+    "starred": "true",
+    "icon": "11"
+  },
+  {
+    "name": "Brave Search",
+    "url": "https://search.brave.com/",
+    "description": "Independent search index with no user profiling.",
+    "category": "privacy",
+    "subcategory": "Search Engines",
+    "tags": ["search", "privacy", "index"],
+    "starred": "true",
+    "icon": "33"
+  },
+  {
+    "name": "DuckDuckGo Start",
+    "url": "https://start.duckduckgo.com/",
+    "description": "Clean privacy-focused search homepage with no tracking.",
+    "category": "privacy",
+    "subcategory": "Search Engines",
+    "tags": ["search", "privacy", "startpage"],
+    "starred": "false",
+    "icon": "33"
+  },
+  {
+    "name": "4get.ca",
+    "url": "https://4get.ca/",
+    "description": "Proxy metasearch with rotating proxies and result filters.",
+    "category": "privacy",
+    "subcategory": "Search Engines",
+    "tags": ["search", "metasearch", "proxy"],
+    "starred": "true",
+    "icon": "33"
+  },
+  {
+    "name": "uBlock Origin",
+    "url": "https://github.com/gorhill/uBlock",
+    "description": "Best-in-class ad and tracker blocker.",
+    "category": "privacy",
+    "subcategory": "Ad Blockers",
+    "tags": ["blocker", "ads", "trackers"],
+    "starred": "true",
+    "icon": "93"
+  },
+  {
+    "name": "Malwarebytes",
+    "url": "https://www.malwarebytes.com/",
+    "description": "Malware scanner with a free manual tier.",
+    "category": "privacy",
+    "subcategory": "Antivirus",
+    "tags": ["antivirus", "scanner", "security"],
+    "starred": "false",
+    "icon": "93"
+  },
+  {
+    "name": "Whonix",
+    "url": "https://www.whonix.org/",
+    "description": "Tor-based OS with strong isolation.",
+    "category": "privacy",
+    "subcategory": "Operating Systems",
+    "tags": ["tor", "os", "isolation"],
+    "starred": "false",
+    "icon": "41"
+  },
+  {
+    "name": "YourDigitalRights.org",
+    "url": "https://yourdigitalrights.org/",
+    "description": "Generate GDPR and CCPA data deletion requests.",
+    "category": "privacy",
+    "subcategory": "Data Rights",
+    "tags": ["gdpr", "ccpa", "deletion"],
+    "starred": "true",
+    "icon": "94"
+  },
+  {
+    "name": "Mullvad Browser",
+    "url": "https://mullvad.net/en/browser",
+    "description": "Anti-fingerprinting browser built with Tor Browser.",
+    "category": "privacy",
+    "subcategory": "Browsers",
+    "tags": ["browser", "fingerprint", "privacy"],
+    "starred": "true",
+    "icon": "31"
+  },
+  {
+    "name": "LibreWolf",
+    "url": "https://librewolf.net/",
+    "description": "Hardened Firefox fork with telemetry removed.",
+    "category": "privacy",
+    "subcategory": "Browsers",
+    "tags": ["browser", "firefox", "hardened"],
+    "starred": "true",
+    "icon": "31"
+  },
+  {
+    "name": "Helium",
+    "url": "https://helium.computer/",
+    "description": "Chromium browser with uBlock Origin built in.",
+    "category": "privacy",
+    "subcategory": "Browsers",
+    "tags": ["browser", "chromium", "ublock"],
+    "starred": "false",
+    "icon": "31"
+  },
+  {
+    "name": "Mullvad VPN",
+    "url": "https://mullvad.net/",
+    "description": "No-logs VPN with flat pricing.",
+    "category": "privacy",
+    "subcategory": "VPN",
+    "tags": ["vpn", "nologs", "privacy"],
+    "starred": "true",
+    "icon": "93"
+  },
+  {
+    "name": "Proton VPN",
+    "url": "https://protonvpn.com/",
+    "description": "Swiss VPN with a free tier.",
+    "category": "privacy",
+    "subcategory": "VPN",
+    "tags": ["vpn", "free", "swiss"],
+    "starred": "true",
+    "icon": "93"
+  },
+  {
+    "name": "Windows Telemetry Gist",
+    "url": "https://gist.github.com/ave9858/a2153957afb053f7d0e7ffdd6c3dcb89",
+    "description": "GPO script to disable Windows telemetry.",
+    "category": "privacy",
+    "subcategory": "Windows Privacy",
+    "tags": ["windows", "telemetry", "gpo"],
+    "starred": "false",
+    "icon": "93"
+  },
+  {
+    "name": "1.1.1.1",
+    "url": "https://one.one.one.one/",
+    "description": "Fast DNS with DNS-over-HTTPS.",
+    "category": "privacy",
+    "subcategory": "DNS",
+    "tags": ["dns", "doh", "cloudflare"],
+    "starred": "true",
+    "icon": "40"
+  },
+  {
+    "name": "WireGuard",
+    "url": "https://www.wireguard.com/",
+    "description": "Modern VPN protocol, DIY setup.",
+    "category": "privacy",
+    "subcategory": "VPN Protocols",
+    "tags": ["vpn", "protocol", "diy"],
+    "starred": "true",
+    "icon": "93"
+  },
+  {
+    "name": "v2rayN",
+    "url": "https://github.com/2dust/v2rayN",
+    "description": "V2Ray and Xray proxy client.",
+    "category": "privacy",
+    "subcategory": "Proxy Clients",
+    "tags": ["proxy", "v2ray", "xray"],
+    "starred": "false",
+    "icon": "100"
+  },
+  {
+    "name": "O&O ShutUp10",
+    "url": "https://www.oo-software.com/en/shutup10",
+    "description": "Free antispy tool for Windows 10 and 11 with one-click privacy presets.",
+    "category": "privacy",
+    "subcategory": "Windows Privacy",
+    "tags": ["windows", "privacy", "telemetry", "antispy"],
+    "starred": "false",
+    "icon": "93"
+  },
+  {
+    "name": "KeePassXC",
+    "url": "https://keepassxc.org/",
+    "description": "Offline open-source password manager with browser integration and audits.",
+    "category": "privacy",
+    "subcategory": "Passwords",
+    "tags": ["passwords", "offline", "open-source", "security"],
+    "starred": "true",
+    "icon": "94"
+  },
+  {
+    "name": "Bitwarden",
+    "url": "https://bitwarden.com/",
+    "description": "Open-source password manager with a generous free tier and cross-device sync.",
+    "category": "privacy",
+    "subcategory": "Passwords",
+    "tags": ["passwords", "cloud", "open-source", "sync"],
+    "starred": "true",
+    "icon": "94"
+  },
+  {
+    "name": "FitGirl Repacks",
+    "url": "https://fitgirl-repacks.site/",
+    "description": "Highly compressed PC game repacks with installers.",
+    "category": "gaming",
+    "subcategory": "Game Repacks",
+    "tags": ["games", "repacks", "pc", "download"],
+    "starred": "true",
+    "icon": "99"
+  },
+  {
+    "name": "DODI Repacks",
+    "url": "https://dodi-repacks.site/",
+    "description": "Fast-install PC game repacks with compressed archives.",
+    "category": "gaming",
+    "subcategory": "Game Repacks",
+    "tags": ["games", "repacks", "pc", "download"],
+    "starred": "true",
+    "icon": "99"
+  },
+  {
+    "name": "CS.RIN.RU",
+    "url": "https://cs.rin.ru/",
+    "description": "Large game cracking and Steam content forum.",
+    "category": "gaming",
+    "subcategory": "Game Cracking",
+    "tags": ["games", "forum", "steam", "cracks"],
+    "starred": "true",
+    "icon": "59"
+  },
+  {
+    "name": "SteamRIP",
+    "url": "https://steamrip.com/",
+    "description": "Pre-installed PC game downloads with achievements.",
+    "category": "gaming",
+    "subcategory": "Game Downloads",
+    "tags": ["games", "steam", "preinstalled", "download"],
+    "starred": "true",
+    "icon": "99"
+  },
+  {
+    "name": "Online Fix",
+    "url": "https://online-fix.me/",
+    "description": "Multiplayer fixes for cracked PC games.",
+    "category": "gaming",
+    "subcategory": "Game Fixes",
+    "tags": ["games", "multiplayer", "fixes", "online"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "RuTracker",
+    "url": "https://rutracker.org/",
+    "description": "Massive torrent tracker with a large game catalog.",
+    "category": "gaming",
+    "subcategory": "Torrent Trackers",
+    "tags": ["games", "torrent", "tracker", "catalog"],
+    "starred": "false",
+    "icon": "31"
+  },
+  {
+    "name": "1337x",
+    "url": "https://1337x.to/",
+    "description": "Public torrent index with a dedicated games section.",
+    "category": "gaming",
+    "subcategory": "Torrent Trackers",
+    "tags": ["games", "torrent", "index"],
+    "starred": "false",
+    "icon": "31"
+  },
+  {
+    "name": "r/PiratedGames",
+    "url": "https://www.reddit.com/r/PiratedGames/",
+    "description": "Community hub for game piracy guides and megathreads.",
+    "category": "gaming",
+    "subcategory": "Community",
+    "tags": ["games", "reddit", "community", "guides"],
+    "starred": "true",
+    "icon": "83"
+  },
+  {
+    "name": "SteamDB",
+    "url": "https://steamdb.info/",
+    "description": "Steam database tracking prices, packages and app changes.",
+    "category": "gaming",
+    "subcategory": "Steam Databases",
+    "tags": ["steam", "database", "prices", "tracking"],
+    "starred": "true",
+    "icon": "56"
+  },
+  {
+    "name": "SteamGridDB",
+    "url": "https://www.steamgriddb.com/",
+    "description": "Custom artwork and grids for Steam library games.",
+    "category": "gaming",
+    "subcategory": "Steam Artwork",
+    "tags": ["steam", "artwork", "grids", "customization"],
+    "starred": "false",
+    "icon": "61"
+  },
+  {
+    "name": "PCGamingWiki",
+    "url": "https://www.pcgamingwiki.com/",
+    "description": "Fixes, tweaks and technical info for PC games.",
+    "category": "gaming",
+    "subcategory": "Game Wikis",
+    "tags": ["games", "wiki", "fixes", "tweaks"],
+    "starred": "true",
+    "icon": "26"
+  },
+  {
+    "name": "ProtonDB",
+    "url": "https://www.protondb.com/",
+    "description": "Community Linux and Proton compatibility reports for Steam games.",
+    "category": "gaming",
+    "subcategory": "Compatibility",
+    "tags": ["linux", "proton", "compatibility", "steam"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "Playnite",
+    "url": "https://playnite.link/",
+    "description": "Open-source game library manager for all launchers.",
+    "category": "gaming",
+    "subcategory": "Game Libraries",
+    "tags": ["launcher", "library", "manager", "emulation"],
+    "starred": "true",
+    "icon": "3"
+  },
+  {
+    "name": "RetroArch",
+    "url": "https://www.retroarch.com/",
+    "description": "Open-source frontend for emulators, game engines and media players.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "frontend", "libretro", "multi-system"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "DuckStation",
+    "url": "https://www.duckstation.org/",
+    "description": "PlayStation 1 emulator focused on accuracy and game support.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "ps1", "playstation"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "PCSX2",
+    "url": "https://pcsx2.net/",
+    "description": "Open-source PlayStation 2 emulator with a large compatibility list.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "ps2", "playstation"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "RPCS3",
+    "url": "https://rpcs3.net/",
+    "description": "Open-source PlayStation 3 emulator and debugger.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "ps3", "playstation"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Dolphin",
+    "url": "https://dolphin-emu.org/",
+    "description": "GameCube and Wii emulator with high compatibility.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "gamecube", "wii"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "PPSSPP",
+    "url": "https://www.ppsspp.org/",
+    "description": "Fast and portable PSP emulator with HD rendering.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "psp", "handheld"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Eden",
+    "url": "https://eden-emu.dev/",
+    "description": "Open-source Nintendo Switch emulator forked from Yuzu.",
+    "category": "gaming",
+    "subcategory": "Emulators",
+    "tags": ["emulator", "switch", "nintendo"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Vimm's Lair",
+    "url": "https://vimm.net/",
+    "description": "Long-running ROM archive with manuals, reviews and classic games.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "archive", "emulation"],
+    "starred": "true",
+    "icon": "3"
+  },
+  {
+    "name": "r/Roms Megathread",
+    "url": "https://r-roms.github.io/",
+    "description": "Curated navigation center for safe ROMs and archives.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "megathread", "reddit"],
+    "starred": "true",
+    "icon": "3"
+  },
+  {
+    "name": "EdgeEmu",
+    "url": "https://edgeemu.net/",
+    "description": "No-ads ROM site with direct downloads for older consoles and MAME.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "direct-download", "retro", "mame"],
+    "starred": "true",
+    "icon": "3"
+  },
+  {
+    "name": "Romheaven",
+    "url": "https://romheaven.com/",
+    "description": "Decentralized permanent ROM archive on Arweave with verified copies.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "blockchain", "archive", "verified"],
+    "starred": "true",
+    "icon": "3"
+  },
+  {
+    "name": "Planet Emulation",
+    "url": "https://www.planetemu.net/",
+    "description": "Long-running French ROM site with full MAME CHDs and older computers.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "arcade", "mame"],
+    "starred": "false",
+    "icon": "3"
+  },
+  {
+    "name": "EpicRoms",
+    "url": "https://epicroms.net/",
+    "description": "Backup ROM site offering Redump and No-Intro validated sets.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "backup", "redump", "no-intro"],
+    "starred": "false",
+    "icon": "3"
+  },
+  {
+    "name": "RetroBIOS",
+    "url": "https://github.com/Abdess/retrobios",
+    "description": "Installs verified BIOS and firmware files for 300+ emulators.",
+    "category": "gaming",
+    "subcategory": "BIOS & Firmware",
+    "tags": ["bios", "firmware", "retroarch", "verified"],
+    "starred": "true",
+    "icon": "48"
+  },
+  {
+    "name": "Igir",
+    "url": "https://igir.io/",
+    "description": "Cross-platform ROM manager that sorts, patches, archives and rebuilds collections.",
+    "category": "gaming",
+    "subcategory": "ROM Managers",
+    "tags": ["rom-manager", "mame", "dat", "organizer"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "RomM",
+    "url": "https://github.com/rommapp/romm",
+    "description": "Self-hosted ROM manager and player that scans, enriches and plays collections.",
+    "category": "gaming",
+    "subcategory": "ROM Managers",
+    "tags": ["rom-manager", "self-hosted", "scanner", "metadata"],
+    "starred": "true",
+    "icon": "49"
+  },
+  {
+    "name": "OxyROMon",
+    "url": "https://github.com/alucryd/oxyromon",
+    "description": "Open-source ROM organizer that checks files against DATs and archives losslessly.",
+    "category": "gaming",
+    "subcategory": "ROM Managers",
+    "tags": ["rom-manager", "dat", "archiver", "open-source"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "Clrmamepro",
+    "url": "https://mamedev.emulab.it/clrmamepro/",
+    "description": "MAME-centric ROM manager for rebuilding and verifying arcade sets.",
+    "category": "gaming",
+    "subcategory": "ROM Managers",
+    "tags": ["rom-manager", "mame", "rebuilder", "classic"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "Romhacking.net",
+    "url": "https://www.romhacking.net/",
+    "description": "Hub for ROM hacks, fan translations, utilities and hacking documentation.",
+    "category": "gaming",
+    "subcategory": "ROM Hacking",
+    "tags": ["rom-hacking", "translations", "patches", "utilities"],
+    "starred": "true",
+    "icon": "51"
+  },
+  {
+    "name": "ROM Hack Patch Archive",
+    "url": "https://archive.org/details/rom-hack-patch-archive",
+    "description": "Internet Archive collection of ROM and disc hack patches with docs and source.",
+    "category": "gaming",
+    "subcategory": "ROM Hacking",
+    "tags": ["rom-hacking", "patches", "archive", "translations"],
+    "starred": "true",
+    "icon": "28"
+  },
+  {
+    "name": "Floating IPS (FLIPS)",
+    "url": "https://github.com/Alcaro/Flips",
+    "description": "Patcher for applying IPS and BPS patches to ROMs, with Windows and GTK+ GUIs.",
+    "category": "gaming",
+    "subcategory": "ROM Hacking",
+    "tags": ["patcher", "ips", "bps", "rom-hacking"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "RomPatcher.js",
+    "url": "https://www.marcrobledo.com/RomPatcher.js/",
+    "description": "Browser-based ROM patcher supporting IPS, UPS, APS, BPS, RUP, PPF and xdelta.",
+    "category": "gaming",
+    "subcategory": "ROM Hacking",
+    "tags": ["patcher", "browser", "ips", "bps", "online"],
+    "starred": "false",
+    "icon": "34"
+  },
+  {
+    "name": "UniPatcher",
+    "url": "https://github.com/btimofeev/UniPatcher",
+    "description": "Android ROM patcher supporting IPS, BPS, UPS, APS, PPF, DPS, EBP and xdelta.",
+    "category": "gaming",
+    "subcategory": "ROM Hacking",
+    "tags": ["patcher", "android", "mobile", "rom-hacking"],
+    "starred": "false",
+    "icon": "43"
+  },
+  {
+    "name": "Emulation General Wiki",
+    "url": "https://emulation.gametechwiki.com/",
+    "description": "Community wiki for emulator recommendations, ROM sites, BIOS info and setup guides.",
+    "category": "gaming",
+    "subcategory": "Community",
+    "tags": ["wiki", "emulation", "reference", "guides"],
+    "starred": "true",
+    "icon": "31"
+  },
+  {
+    "name": "MiNERVA Archive",
+    "url": "https://minerva-archive.org/",
+    "description": "Community continuation of Myrient's 385TB ROM catalogue, distributed as torrents.",
+    "category": "gaming",
+    "subcategory": "ROM Repositories",
+    "tags": ["roms", "torrents", "archive", "minerva", "myrient"],
+    "starred": "true",
+    "icon": "3"
+  },
+  {
+    "name": "Tampermonkey",
+    "url": "https://www.tampermonkey.net/",
+    "description": "Userscript manager for running scripts that modify web pages.",
+    "category": "tools",
+    "subcategory": "Browser Extensions",
+    "tags": ["userscript", "browser-extension", "tampermonkey", "utility"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "MAS (Microsoft Activation Scripts)",
+    "url": "https://massgrave.dev/",
+    "description": "Open-source Windows and Office activator with HWID, Ohook, TSforge and KMS methods.",
+    "category": "tools",
+    "subcategory": "System & Activation",
+    "tags": ["windows", "office", "activation", "open-source"],
+    "starred": "true",
+    "icon": "95"
+  },
+  {
+    "name": "WinUtil",
+    "url": "https://christitus.com/win/",
+    "description": "All-in-one Windows toolbox for debloat, installs and tweaks.",
+    "category": "tools",
+    "subcategory": "System & Activation",
+    "tags": ["windows", "debloat", "installer", "tweaks"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "Win11Debloat",
+    "url": "https://github.com/Raphire/Win11Debloat",
+    "description": "PowerShell script to remove pre-installed apps and disable telemetry on Windows.",
+    "category": "tools",
+    "subcategory": "System & Activation",
+    "tags": ["windows", "debloat", "telemetry", "script"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "Sophia Script",
+    "url": "https://github.com/farag2/Sophia-Script-for-Windows",
+    "description": "PowerShell module with 150+ functions for fine-tuning Windows 10 and 11.",
+    "category": "tools",
+    "subcategory": "System & Activation",
+    "tags": ["windows", "tweaks", "powershell", "optimization"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "Winhance",
+    "url": "https://winhance.net/",
+    "description": "Open-source Windows optimizer for debloating, privacy and performance.",
+    "category": "tools",
+    "subcategory": "System & Activation",
+    "tags": ["windows", "optimization", "debloat", "privacy"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "Winaero Tweaker",
+    "url": "https://winaero.com/",
+    "description": "All-in-one Windows tweaker for hidden system settings and UI changes.",
+    "category": "tools",
+    "subcategory": "System & Activation",
+    "tags": ["windows", "tweaks", "customization", "ui"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "AutoHotkey",
+    "url": "https://www.autohotkey.com/",
+    "description": "Scripting language for Windows automation, hotkeys and macros.",
+    "category": "tools",
+    "subcategory": "Search & Productivity",
+    "tags": ["automation", "hotkeys", "macros", "scripting"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "BCUninstaller",
+    "url": "https://github.com/Klocman/Bulk-Crap-Uninstaller",
+    "description": "Open-source bulk uninstaller that removes apps and leftover files.",
+    "category": "tools",
+    "subcategory": "Files & Disk",
+    "tags": ["uninstaller", "bulk", "cleanup", "open-source"],
+    "starred": "true",
+    "icon": "91"
+  },
+  {
+    "name": "WizTree",
+    "url": "https://diskanalyzer.com/",
+    "description": "Fast disk space analyzer that reads the MFT directly for instant scans.",
+    "category": "tools",
+    "subcategory": "Files & Disk",
+    "tags": ["disk", "analyzer", "storage", "cleanup"],
+    "starred": "true",
+    "icon": "47"
+  },
+  {
+    "name": "CrystalDiskInfo",
+    "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+    "description": "Monitors SSD and HDD health, temperature and S.M.A.R.T. data.",
+    "category": "tools",
+    "subcategory": "Files & Disk",
+    "tags": ["disk", "health", "smart", "monitoring"],
+    "starred": "true",
+    "icon": "47"
+  },
+  {
+    "name": "HWiNFO",
+    "url": "https://www.hwinfo.com/",
+    "description": "Comprehensive hardware monitoring for sensors, temperatures and specs.",
+    "category": "tools",
+    "subcategory": "Files & Disk",
+    "tags": ["hardware", "monitoring", "sensors", "system-info"],
+    "starred": "true",
+    "icon": "48"
+  },
+  {
+    "name": "Snappy Driver Installer Origin",
+    "url": "https://www.snappy-driver-installer-origin.org/",
+    "description": "Offline driver installer that works without internet and bundles driver packs.",
+    "category": "tools",
+    "subcategory": "Files & Disk",
+    "tags": ["drivers", "offline", "installer", "windows"],
+    "starred": "false",
+    "icon": "91"
+  },
+  {
+    "name": "qBittorrent",
+    "url": "https://www.qbittorrent.org/",
+    "description": "Open-source BitTorrent client with search, scheduling and remote control.",
+    "category": "tools",
+    "subcategory": "Downloads",
+    "tags": ["torrent", "download", "p2p", "open-source"],
+    "starred": "true",
+    "icon": "99"
+  },
+  {
+    "name": "JDownloader",
+    "url": "https://jdownloader.org/",
+    "description": "Download manager for file-hosting links with automatic extraction.",
+    "category": "tools",
+    "subcategory": "Downloads",
+    "tags": ["download", "manager", "hosters", "java"],
+    "starred": "true",
+    "icon": "99"
+  },
+  {
+    "name": "LocalSend",
+    "url": "https://localsend.org/",
+    "description": "Cross-platform file sharing over local network without internet or accounts.",
+    "category": "tools",
+    "subcategory": "Downloads",
+    "tags": ["file-transfer", "lan", "cross-platform", "privacy"],
+    "starred": "true",
+    "icon": "38"
+  },
+  {
+    "name": "Syncthing",
+    "url": "https://syncthing.net/",
+    "description": "Open-source continuous file sync between devices with no cloud dependency.",
+    "category": "tools",
+    "subcategory": "Downloads",
+    "tags": ["sync", "files", "p2p", "self-hosted"],
+    "starred": "true",
+    "icon": "100"
+  },
+  {
+    "name": "Rufus",
+    "url": "https://rufus.ie/",
+    "description": "Creates bootable USB drives from ISO files, fast and lightweight.",
+    "category": "tools",
+    "subcategory": "USB & Boot",
+    "tags": ["usb", "bootable", "iso", "windows"],
+    "starred": "true",
+    "icon": "47"
+  },
+  {
+    "name": "Ventoy",
+    "url": "https://www.ventoy.net/",
+    "description": "Boot multiple ISO files from one USB drive with a boot menu.",
+    "category": "tools",
+    "subcategory": "USB & Boot",
+    "tags": ["usb", "multiboot", "iso", "open-source"],
+    "starred": "true",
+    "icon": "47"
+  },
+  {
+    "name": "scrcpy",
+    "url": "https://github.com/Genymobile/scrcpy",
+    "description": "Mirrors and controls Android devices from PC over USB or Wi-Fi.",
+    "category": "tools",
+    "subcategory": "Notes & Passwords",
+    "tags": ["android", "mirroring", "adb", "screen"],
+    "starred": "true",
+    "icon": "43"
+  },
+  {
+    "name": "GlazeWM",
+    "url": "https://github.com/glzr-io/glazewm",
+    "description": "i3-style tiling window manager for Windows 10 and 11.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["window-manager", "tiling", "i3", "keyboard"],
+    "starred": "true",
+    "icon": "41"
+  },
+  {
+    "name": "Komorebi",
+    "url": "https://github.com/LGUG2Z/komorebi",
+    "description": "Tiling window manager for Windows with scriptable socket commands.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["window-manager", "tiling", "scripting", "workspaces"],
+    "starred": "false",
+    "icon": "41"
+  },
+  {
+    "name": "EarTrumpet",
+    "url": "https://github.com/File-New-Project/EarTrumpet",
+    "description": "Volume mixer for Windows with per-app audio control.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["audio", "volume", "mixer", "system-tray"],
+    "starred": "true",
+    "icon": "16"
+  },
+  {
+    "name": "TranslucentTB",
+    "url": "https://github.com/TranslucentTB/TranslucentTB",
+    "description": "Makes the Windows taskbar transparent or blurred with dynamic states.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["taskbar", "transparency", "customization", "windows"],
+    "starred": "false",
+    "icon": "41"
+  },
+  {
+    "name": "Open-Shell",
+    "url": "https://github.com/Open-Shell/Open-Shell-Menu",
+    "description": "Classic Start menu replacement for Windows with customizable styles.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["start-menu", "classic", "customization", "windows"],
+    "starred": "false",
+    "icon": "41"
+  },
+  {
+    "name": "EverythingToolbar",
+    "url": "https://github.com/srwi/EverythingToolbar",
+    "description": "Integrates Everything search into the Windows taskbar.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["search", "taskbar", "everything", "productivity"],
+    "starred": "false",
+    "icon": "33"
+  },
+  {
+    "name": "Rainmeter",
+    "url": "https://www.rainmeter.net/",
+    "description": "Desktop customization engine with skins for clocks, meters and system stats.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["desktop", "customization", "skins", "widgets"],
+    "starred": "true",
+    "icon": "41"
+  },
+  {
+    "name": "Lively Wallpaper",
+    "url": "https://www.rocksdanister.com/lively/",
+    "description": "Open-source animated desktop wallpapers from videos, GIFs and web pages.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["wallpaper", "animated", "desktop", "open-source"],
+    "starred": "true",
+    "icon": "41"
+  },
+  {
+    "name": "Moonlight",
+    "url": "https://moonlight-stream.org/",
+    "description": "Open-source game streaming client for low-latency play from anywhere.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["game-streaming", "remote-play", "open-source", "low-latency"],
+    "starred": "true",
+    "icon": "41"
+  },
+  {
+    "name": "Sunshine",
+    "url": "https://github.com/LizardByte/Sunshine",
+    "description": "Self-hosted game stream host that pairs with Moonlight.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["game-streaming", "host", "self-hosted", "moonlight"],
+    "starred": "true",
+    "icon": "49"
+  },
+  {
+    "name": "Parsec",
+    "url": "https://parsec.app/",
+    "description": "Low-latency remote desktop and game streaming with coop sessions.",
+    "category": "tools",
+    "subcategory": "Desktop & Windows",
+    "tags": ["game-streaming", "remote-desktop", "coop", "low-latency"],
+    "starred": "true",
+    "icon": "41"
+  },
+  {
+    "name": "Starship",
+    "url": "https://starship.rs/",
+    "description": "Minimal, fast, customizable cross-shell prompt.",
+    "category": "tools",
+    "subcategory": "Terminal",
+    "tags": ["cli", "shell", "prompt", "customization"],
+    "starred": "true",
+    "icon": "53"
+  },
+  {
+    "name": "Sniffnet",
+    "url": "https://github.com/GyulyVGC/sniffnet",
+    "description": "Cross-platform network traffic monitor with a friendly GUI.",
+    "category": "tools",
+    "subcategory": "Terminal",
+    "tags": ["network", "monitor", "traffic", "gui"],
+    "starred": "true",
+    "icon": "40"
+  },
+  {
+    "name": "procs",
+    "url": "https://github.com/dalance/procs",
+    "description": "Modern ps replacement with colored output, tree view and search.",
+    "category": "tools",
+    "subcategory": "Terminal",
+    "tags": ["cli", "process", "system", "rust"],
+    "starred": "false",
+    "icon": "53"
+  },
+  {
+    "name": "delta",
+    "url": "https://github.com/dandavison/delta",
+    "description": "Syntax-highlighting pager for git diffs and blame output.",
+    "category": "tools",
+    "subcategory": "Terminal",
+    "tags": ["cli", "git", "diff", "syntax-highlighting"],
+    "starred": "false",
+    "icon": "53"
+  },
+  {
+    "name": "gotop",
+    "url": "https://github.com/xxxserxxx/gotop",
+    "description": "Terminal-based graphical activity monitor for CPU, memory and network.",
+    "category": "tools",
+    "subcategory": "Terminal",
+    "tags": ["cli", "monitor", "system", "tui"],
+    "starred": "false",
+    "icon": "53"
+  },
+  {
+    "name": "Termshark",
+    "url": "https://termshark.io/",
+    "description": "Terminal UI for tshark, inspired by Wireshark.",
+    "category": "tools",
+    "subcategory": "Terminal",
+    "tags": ["cli", "network", "packets", "wireshark"],
+    "starred": "false",
+    "icon": "53"
+  }
+]
