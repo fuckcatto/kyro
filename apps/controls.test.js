@@ -16,6 +16,7 @@ const ctx=vm.createContext({document:{getElementById:id=>els[id]??=new Element(i
 const run=s=>vm.runInContext(s,ctx)
 for(const file of ['extra.js','app.js'])run(fs.readFileSync(file,'utf8'))
 setImmediate(async()=>{
+ assert.deepEqual(Array.from(run('Object.keys(pages)')),['overview','library','achievements','statistics','settings']);
  for(const page of run('Object.keys(pages)'))run('nav('+JSON.stringify(page)+')')
  run("selected='42';achievementStatus.set('42',{ready:true});nav('game')")
  const find=t=>els.content.all().find(x=>x.textContent===t)
@@ -30,5 +31,7 @@ setImmediate(async()=>{
  await find('Unlock 1').onclick()
  const edit=calls.find(x=>x[0]==='/api/achievement-write')
  assert.deepEqual(edit[1],{id:'42',ids:['a'],account:'123',confirmed:true,target:true})
+ await els.account.onclick();assert(calls.some(x=>x[0]==='/api/join-discord'));
+ run("browse('shortlist')");assert.equal(run('filter'),'shortlist');
  console.log('Navigation, spoiler protection, selections and account confirmation passed')
 })

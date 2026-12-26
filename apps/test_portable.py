@@ -31,6 +31,20 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(app.load()['games'],[])
         self.assertEqual(next(self.base.glob('state-invalid-*')).read_text(),'{bad')
 
+    def test_priorities_replace_offscreen_games(self):
+        app.state['games']=[{'id':'10','name':'A'},{'id':'20','name':'B'}]
+        with patch.object(app,'priorities',[]):
+            app.handle('visible-games',{'ids':['10']})
+            app.handle('visible-games',{'ids':['20','999']})
+            self.assertEqual(app.priorities,['20'])
+            app.handle('prioritize',{'id':'10'})
+            self.assertEqual(app.priorities,['10'])
+
+    def test_removed_actions_unavailable(self):
+        for action in ('plugin','plugin-remove','free-dlc','grid-key','art-search','art-apply'):
+            with self.assertRaisesRegex(ValueError,'Unknown action'):
+                app.handle(action,{})
+
     def test_state_requests(self):
         server=app.ThreadingHTTPServer(('127.0.0.1',0),app.Handler)
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -42,3 +56,8 @@ class PortableTests(unittest.TestCase):
             data=json.load(r)
             self.assertIn('components',data)
             self.assertNotIn('accountProfiles',data)
+            self.assertNotIn('sessions',data)
+            self.assertNotIn('plugins',data)
+        with urlopen(f'http://127.0.0.1:{server.server_port}/kyro-logo.webp',timeout=2) as r:
+            self.assertEqual(r.headers['Content-Type'],'image/webp')
+            self.assertEqual(r.read(),(app.ROOT/'kyro-logo.webp').read_bytes())

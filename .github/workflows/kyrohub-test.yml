@@ -33,6 +33,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: KyroHub-window-test
-          path: apps/dist/window-preview.png
+          path: apps/dist/*-preview.png
           if-no-files-found: error
           retention-days: 14

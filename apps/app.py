@@ -5,7 +5,7 @@ import desktop, automation, steam, extensions as ext, base64, math, logging, nat
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).parent)); HOME=Path(os.getenv('LOCALAPPDATA',Path.home()/'.local/share'))/'KyroHub'; HOME.mkdir(parents=True,exist_ok=True)
 desktop.prepare(HOME)
 STATE=HOME/'state.json'; lock=threading.RLock(); token=secrets.token_urlsafe(24)
-DEFAULT={'games':[],'achievements':{},'ratings':{},'wishlist':[],'completionTimes':{},'settings':{'launchWithSteam':False,'spoilers':False,'autoSync':True,'trackSessions':True},'plugins':[],'history':[],'metadata':{},'sessions':[], 'activeSession':None,'artwork':{},'accountProfiles':{}}
+DEFAULT={'games':[],'achievements':{},'ratings':{},'wishlist':[],'completionTimes':{},'settings':{'launchWithSteam':False,'spoilers':False,'autoSync':True},'history':[],'metadata':{},'sessions':[], 'activeSession':None,'artwork':{},'accountProfiles':{}}
 def reject_invalid(value):
     raise ValueError('Invalid number')
 
@@ -19,7 +19,8 @@ def load():
         base['settings']={**DEFAULT['settings'],**base['settings']}
         for legacy in ('discord','presenceConfig','shareLinks'):
             base.pop(legacy,None)
-        base['settings'].pop('presence',None)
+        for retired in ('presence','trackSessions','closeToTray','exitWithSteam'):
+            base['settings'].pop(retired,None)
     except ValueError:
         if STATE.exists():
             STATE.replace(STATE.with_name('state-invalid-'+str(time.time_ns())+'.json'))
@@ -45,7 +46,7 @@ def safe_id(x):
     return x
 
 def view_state():
-    return {**{k:v for k,v in state.items() if k!='accountProfiles'},'components':desktop.status.copy(),'connection':{'steamConfigured':bool(credentials['key'] and credentials['sid']), 'steamId':credentials['sid'], 'publicSync':state.get('publicSync','pending'), 'windows':os.name=='nt'}}
+    return {**{k:v for k,v in state.items() if k not in ('accountProfiles','plugins','sessions','activeSession','shareLinks','presenceConfig','discord')},'components':desktop.status.copy(),'connection':{'steamConfigured':bool(credentials['key'] and credentials['sid']), 'steamId':credentials['sid'], 'publicSync':state.get('publicSync','pending'), 'windows':os.name=='nt'}}
 
 def sync(online=False):
     data=steam.scan(); detected=data['steamid']; previous=credentials['sid'] or state.get('lastLocalSteamId')
@@ -122,11 +123,11 @@ def handle(action,d):
         resync.set();wake.set();return result
     if action=='visible-games':
         ids=[safe_id(i) for i in d.get('ids',[])[:48]]; allowed={g['id'] for g in state['games']}
-        priorities[:]=list(dict.fromkeys([i for i in ids if i in allowed]+priorities))[:48];wake.set();return {'ok':True}
+        priorities[:]=list(dict.fromkeys(i for i in ids if i in allowed));wake.set();return {'ok':True}
     if action=='prioritize':
         app=safe_id(d['id'])
         if not any(g['id']==app for g in state['games']):raise ValueError('Game not found')
-        priorities[:] = ([app]+[x for x in priorities if x!=app])[:48];wake.set();return {'ok':True}
+        priorities[:] = [app];wake.set();return {'ok':True}
     if action=='launch-game':
         app=safe_id(d['id']);g=next((g for g in state['games'] if g['id']==app),None)
         if not g:raise ValueError('Game not found in your library.')
@@ -143,8 +144,6 @@ def handle(action,d):
         except Exception:
             credentials.update(previous);raise
     if action in ('achievements','achievement-write'):return achievement_request(action,d)
-    if action=='free-dlc':
-        aid=safe_id(d['id']);ids=state['metadata'].get(aid,{}).get('dlc',[])[:30];return ext.free_dlc(ids)
     if action=='open-store':
         aid=safe_id(d['id']);webbrowser.open('https://store.steampowered.com/app/'+aid+'/');return {'ok':True}
     if action=='art-community':
@@ -153,19 +152,13 @@ def handle(action,d):
         app=safe_id(d['id']);m=ext.store(app)
         with lock:
             state['metadata'][app]={**state['metadata'].get(app,{}),**m};save();return state['metadata'][app]
-    if action=='grid-key':
-        credentials['grid']=str(d.get('key','')).strip();return {'ok':True}
     if action=='art-list':
         app=safe_id(d['id']);return ext.art_list(credentials['sid'],app)
-    if action=='art-search':return ext.sgdb(safe_id(d['id']),d['kind'],credentials['grid'])
-    if action in ('art-upload','art-apply'):
+    if action=='art-upload':
         app=safe_id(d['id']);kind=d['kind']
-        if desktop.status.get('PIL')!='ready':raise ValueError('Artwork editing is unavailable. See Diagnostics in Settings.')
-        if action=='art-apply':
-            url=d['url']
-            if not ext.valid_art_url(url):raise ValueError('Unsupported artwork URL.')
-            data=ext.get(url,limit=8_000_000)
-        else:data=base64.b64decode(d['data'],validate=True)
+        if desktop.status.get('PIL')!='ready':raise ValueError('Artwork editing is unavailable. See Settings.')
+        if not any(g['id']==app for g in state['games']):raise ValueError('Select a game in your library.')
+        data=base64.b64decode(d['data'],validate=True)
         result=ext.art_write(credentials['sid'],app,kind,data,HOME/'artwork-backup');state['artwork'][app]=result;save();return result
     if action=='art-preview':
         app=safe_id(d['id']);kind=d['kind'];name=ext.art_list(credentials['sid'],app).get(kind)
@@ -186,22 +179,12 @@ def handle(action,d):
             if not math.isfinite(number) or not 0<=number<=100000:raise ValueError('Enter a valid completion time from 0 to 100,000 hours.')
             state['completionTimes'][app]=number
     elif action=='settings':
-        allowed={'spoilers','launchWithSteam','launchWithWindows','startMinimized','closeToTray','exitWithSteam','autoSync','trackSessions'}
+        allowed={'spoilers','launchWithSteam','launchWithWindows','startMinimized','autoSync'}
         updated={**state['settings'],**{k:bool(v) for k,v in d.items() if k in allowed}}
         if 'launchWithSteam' in d or 'launchWithWindows' in d:
             if os.name!='nt':raise ValueError('Startup settings are available on Windows only.')
             startup(updated.get('launchWithSteam',False),updated.get('launchWithWindows',False))
         state['settings']=updated
-    elif action=='plugin':
-        p=d.get('manifest',{});name=str(p.get('name','')).strip();pid=str(p.get('id',''))
-        if not re.fullmatch(r'[a-z0-9][a-z0-9.-]{1,63}',pid) or not name or len(name)>80:raise ValueError('Invalid plugin ID/name.')
-        filt=p.get('filter',{})
-        if not isinstance(filt,dict) or set(filt)-{'installed','minHours','maxHours'}:raise ValueError('Unsupported plugin filter.')
-        for k,v in filt.items():
-            if k=='installed' and not isinstance(v,bool):raise ValueError('installed must be boolean.')
-            if k!='installed' and (not isinstance(v,(float,int)) or v<0):raise ValueError('Hours must be nonnegative.')
-        state['plugins']=[x for x in state['plugins'] if x['id']!=pid]+[{'id':pid,'name':name,'filter':filt}]
-    elif action=='plugin-remove':state['plugins']=[x for x in state['plugins'] if x['id']!=d.get('id')]
     else:raise ValueError('Unknown action')
     save();return view_state()
 
@@ -246,8 +229,8 @@ class Handler(BaseHTTPRequestHandler):
             result=result or steam.cached_cover(aid);
             if result:return self.response(200,*result)
             return self.response(404,{'error':'No cached cover'})
-        if p in ['/formline.css','/steam.css','/app.js','/extra.js','/formline.svg']:
-            return self.response(200,(ROOT/p[1:]).read_bytes(),{'css':'text/css','js':'text/javascript','svg':'image/svg+xml'}[p.rsplit('.',1)[1]])
+        if p in ['/steam.css','/app.js','/extra.js','/kyro-logo.webp']:
+            return self.response(200,(ROOT/p[1:]).read_bytes(),{'css':'text/css','js':'text/javascript','webp':'image/webp'}[p.rsplit('.',1)[1]])
         return self.response(404,{'error':'Not found'})
     def do_POST(self):
         if not self.allowed() or self.headers.get('X-Formline-Session')!=token or self.headers.get('Origin') not in (None,f'http://127.0.0.1:{self.server.server_port}'):
@@ -262,7 +245,7 @@ class Handler(BaseHTTPRequestHandler):
                 with lock:raw=json.dumps(view_state(),separators=(',',':')).encode()
                 return self.response(200,raw,'application/json; charset=utf-8')
             if action in ('achievements','achievement-write'):out=achievement_request(action,d)
-            elif action in ('free-dlc','metadata'):out=handle(action,d)
+            elif action=='metadata':out=handle(action,d)
             else:
                 with lock:out=view_state() if action=='state' else handle(action,d)
             self.response(200,out)
@@ -271,18 +254,6 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             logging.error('Request failed for action %s', self.path.split('?')[0])
             self.response(500,{'error':'Something went wrong. Your request could not be completed.'})
-
-def session_watch():
-    while True:
-        try:
-            active=ext.active_game() if state['settings'].get('trackSessions') else None
-            with lock:
-                old=state.get('activeSession');now=int(time.time())
-                if (old or {}).get('app')!=active:
-                    if state['settings'].get('trackSessions'):ext.finish_session(state['sessions'],old,now)
-                    state['activeSession']={'app':active,'start':now} if active else None;save()
-        except (OSError,ValueError,KeyError,TypeError):pass
-        time.sleep(10)
 
 wake=threading.Event(); resync=threading.Event(); priorities=[]
 
@@ -319,13 +290,12 @@ def library_worker():
 
 def enrich_game(aid,name,kind):
     if kind=='review':return automation.reviews(aid)
-    if kind=='store':return ext.store(aid)
     if kind=='rarity':return {'rarity':automation.global_rarity(aid)}
     times=automation.times(aid,name)
     return {'times':times} if times else {}
 
 def metadata_worker(kind):
-    attempts={}; stamp={'review':'reviewUpdated','store':'storeUpdated','time':'timeUpdated','rarity':'rarityUpdated'}[kind]
+    attempts={}; stamp={'review':'reviewUpdated','time':'timeUpdated','rarity':'rarityUpdated'}[kind]
     while True:
         try:
             if not state['settings'].get('autoSync',True):time.sleep(3);continue
@@ -333,7 +303,7 @@ def metadata_worker(kind):
             now=time.time()
             with lock:
                 rank={a:i for i,a in enumerate(priorities)}
-                order=sorted(state['games'],key=lambda g:(rank.get(g['id'],len(rank)),-(g.get('last') or 0)))
+                order=sorted((g for g in state['games'] if g['id'] in rank),key=lambda g:rank[g['id']])
                 g=next((g.copy() for g in order if (kind!='rarity' or state['achievements'].get(g['id'])) and now-attempts.get(g['id'],0)>180 and now-state['metadata'].get(g['id'],{}).get(stamp,0)>86400),None)
                 if g:attempts[g['id']]=now
             if not g:wake.wait(2);wake.clear();continue
@@ -360,7 +330,7 @@ def metadata_worker(kind):
 
 def automatic_worker():
     threading.Thread(target=library_worker,daemon=True).start()
-    for kind in ('review','store','time','rarity'):threading.Thread(target=metadata_worker,args=(kind,),daemon=True).start()
+    for kind in ('review','time','rarity'):threading.Thread(target=metadata_worker,args=(kind,),daemon=True).start()
 
 def main():
     if '--watch-steam' in sys.argv:
@@ -385,14 +355,12 @@ def main():
     if os.name=='nt' and (state['settings'].get('launchWithWindows') or state['settings'].get('launchWithSteam')):
         try:startup(state['settings'].get('launchWithSteam'),state['settings'].get('launchWithWindows'))
         except OSError:logging.exception('Startup shortcut unavailable')
-    threading.Thread(target=automatic_worker,daemon=True).start();threading.Thread(target=session_watch,daemon=True).start(); server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
+    threading.Thread(target=automatic_worker,daemon=True).start(); server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
     try:
-        desktop.window(url,HOME,bool(state['settings'].get('startMinimized')),icon=ROOT/'formline.svg')
+        desktop.window(url,HOME,bool(state['settings'].get('startMinimized')),icon=ROOT/'kyro.ico')
     finally:
         server.shutdown()
         with lock:
-            if state.get('activeSession') and state['settings'].get('trackSessions'):
-                ext.finish_session(state['sessions'],state['activeSession'],int(time.time()))
             state['activeSession']=None
             save()
 if __name__=='__main__':
@@ -400,16 +368,22 @@ if __name__=='__main__':
         window_test=sys.argv[1]=='--window-test'
         if window_test:
             state=json.loads(json.dumps(DEFAULT))
-            state['games']=[{'id':'620','name':'Test library game','installed':False,'minutes':45}]
+            state['games']=[{'id':'620','name':'Portal 2','installed':True,'owned':True,'minutes':730,'last':100},
+                            {'id':'400','name':'Portal','installed':False,'owned':True,'minutes':180},
+                            {'id':'440','name':'Team Fortress 2','installed':False,'owned':True,'minutes':0},
+                            {'id':'570','name':'Dota 2','installed':False,'owned':True,'minutes':0}]
+            state['achievements']={'620':[{'id':'a','name':'First steps','unlocked':True},{'id':'b','name':'Keep going','unlocked':False}]}
+            state['metadata']={'620':{'rating':98,'times':{'main':9,'completionist':22}}}
+            state['wishlist']=['620']
 
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         threading.Thread(target=server.serve_forever,daemon=True).start()
-        for asset in ('','app.js','extra.js','steam.css','formline.css','formline.svg'):
+        for asset in ('','app.js','extra.js','steam.css','kyro-logo.webp'):
             with urllib.request.urlopen(f'http://127.0.0.1:{server.server_port}/'+asset,timeout=5) as r:
-                content=r.read().decode('utf-8')
-                assert content and (asset or token in content)
+                content=r.read()
+                assert content and (asset or token.encode() in content)
         try:
-            if window_test:desktop.window(f'http://127.0.0.1:{server.server_port}/',HOME,smoke=True,icon=ROOT/'formline.svg')
+            if window_test:desktop.window(f'http://127.0.0.1:{server.server_port}/',HOME,smoke=True,icon=ROOT/'kyro.ico')
             (HOME/('window-passed' if window_test else 'passed')).touch()
         finally:server.shutdown()
     elif len(sys.argv)==4 and sys.argv[1]=='--achievement-worker':native_achievements.worker(sys.argv[2],sys.argv[3])

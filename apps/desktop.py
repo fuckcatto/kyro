@@ -61,18 +61,34 @@ def window(url,home,minimized=False,*,smoke=False,icon=None):
 
     check={'ok':False,'reason':'Window did not finish loading'}
     if smoke:
+        stage={'index':0,'busy':False}
+        probes=[
+            ("document.querySelector('#heading')?.textContent === 'Overview' && document.querySelector('#account')?.textContent === 'Join Discord ↗' && document.querySelector('.brand-mark')?.naturalWidth > 0 && document.querySelectorAll('nav button').length === 5 && state.games.length === 4",'window-preview.png',None),
+            ("document.querySelector('#heading')?.textContent === 'Library' && document.querySelectorAll('.game-card').length === 4 && !!document.querySelector('input[type=search]')",'library-preview.png',None),
+            ("document.querySelector('#heading')?.textContent === 'Portal 2' && !!document.querySelector('.achievement-section') && document.body.innerText.includes('Unlock all')",'game-preview.png',(700,680)),
+            ("innerWidth <= 740 && document.querySelector('main').scrollWidth <= document.querySelector('main').clientWidth + 1 && document.body.innerText.includes('Unlock all')",'compact-preview.png',None),
+        ]
         def inspect():
-            page.runJavaScript("document.querySelector('#heading')?.textContent === 'Overview.' && document.querySelector('#account')?.textContent === 'Join Discord ↗' && !!document.querySelector('nav button') && typeof state !== 'undefined' && state.games.length === 1", checked)
+            if stage['busy'] or stage['index']>=len(probes):return
+            stage['busy']=True
+            page.runJavaScript(probes[stage['index']][0],checked)
         def checked(result):
-            if result:
+            stage['busy']=False
+            if not result:return
+            index=stage['index']
+            frame.grab().save(str(home/probes[index][1]))
+            stage['index']+=1
+            if index==0:page.runJavaScript("nav('library')")
+            elif index==1:page.runJavaScript("selected='620'; achievementStatus.set('620',{ready:true}); nav('game')")
+            elif index==2:frame.resize(*probes[index][2])
+            else:
                 check['ok']=True
                 check['reason']=''
-                frame.grab().save(str(home/'window-preview.png'))
                 frame.close()
         timer=QTimer(frame)
         timer.timeout.connect(inspect)
         timer.start(600)
-        QTimer.singleShot(25000,frame.close)
+        QTimer.singleShot(40000,frame.close)
     else:
         def loaded(ok):
             if not ok:QMessageBox.warning(frame,'KyroHub','The local interface did not load. Reopen KyroHub to retry.')
