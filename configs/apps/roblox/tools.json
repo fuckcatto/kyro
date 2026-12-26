@@ -166,3 +166,123 @@
   "tags": ["roblox", "executor", "status"],
   "starred": "false"
 }
+{
+  "name": "ScriptBlox",
+  "url": "https://scriptblox.com/",
+  "description": "Huge community repository of free Roblox scripts.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "repository"],
+  "starred": "true"
+}
+{
+  "name": "Haxhell",
+  "url": "https://haxhell.com/",
+  "description": "Roblox script library with executor status.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "hub"],
+  "starred": "false"
+}
+{
+  "name": "Robloxscripts.com",
+  "url": "https://robloxscripts.com/",
+  "description": "Free Roblox scripts and exploit downloads.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "exploits"],
+  "starred": "false"
+}
+{
+  "name": "RBXScript",
+  "url": "https://rbxscript.com/",
+  "description": "Modern Roblox script hub with verified uploads.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "hub"],
+  "starred": "false"
+}
+{
+  "name": "Xeno Scripts",
+  "url": "https://xenoscripts.com/",
+  "description": "Roblox script library focused on universal hubs.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "hubs"],
+  "starred": "false"
+}
+{
+  "name": "ScriptVerse",
+  "url": "https://scriptverse.net/",
+  "description": "Roblox scripts with executor compatibility info.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "executors"],
+  "starred": "false"
+}
+{
+  "name": "BuiltByBit",
+  "url": "https://builtbybit.com/",
+  "description": "Marketplace for premium Roblox scripts and assets.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "marketplace"],
+  "starred": "false"
+}
+{
+  "name": "Corestrap",
+  "url": "https://corestrap.app/",
+  "description": "Third-party Roblox bootstrapper, formerly Bloxstrap.",
+  "category": "gaming",
+  "tags": ["roblox", "bootstrapper", "launcher", "fflags"],
+  "starred": "true"
+}
+{
+  "name": "Roblox FPS Unlocker",
+  "url": "https://github.com/axstin/rbxfpsunlocker",
+  "description": "Unlocks the Roblox framerate cap with custom FPS limits.",
+  "category": "gaming",
+  "tags": ["roblox", "fps", "unlocker", "performance"],
+  "starred": "true"
+}
+{
+  "name": "MultiAlt",
+  "url": "https://github.com/luanmacea/MultiAlt",
+  "description": "Multi-instance Roblox account manager and launcher.",
+  "category": "gaming",
+  "tags": ["roblox", "accounts", "multi-instance", "alts"],
+  "starred": "true"
+}
+{
+  "name": "Roblox Account Manager",
+  "url": "https://github.com/ic3w0lf22/Roblox-Account-Manager",
+  "description": "Original multi-account manager for Roblox alts.",
+  "category": "gaming",
+  "tags": ["roblox", "accounts", "alts", "manager"],
+  "starred": "false"
+}
+{
+  "name": "Rojo",
+  "url": "https://rojo.space/",
+  "description": "Syncs filesystem code into Roblox Studio for pro workflows.",
+  "category": "gaming",
+  "tags": ["roblox", "studio", "development", "sync"],
+  "starred": "true"
+}
+{
+  "name": "DeltaScript.dev",
+  "url": "https://deltascript.dev/",
+  "description": "Script hub with 500+ scripts for Delta Executor.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "delta", "hub"],
+  "starred": "true"
+}
+{
+  "name": "ThorHub",
+  "url": "https://thorhub.vercel.app/",
+  "description": "Keyless Luarmor-style Roblox script hub.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "hub", "keyless"],
+  "starred": "false"
+}
+{
+  "name": "Universal Hub",
+  "url": "https://github.com/Qryptic0/universal-hub",
+  "description": "Open-source universal Roblox script hub with GUI.",
+  "category": "gaming",
+  "tags": ["roblox", "scripts", "hub", "universal"],
+  "starred": "false"
+}
