@@ -1,32 +1,42 @@
-{
-  "name": "lua.tools",
-  "url": "https://lua.tools/",
-  "description": "Steam manifest downloads and depot tools.",
-  "category": "gaming",
-  "tags": ["steam", "manifest", "depot"],
-  "starred": "true"
-}
-{
-  "name": "CreamInstaller",
-  "url": "https://github.com/FroggMaster/CreamInstaller",
-  "description": "DLC unlocker installer for Steam, Epic and Ubisoft games.",
-  "category": "gaming",
-  "tags": ["steam", "epic", "ubisoft", "dlc", "unlocker"],
-  "starred": "true"
-}
-{
-  "name": "Steamless",
-  "url": "https://github.com/atom0s/Steamless",
-  "description": "Removes SteamStub DRM from Steam games and apps.",
-  "category": "gaming",
-  "tags": ["steam", "drm", "unpacker", "steamstub"],
-  "starred": "true"
-}
-{
-  "name": "Goldberg Steam Emulator",
-  "url": "https://gitlab.com/Mr_Goldberg/goldberg_emulator",
-  "description": "Steam emulator for LAN multiplayer and achievements.",
-  "category": "gaming",
-  "tags": ["steam", "emulator", "multiplayer", "achievements"],
-  "starred": "true"
-}
+[
+  {
+    "name": "lua.tools",
+    "url": "https://lua.tools/",
+    "description": "Steam manifest downloads and depot tools.",
+    "category": "gaming",
+    "subcategory": "Steam Tools",
+    "tags": ["steam", "manifest", "depot"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "CreamInstaller",
+    "url": "https://github.com/FroggMaster/CreamInstaller",
+    "description": "DLC unlocker installer for Steam, Epic and Ubisoft games.",
+    "category": "gaming",
+    "subcategory": "Steam Tools",
+    "tags": ["steam", "epic", "ubisoft", "dlc", "unlocker"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Steamless",
+    "url": "https://github.com/atom0s/Steamless",
+    "description": "Removes SteamStub DRM from Steam games and apps.",
+    "category": "gaming",
+    "subcategory": "Steam Tools",
+    "tags": ["steam", "drm", "unpacker", "steamstub"],
+    "starred": "true",
+    "icon": "1"
+  },
+  {
+    "name": "Goldberg Steam Emulator",
+    "url": "https://gitlab.com/Mr_Goldberg/goldberg_emulator",
+    "description": "Steam emulator for LAN multiplayer and achievements.",
+    "category": "gaming",
+    "subcategory": "Steam Tools",
+    "tags": ["steam", "emulator", "multiplayer", "achievements"],
+    "starred": "true",
+    "icon": "1"
+  }
+]
