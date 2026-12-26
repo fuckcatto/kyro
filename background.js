@@ -1,13 +1,10 @@
-/* Kyro's original soft violet SVG glow, with a continuous seeded motion timeline. */
+/* Kyro's two viewport-sized gradients share a continuous seeded motion timeline. */
 (() => {
   const background = document.querySelector('.bg');
   const wave = background?.querySelector('.wave');
   if (!wave) return;
 
-  const path = wave.querySelector('path');
-  const ellipse = wave.querySelector('ellipse');
-  const originalPath = path?.getAttribute('d');
-  const originalEllipse = ['cx', 'cy', 'ry'].map(name => ellipse?.getAttribute(name));
+  const trail = background.querySelector('.wave-trail');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'kyro.motion.v2';
   let state;
@@ -24,43 +21,32 @@
   }
   try { sessionStorage.setItem(key, JSON.stringify(state)); } catch {}
 
-  // Keep the original SVG, colors, blur and layout. Only the geometry moves.
-  wave.style.animation = 'none';
+  // Move the layers themselves instead of scaling a rasterized SVG blur.
   let frame = 0;
   let lastPaint = -Infinity;
-  const fixed = value => value.toFixed(2);
+  const fixed = value => value.toFixed(3);
 
   function render() {
     const t = Math.max(0, (Date.now() - state.epoch) / 1000);
     const p = state.phase, q = state.phase2;
-    const x = 47 * Math.sin(t * .23 + p) + 13 * Math.sin(t * .12 + q);
-    const y = 29 * Math.cos(t * .19 + q);
-    const angle = 7 * Math.sin(t * .16 + p);
-    wave.setAttribute('transform', 'translate(' + fixed(x) + ' ' + fixed(y) + ') rotate(' + fixed(angle) + ' 300 180)');
-    if (path && originalPath) {
-      const a = 100 + 35 * Math.sin(t * .29 + q);
-      const b = 230 + 23 * Math.sin(t * .21 + p + 1.2);
-      const c = 120 + 28 * Math.cos(t * .24 + q + .8);
-      path.setAttribute('d', 'M-60 310 Q130 ' + fixed(a) + ' 320 ' + fixed(b) + ' T680 ' + fixed(c));
-    }
-    if (ellipse) {
-      ellipse.setAttribute('cx', fixed(340 + 20 * Math.sin(t * .2 + q)));
-      ellipse.setAttribute('cy', fixed(285 + 14 * Math.cos(t * .17 + p)));
-      ellipse.setAttribute('ry', fixed(105 + 12 * Math.sin(t * .26 + p + q)));
+    const x = 5.2 * Math.sin(t * .23 + p) + 1.6 * Math.sin(t * .12 + q);
+    const y = 5.1 * Math.cos(t * .19 + q);
+    const angle = -12 + 6 * Math.sin(t * .16 + p);
+    wave.style.transform = 'translate(' + fixed(x) + '%, ' + fixed(y) + '%) rotate(' + fixed(angle) + 'deg) scaleY(' + fixed(1 + .09*Math.sin(t*.26+p+q)) + ')';
+    if (trail) {
+      const u = 7 * Math.cos(t * .18 + q), v = 4.5 * Math.sin(t * .21 + p);
+      trail.style.transform = 'translate(' + fixed(u) + '%, ' + fixed(v) + '%) rotate(' + fixed(-14 + 8*Math.sin(t*.17+q)) + 'deg)';
     }
   }
 
   function reset() {
-    wave.removeAttribute('transform');
-    if (path && originalPath) path.setAttribute('d', originalPath);
-    ['cx', 'cy', 'ry'].forEach((name, index) => {
-      if (ellipse && originalEllipse[index] !== null) ellipse.setAttribute(name, originalEllipse[index]);
-    });
+    wave.style.transform = '';
+    if (trail) trail.style.transform = '';
   }
 
   function tick(now) {
     if (reduced.matches || document.hidden) return;
-    // The heavy SVG blur is smooth at 30fps and does not need 120-Hz repaints.
+    // Limit animation work to 30fps and stop while the page is hidden.
     if (now - lastPaint >= 1000 / 30) {
       render();
       lastPaint = now;
